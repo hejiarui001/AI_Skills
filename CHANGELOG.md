@@ -6,6 +6,22 @@
 
 ---
 
+## [v3.2.0] - 2026-12-01 (跨会话零 Token 批量提炼与删前归档工作流)
+
+**Tag**: `v3.2.0` | **技能升级**: `session-checkpoint-advisor` (`v1.3.0`)
+
+<details open>
+<summary>🗂️ 删会话前全区批量提炼与无损接力 (Pre-Delete Batch Digest)</summary>
+
+* **`session-checkpoint-advisor` 升级至 `v1.3.0`**：
+  - 新增 0-Token 跨会话批量提炼引擎 [`scripts/summarize_workspace_sessions.py`](file:///C:/Users/hejia/.gemini/config/skills/session-checkpoint-advisor/scripts/summarize_workspace_sessions.py)：通过 `ConversationService/ListConversations` 拉取当前工作区全部历史会话，零 Token 解析 `transcript.jsonl` 首问/末问/终态结论，并自动比对 `git status` 与 `TASK.md` 更新日期；
+  - 新增 [`references/workspace_cleanup_archive.md`](file:///C:/Users/hejia/.gemini/config/skills/session-checkpoint-advisor/references/workspace_cleanup_archive.md)：固化「批量抽取 → 缺口核对 → `TASK.md` 补全 → 免探接力 Prompt」四步删前归档 SOP；
+  - 正文 `SKILL.md` 保持在 57 行，严格符合 `<80` 行渐进式披露门禁。
+
+</details>
+
+---
+
 ## [v3.1.0] - 2026-11-26 (全库常驻上下文 Token 瘦身 · 砍掉 85% 每轮固定税)
 
 **Tag**: `v3.1.0` | **全域优化**: 全量 24 项技能 `description` 无损提纯 + `GEMINI.md` 去重脱水
