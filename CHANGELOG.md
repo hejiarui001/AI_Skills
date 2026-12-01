@@ -6,6 +6,22 @@
 
 ---
 
+## [v3.3.0] - 2026-12-01 (新增云端 VPS 与 Mihomo 链式代理运维技能 `vps-proxy-ops`)
+
+**Tag**: `v3.3.0` | **新增技能**: `vps-proxy-ops` (`v1.0.0`)
+
+<details open>
+<summary>🛡️ 云端节点安全加固与客户端链式优选架构沉淀</summary>
+
+* **新增 [`vps-proxy-ops`](file:///C:/Users/hejia/.gemini/config/skills/vps-proxy-ops/SKILL.md) (`v1.0.0`)**：
+  - 提炼自 `05_Network_Development` 实战，沉淀 Win32 零落盘内存鉴权、Ubuntu BBR/UFW/SSH 收口、非 root `sing-box` (`VLESS+REALITY+Vision`) + `auth_user` 围栏与 DNS 泄露防护；
+  - 固化客户端 Mihomo 命名管道并发解耦 (`Semaphore(8)`)、`Google-First` 伪存活剔除、两阶段 `dialer-proxy` 链式优选与 TUN `/32` 防回环规则；
+  - 详尽实施细则下沉至 `references/vps_singbox_hardening.md` 与 `references/chain_proxy_mihomo_patterns.md`，正文 `SKILL.md` 严格控制在 `<80` 行。
+
+</details>
+
+---
+
 ## [v3.2.0] - 2026-12-01 (跨会话零 Token 批量提炼与删前归档工作流)
 
 **Tag**: `v3.2.0` | **技能升级**: `session-checkpoint-advisor` (`v1.3.0`)
