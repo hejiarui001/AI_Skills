@@ -6,6 +6,22 @@
 
 ---
 
+## [v4.1.0] - 2026-12-05 (`invoice-audit-master v1.12.0`：散件电子元器件命名、Excel 动态行高防截断与错税号隔离)
+
+**Tag**: `v4.1.0` | **升级技能**: `invoice-audit-master` (`1.11.0 -> 1.12.0`)
+
+<details open>
+<summary>🧾 财务台账命名精细化与 Excel 排版防截断硬标准沉淀</summary>
+
+* **`invoice-audit-master` 升级至 `v1.12.0`**：
+  - **PCB 级散件电子元器件命名规范**：统一采用 `电子元件{具体型号/规格}`（如 `电子元件OPA340NA`、`电子元件STM32F407VET6`），笼统品名须反查 PDF 发票明目补全真实型号；
+  - **Excel 动态行高防截断硬标准**：规定生成/修订报销总账与明细报表时按中英文等效显示宽（中文≈`2.05` / ASCII≈`1.02`）与跨列合并总宽折算换行行数，单行 $\ge 24\text{ pt}$、多行按 `lines × 16 + 8 pt` 动态撑足，并在插删行后重建跨列合并单元格；
+  - **错税号废票隔离状态**：新增 `_错税号待重开` 状态标签，拦截非 `124200004416255673` 税号废票混入就绪池；详尽细则下沉至 [`references/lifecycle_and_extraction_guide.md`](invoice-audit-master/references/lifecycle_and_extraction_guide.md) 6.4 节，正文 `SKILL.md` 保持 `<80` 行精炼披露。
+
+</details>
+
+---
+
 ## [v4.0.0] - 2026-12-05 (架构收口与门禁 v2.0 + 五大实战技能升级 + `workspace-ops-audit` + GCP 五合一 `gcp-bigdata-suite`)
 
 **Tag**: `v4.0.0` | **总技能数**: `25 -> 22` | **常驻 `description` 字节**: `4,677 B -> 4,163 B (-11.0%)`
