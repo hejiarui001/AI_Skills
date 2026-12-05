@@ -48,4 +48,4 @@ metadata:
 
 ## 4. 深度参考手册
 
-* 📘 **P2P 穿透、双重 NAT 映射与 Moonlight 串流调优手册**：查阅 [`references/p2p_streaming_guide.md`](file:///C:/Users/hejia/.gemini/config/skills/p2p-streaming-master/references/p2p_streaming_guide.md)（含 Full Cone / 对称 NAT 打洞原理、Sunshine 4K 码率优化、故障 SOP 与切换备用通道标准）。
+* 📘 **P2P 穿透、双重 NAT 映射与 Moonlight 串流调优手册**：查阅 [`references/p2p_streaming_guide.md`](references/p2p_streaming_guide.md)（含 Full Cone / 对称 NAT 打洞原理、Sunshine 4K 码率优化、故障 SOP 与切换备用通道标准）。

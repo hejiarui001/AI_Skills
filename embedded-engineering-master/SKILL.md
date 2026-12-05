@@ -1,16 +1,16 @@
 ---
 name: embedded-engineering-master
-version: 2.5.0
-description: "STM32/Cortex-M/ESP32 全栈嵌入式软硬件编排器：引脚校验、UCA/PIA 固件、烧录与串口闭环。Trigger on: 全链路开发, 端到端调通, 板子死机排查, 软硬件全栈。"
+version: 2.6.0
+description: "STM32/Cortex-M/ESP32 全栈嵌入式软硬件编排器：引脚校验、PMIC/CAN 选型、UCA/PIA 固件、烧录与串口闭环。Trigger on: 全链路开发, 端到端调通, 板子死机排查, 软硬件全栈。"
 license: Apache-2.0
 metadata:
-  version: v2.5.0
-  role: Master Orchestrator
+  version: v2.6.0
+  author: Antigravity
 ---
 
-# 嵌入式软硬件全栈工程大师 (Embedded Engineering Master) v2.5
+# 嵌入式软硬件全栈工程大师 (Embedded Engineering Master) v2.6
 
-端到端嵌入式研发编排中枢：打通 **原理图引脚核查 -> 分级架构与双端契约 -> 无头编译 -> 探针烧录 -> 串口/上位机联调 -> 卫生审计与快照归档** 全链路闭环。
+端到端嵌入式研发编排中枢：打通 **原理图/器件选型核查 -> 分级架构与双端契约 -> 无头编译 -> 探针烧录 -> 串口/上位机联调 -> 卫生审计与文档/快照归档** 全链路闭环。
 
 ---
 
@@ -24,17 +24,19 @@ metadata:
 
 ## 2. 六阶段全链路标准作业程序 (6-Stage Master Pipeline)
 
-### 阶段 1：硬件图纸、供电与时钟核验 (Hardware Grounding)
+### 阶段 1：硬件图纸、供电、选型与时钟核验 (Hardware Grounding)
 1. 阅读工程 `docs/HARDWARE_SPEC.md`、`docs/SOFTWARE_SPEC.md` 或调用 [`easyeda-api`](../easyeda-api/SKILL.md) 核查物理位号、GPIO 复用、极性与多通道防短路互斥。
-2. **PMIC 供电与模式核查**：对 MP2672/BQ 等电源管理 IC，I2C 无应答时先用万用表确认 `VIN`(USB 5V) 或 `BATT` 是否供电使内部 `VCC` LDO 建立（仅接 ST-Link 3.3V 时 PMIC 未上电必 NACK），并核实 `CV`/模式引脚拉至 `VCC` 进入 Host-Control 模式。
-3. **三方时钟核验与 `.ioc` 防覆写**：对齐“BOM 晶振丝印 ∩ `.ioc` `HSE_VALUE` ∩ 运行时 PLL 寄存器”，所有上下拉/时钟修改必须同步固化到 `.ioc`。
+2. **PMIC 供电域与 I2C 物理下电铁律**：
+   * 对 MP2672/BQ 等充电管理 IC，I2C NACK 先核实 `VIN` / `BATT` 是否供电（仅接 ST-Link 3.3V 未上电必 NACK）及 `CV`/模式引脚配置；
+   * **MP2672A 纯电池供电陷阱**：MP2672A 内部数字内核与 I2C 仅由外部 `IN`（Type-C 5V）供电域维持；**未接外部输入仅靠电池供电时 I2C 物理下电绝对无法挂载**（切勿尝试用电池电阻分压反灌 `IN` 引脚，以免与充电输入通道短路），需系统侧直读电量计或改用支持纯电池待机通信的独立路径架构。
+3. **差分总线开关与三方时钟核验**：CAN 120Ω 终端电阻切换等浮地差分信号禁止直接用普通 3.3V 模拟开关/单 MOS（首选光电 MOS 继电器，次选 `LM74502DDFR` + 背靠背 N-MOS），详见 [`references/hardware_selection_and_doc_export.md`](references/hardware_selection_and_doc_export.md)；时钟对齐“BOM 晶振丝印 ∩ `.ioc` `HSE_VALUE` ∩ PLL 寄存器”，修改必固化 `.ioc`。
 
 ### 阶段 2：双端契约与固件工程 (Contract & Firmware)
 1. **契约先行与原子同步**：UI 模式（`UiMode_t`）、遥测帧与控制指令先在中央黑板/通信头文件显式定义；MCU 与 PyQt5 上位机改动必须在同一迭代同步交付，物理清零旧轮播与容错残留。
 2. **编码军规与外设要点**：遵循 [`embedded-stm32-rules`](../embedded-stm32-rules/SKILL.md)（单文件 `<=400` 行、`<=0` 动态内存、`9-Clock` I2C 自愈并重设 `AF_OD` + `HAL_I2C_DeInit`、`ST7789` `MADCTL` 与偏移转置/RGB565 高字节先行/差分刷屏与 DMA 分片保护、PyQt5 `sys.excepthook` 异常兜底与 UTF-8 `.bat` 禁用 `::`）。
 
 ### 阶段 3：跨平台无头编译 (Headless Build)
-* **Keil MDK-ARM**：`UV4.exe -b <proj>.uvprojx -j0`（动态探测 `$env:KEIL_ROOT` 或 `E:\Keil_v5`，严禁硬编码单一路径）；ArmClang 6 注意 `-fshort-enums -fshort-wchar` 与 V5.06 `armlink` 备选。
+* **Keil MDK-ARM**：`UV4.exe -b <proj>.uvprojx -j0`（动态探测 `$env:KEIL_ROOT` 或通用路径，严禁硬编码）；ArmClang 6 注意 `-fshort-enums -fshort-wchar` 与 V5.06 `armlink` 备选。
 * **Modern CMake (CubeCLT / GCC)**：优先探测 `$env:STM32CLT_PATH`、`PATH` 或 `/opt/st/stm32cubeclt`，运行 `cmake -B build -G Ninja && cmake --build build`。
 * **ESP-IDF**：`idf.py build` 并核查 app 分区余量。全部目标要求 **0 Error(s), 0 Warning(s)**。
 
@@ -45,8 +47,8 @@ metadata:
 联动 [`industrial-serial-agent`](../industrial-serial-agent/SKILL.md)（`list --exclude-bt` 自动跳过 `BTHENUM` 蓝牙虚拟口，`capture`/`send` 抓包校验帧率与电压/传感器遥测，必要时配合 VOFA+ 验证）。
 
 ### 阶段 6：自洁交付审计与快照归档 (DoD Gate)
-1. **目录与卫生校验**：清除散落 `.log`/`.tmp`，确保 `docs/`、`Firmware/`、`Host/`、`Tools/Firmware/` 四权分立，严禁未获用户授权在桌面生成 `.lnk`/`.desktop`。
-2. **自动化健康检查与快照**：运行工程级健康审计脚本（如 `python Tools/check_project_health.py`）与 [`embedded_checkpoint.py`](../embedded-stm32-rules/scripts/embedded_checkpoint.py)（生成轻量快照与 `RESTORE.ps1` / `RESTORE.sh`），同步更新 `docs/SOFTWARE_SPEC.md` 与根目录 `README.md`。
+1. **目录与卫生校验**：清除散落 `.log`/`.tmp`，确保 `docs/`、`Firmware/`、`Host/`、`Tools/Firmware/` 四权分立，严禁未获用户授权在桌面生成 `.lnk`/`.desktop`；硬件选型大手册如需无 Office 导出带书签 PDF，采用 `pandoc + Chrome --headless=new`。
+2. **自动化健康检查与快照**：运行 `python Tools/check_project_health.py` 与 [`embedded_checkpoint.py`](../embedded-stm32-rules/scripts/embedded_checkpoint.py)，同步更新 `docs/SOFTWARE_SPEC.md` 与 `README.md`。
 
 ---
 

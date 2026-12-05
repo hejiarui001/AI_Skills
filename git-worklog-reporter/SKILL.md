@@ -28,7 +28,7 @@ When the user requests an engineering daily/weekly report or work recap:
 2. **Extract Git Activity**:
    Execute the extractor script:
    ```bash
-   python "C:\Users\hejia\.gemini\config\skills\git-worklog-reporter\scripts\git_reporter.py" -p "<repo_path>" -d <days>
+   python "~/.gemini/config/skills/git-worklog-reporter/scripts/git_reporter.py" -p "<repo_path>" -d <days>
    ```
 
 3. **Synthesize & Elevate Report**:

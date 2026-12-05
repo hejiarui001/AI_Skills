@@ -6,6 +6,32 @@
 
 ---
 
+## [v4.0.0] - 2026-12-05 (架构收口与门禁 v2.0 + 五大实战技能升级 + `workspace-ops-audit` + GCP 五合一 `gcp-bigdata-suite`)
+
+**Tag**: `v4.0.0` | **总技能数**: `25 -> 22` | **常驻 `description` 字节**: `4,677 B -> 4,163 B (-11.0%)`
+
+<details open>
+<summary>🚀 全库系统性演进：L1 底座自洽 + L2 实战沉淀 + L3 结构重塑</summary>
+
+基于对云端全部 16 个历史版本（`v1.0.0`–`v3.3.0`）与本地 119 场真实会话（94 场归档 + 25 场活跃轨迹，含 `12-01 ~ 12-05` 最新实战）的系统复盘，完成以下三大维度升级：
+
+* **L3. 结构重塑（消除高频缺位与零用套件冗余）**：
+  - **新增 [`workspace-ops-audit`](workspace-ops-audit/SKILL.md) (`v1.0.0`)**：补齐排名第 2 高频（20 场）但长期缺位的“全区扫描、活跃 `.py` 内存静检、违规桌面脚本拦截、`.venv/dist` 脱水确认、`docs/` 权威合并与看板对齐”五步治理闭环，配套跨平台脚本 `scripts/audit_workspace.py`；
+  - **GCP 五合一 [`gcp-bigdata-suite`](gcp-bigdata-suite/SKILL.md) (`v4.0.0`)**：将 0 次业务调用的原 `bigquery-master`、`gcs-storage-suite`、`gcp-airflow-composer-suite`、`gcp-data-engineering`、`gcp-governance-assets` 无损合并为统一套件，101 份 `references/`、`scripts/`、`examples/` 与原 `SKILL.md` 全量留存于子目录；历史独立版本永久封存至 `git show v3.3.0:<old-skill>/SKILL.md`。
+* **L2. 五大高频实战技能升级**：
+  - **`routeros-network-master` (`v1.3.0 -> v1.4.0`)**：沉淀 `wan-new-input` + 两阶段 PSD (`35/50`)、淘汰 Port Knocking 与手工 `Clamp-MSS-for-PPPoE`、`/ip/service` 收口、Switch1 硬件镜像联动 M710q (`/opt/00~04`) Suricata IPS (`ips_ros_sync.py`) 与三端异地容灾规范（新增 `SOP-09`）；
+  - **`invoice-audit-master` (`v1.10.0 -> v1.11.0`)**：升级 27 赛季起统一支付时间命名 `{序号}-{品名}_({YYYY}.{M}.{D})_{金额}[_{状态}]`、新增 `_已迁移` 防重计、`财务明细报表.xlsx` 立创商城同日顺延命名规约及 `scratch/archived_data/` 隔离治理；
+  - **`vps-proxy-ops` (`v1.0.0 -> v1.1.0`)**：补入经 `noc` 执行 `ProxyJump` 单次聚合采集防超时范式与 `dns_guard.py` 教育网/内网 DNS 泄露排查闭环；
+  - **`embedded-engineering-master` (`v2.5.0 -> v2.6.0`)**：固化 MP2672A 纯电池供电无外部输入时内部数字核与 I2C 物理下电陷阱、CAN 120Ω 差分终端电阻开关选型（PhotoMOS / `LM74502DDFR`）及无 Office 时 `pandoc + Chrome --headless=new` 书签 PDF 导出链路；
+  - **`pc-maintenance-master` (`v2.3.0 -> v2.4.0`)**：纳入双系统状态总线租约交接（`Tools/handover.py`）、`G:\Reinstallation-Guide\` 双端独立重装架构与 Electron/多进程全 PID 矩阵强杀铁律。
+* **L1. 底座跨平台去硬编码与门禁 `v2.0.0`**：
+  - 清除全库 10 份 `SKILL.md` 中遗留的 Windows 绝对链接与 `C:\Users\hejia` 路径（统一改用相对链接 `references/...` 与跨平台 `~/.gemini/...`），修正 `accidental-data-loss-prevention` 与 `easyeda-api` 的 `metadata.version` 格式对齐；
+  - 升级 **`skills-navigator` (`v1.11.0`)**、`check_skills_status.py`（补全 `vps-proxy-ops` 至 `03` 域，新增 `unregistered_skills` 暴露）与 **`verify_release_gate.py` (`v2.0.0`)**，实现「版本号/行数/编译/脏污/跨平台死链/SSOT 四方一致/常驻字节预算/Tag 同步」六重机器强门禁；同步刷新 `README.md`、`ARCHITECTURE.md` 与 `docs/tutorials/`。
+
+</details>
+
+---
+
 ## [v3.3.0] - 2026-12-01 (新增云端 VPS 与 Mihomo 链式代理运维技能 `vps-proxy-ops`)
 
 **Tag**: `v3.3.0` | **新增技能**: `vps-proxy-ops` (`v1.0.0`)

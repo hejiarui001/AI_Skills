@@ -21,7 +21,7 @@ When the user asks to search, find, or locate files on their computer:
 1. **Execute Search**:
    Call the local native script:
    ```bash
-   python "C:\Users\hejia\.gemini\config\skills\everything-search\scripts\search_everything.py" "<search_query>" -n <limit>
+   python "~/.gemini/config/skills/everything-search/scripts/search_everything.py" "<search_query>" -n <limit>
    ```
 
 2. **Supported Search Syntax (voidtools syntax)**:
@@ -32,4 +32,4 @@ When the user asks to search, find, or locate files on their computer:
    * **Date modified**: `dm:today`, `dm:thisweek`
 
 3. **Presenting Results**:
-   Provide clickable local file links using markdown format `[filename.ext](file:///D:/path/to/filename.ext)` so the user can open them with a single click.
+   Provide clickable local file links using markdown format `[filename.ext](file:///<abs_path>/filename.ext)` (wrapped in backticks here as an example) so the user can open them with a single click.

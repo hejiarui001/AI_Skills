@@ -37,4 +37,4 @@ description: "启发式发散搜索与多维调研导航：社区穿透与交叉
 ## 3. 权威参考实战库 (Authoritative Playbook)
 
 完整搜索语法表、渠道矩阵及“海外域名申请全景演练”、“海外VPS选购决策链”见权威手册：
-- [references/search_playbook.md](file:///C:/Users/hejia/.gemini/config/skills/divergent-search-guide/references/search_playbook.md)
+- [references/search_playbook.md](references/search_playbook.md)

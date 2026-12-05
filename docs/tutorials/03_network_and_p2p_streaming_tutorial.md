@@ -1,7 +1,7 @@
 # 路由系统、P2P专网穿透与低延迟串流实战教程 (Network & P2P Streaming Tutorial)
 
-> **领域定位**：MikroTik RouterOS 主路由运维、堡垒防火墙、192.168.8.x 远程命脉五层自检、EasyTier 国内高速 P2P 虚拟专网、Moonlight/Sunshine 4K 串流调优与双轨 NAT 穿透  
-> **联动技能群**：`routeros-network-master`、`p2p-streaming-master`、`google-sync-guard`  
+> **领域定位**：MikroTik RouterOS 主路由运维、堡垒防火墙、M710q 边缘 Suricata IPS 联动、VPS REALITY 与 Mihomo 链式代理、EasyTier 高速 Mesh 与 Moonlight 4K 串流  
+> **联动技能群**：`routeros-network-master`、`vps-proxy-ops`、`p2p-streaming-master`、`google-sync-guard`  
 > **更新机制**：随网络拓扑割接、P2P 压测与穿透实测持续演进
 
 ---
@@ -87,6 +87,14 @@
 * **核心目标**：在访问 Google Workspace 时实时监测代理可用性，网络抖动时启动写前缓存队列（Write-Ahead Cache）。
 * **【联动技能】**：[`google-sync-guard`](../../google-sync-guard/SKILL.md)
   - *触发示例*：“探测当前 Google 云端网络连通性”、“检查离线暂存队列是否有未同步的日志”。
+
+### 6. 云端 VPS 加固、Mihomo 链式优选与 DNS 防泄漏
+* **核心目标**：保障 RackNerd VPS (`sing-box` REALITY + `auth_user` 围栏) 安全可靠，客户端通过 `Google-First` 与 `dialer-proxy` 实现高可用链式代理并严防教育网/内网 DNS 泄露。
+* **SOP 规范**：
+  - 跳板聚合巡检：经边缘节点 `noc` (`192.168.188.2`) 通过 `ProxyJump` 单次采集 VPS 状态与 `journalctl` 日志；
+  - 定期运行 `dns_guard.py` 核查本机 DNS 泄露，M710q 边缘节点统一采用 `/opt/00~04` 五层分域 + Switch1 镜像联动 Suricata IPS。
+* **【联动技能】**：[`vps-proxy-ops`](../../vps-proxy-ops/SKILL.md)
+  - *触发示例*：“通过跳板机 ProxyJump 采集 VPS 日志并排查 DNS 泄露”、“配置 REALITY 多槽位围栏与链式优选”。
 
 ---
 

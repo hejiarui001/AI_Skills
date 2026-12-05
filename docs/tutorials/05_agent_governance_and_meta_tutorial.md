@@ -1,7 +1,7 @@
 # Agent 运行治理、元能力与安全守则教程 (Agent Governance & Meta Tutorial)
 
-> **领域定位**：Antigravity Agent 自进化机制、技能库健康巡检与上游同步、高危破坏拦截、Python 虚拟环境隔离与数据科学规范  
-> **联动技能群**：`skills-navigator`、`session-checkpoint-advisor`、`notebook-data-science`、`accidental-data-loss-prevention`、`managing-python-dependencies`  
+> **领域定位**：Antigravity Agent 自进化机制、技能库巡检修复与门禁 v2.0、工作区全区扫描与文档合并、会话断点内省与删前批量提炼、高危拦截与依赖隔离  
+> **联动技能群**：`skills-navigator`、`session-checkpoint-advisor`、`workspace-ops-audit`、`notebook-data-science`、`accidental-data-loss-prevention`、`managing-python-dependencies`  
 > **更新机制**：随 Agent 技能扩展、上游同步与环境适配持续循环演进
 
 ---
@@ -16,8 +16,8 @@
          │                                               │
          ▼                                               ▼
 ┌─────────────────┐                             ┌─────────────────┐
-│ 5. 技能修复&演进│ <────────────────────────── │ 4. 严谨数据科学 │
-│  skill-repair   │                             │notebook-science │
+│ 5. 断点与全区治理│ <────────────────────────── │ 4. 严谨数据科学 │
+│checkpoint/audit │                             │notebook-science │
 └─────────────────┘                             └─────────────────┘
 ```
 
@@ -26,7 +26,7 @@
 ## 二、 阶段实战指南与技能联动矩阵
 
 ### 1. 技能库总控、健康巡检、上游更新与损坏修复
-* **核心目标**：统一管控全局 24 项专业技能，监控 GitHub 上游官方仓库的增量提交，提供一键同步与损坏 manifest 自动修复。
+* **核心目标**：统一管控全局 22 项专业技能，监控 GitHub 上游提交，提供一键同步、manifest 修复与 `verify_release_gate.py` (`v2.0`) 四方一致性门禁。
 * **【联动技能】**：[`skills-navigator`](../../skills-navigator/SKILL.md)
   - *触发示例*：“技能清单”、“检查技能更新”、“更新 嘉立创EDA技能”、“修复损坏的技能清单”。
 
@@ -50,6 +50,11 @@
 * **核心目标**：当会话过长、上下文被污染或陷入重试死锁时，精准研判最佳回退位点，执行工作区资产防崩检查，自动合成即插即用的破局重生 Prompt。
 * **【联动技能】**：[`session-checkpoint-advisor`](../../session-checkpoint-advisor/SKILL.md)
   - *触发示例*：“会话太长了，帮我分析回退节点”、“回退后我要说什么”。
+
+### 6. 工作区全区扫描、文档合并与资产清理
+* **核心目标**：对复杂工程目录执行体量盘点、活跃 `.py` 内存 `compile()` 静检、桌面违规脚本清理、`.venv/dist` 脱水确认、权威 `docs/` 合并与 `README/TASK` 对齐。
+* **【联动技能】**：[`workspace-ops-audit`](../../workspace-ops-audit/SKILL.md)
+  - *触发示例*：“对这个文件夹做全区扫描、无用脚本清理、docs 合并与文档对齐”。
 
 ---
 

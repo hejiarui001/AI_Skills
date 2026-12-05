@@ -4,7 +4,7 @@ version: 1.0.0
 description: "STOP AND VERIFY before irreversible actions (SQL DROP/TRUNCATE/broad DELETE, gsutil rm, gcloud project/DB delete). Requires explicit user consent."
 license: Apache-2.0
 metadata:
-  version: v1
+  version: v1.0.0
   publisher: google
 ---
 

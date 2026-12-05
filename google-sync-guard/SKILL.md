@@ -32,15 +32,15 @@ flowchart TD
 ## 2. 存储规范与目录定义 (Schema A)
 
 所有数据完全内聚在 Agent 配置栈内，不污染工作区与外部磁盘：
-* **根目录**：`C:\Users\hejia\.gemini\sync_buffer\`
-* **待同步队列**：`C:\Users\hejia\.gemini\sync_buffer\Queue\`
-  * `Sheets\`：表格增量行数据
-  * `Docs\`：文档及 Markdown 草稿
-  * `Drive\`：固件、BOM 表与附件实体
-  * `Calendar\`：日程事件
-* **已同步归档**：`C:\Users\hejia\.gemini\sync_buffer\Archived\`
-* **运行日志**：`C:\Users\hejia\.gemini\sync_buffer\Logs\`
-* **熔断锁标志**：`C:\Users\hejia\.gemini\sync_buffer\CircuitBreaker.lock`
+* **根目录**：`~/.gemini/sync_buffer/`
+* **待同步队列**：`~/.gemini/sync_buffer/Queue/`
+  * `Sheets/`：表格增量行数据
+  * `Docs/`：文档及 Markdown 草稿
+  * `Drive/`：固件、BOM 表与附件实体
+  * `Calendar/`：日程事件
+* **已同步归档**：`~/.gemini/sync_buffer/Archived/`
+* **运行日志**：`~/.gemini/sync_buffer/Logs/`
+* **熔断锁标志**：`~/.gemini/sync_buffer/CircuitBreaker.lock`
 
 ---
 
@@ -48,20 +48,20 @@ flowchart TD
 
 ```bash
 # 1. 综合状态检查 (查看熔断锁与待办队列)
-python C:\Users\hejia\.gemini\config\skills\google-sync-guard\scripts\sync_guard_cli.py status
+python ~/.gemini/config/skills/google-sync-guard/scripts/sync_guard_cli.py status
 
 # 2. 探针测速 (耗时 ~200ms)
-python C:\Users\hejia\.gemini\config\skills\google-sync-guard\scripts\sync_guard_cli.py probe
+python ~/.gemini/config/skills/google-sync-guard/scripts/sync_guard_cli.py probe
 
 # 3. 措施落盘 (以 Sheets 为例存入 Queue/Sheets/)
-python C:\Users\hejia\.gemini\config\skills\google-sync-guard\scripts\sync_guard_cli.py enqueue --service sheets --name "BOM_List" --data '{"part":"STM32F401","qty":5}' --note "样板采购"
+python ~/.gemini/config/skills/google-sync-guard/scripts/sync_guard_cli.py enqueue --service sheets --name "BOM_List" --data '{"part":"STM32F401","qty":5}' --note "样板采购"
 
 # 4. 触发安全熔断并全线关闭
-python C:\Users\hejia\.gemini\config\skills\google-sync-guard\scripts\sync_guard_cli.py trip --reason "Clash proxy disconnected"
+python ~/.gemini/config/skills/google-sync-guard/scripts/sync_guard_cli.py trip --reason "Clash proxy disconnected"
 
 # 5. 再次唤醒时：自动前置回放并解锁
-python C:\Users\hejia\.gemini\config\skills\google-sync-guard\scripts\sync_guard_cli.py reconcile
+python ~/.gemini/config/skills/google-sync-guard/scripts/sync_guard_cli.py reconcile
 
 # 6. 查看待办列表
-python C:\Users\hejia\.gemini\config\skills\google-sync-guard\scripts\sync_guard_cli.py list
+python ~/.gemini/config/skills/google-sync-guard/scripts/sync_guard_cli.py list
 ```

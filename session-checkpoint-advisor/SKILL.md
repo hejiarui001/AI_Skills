@@ -1,7 +1,7 @@
 ---
 name: session-checkpoint-advisor
 version: 1.3.0
-description: "会话回退与断点续接顾问：本地 0 Token 内省、精确时间轴锚点、二轮熔断、删前批量提炼与免探接力 Prompt。Trigger on: 回退, 回退记录, 会话太长, 重开会话, 精简上下文, 清理对话, 删除会话, 总结会话, rewind, checkpoint。"
+description: "会话回退与断点续接：0-Token 内省、时间轴锚点、二轮熔断、删前批量提炼与免探接力。Trigger on: 回退, 会话太长, 重开会话, 清理对话, 删除会话, 总结会话, rewind, checkpoint。"
 license: Apache-2.0
 metadata:
   version: v1.3.0
@@ -51,7 +51,7 @@ metadata:
 
 ## 3. 深度参考实战库 (Authoritative Playbook)
 
-* 📘 **实战暗坑与 9 大认知铁律**：[`references/ground_truth_lessons.md`](file:///C:/Users/hejia/.gemini/config/skills/session-checkpoint-advisor/references/ground_truth_lessons.md)
-* 📘 **决策树与场景对照表**：[`references/checkpoint_decision_tree.md`](file:///C:/Users/hejia/.gemini/config/skills/session-checkpoint-advisor/references/checkpoint_decision_tree.md)
-* 📘 **破局重生 Prompt 模板库**：[`references/prompt_templates.md`](file:///C:/Users/hejia/.gemini/config/skills/session-checkpoint-advisor/references/prompt_templates.md)
-* 📘 **删会话前批量提炼归档 SOP**：[`references/workspace_cleanup_archive.md`](file:///C:/Users/hejia/.gemini/config/skills/session-checkpoint-advisor/references/workspace_cleanup_archive.md)
+* 📘 **实战暗坑与 9 大认知铁律**：[`references/ground_truth_lessons.md`](references/ground_truth_lessons.md)
+* 📘 **决策树与场景对照表**：[`references/checkpoint_decision_tree.md`](references/checkpoint_decision_tree.md)
+* 📘 **破局重生 Prompt 模板库**：[`references/prompt_templates.md`](references/prompt_templates.md)
+* 📘 **删会话前批量提炼归档 SOP**：[`references/workspace_cleanup_archive.md`](references/workspace_cleanup_archive.md)

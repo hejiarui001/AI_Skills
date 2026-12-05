@@ -21,20 +21,20 @@ When the user inquires about literature, research papers, datasheets, or citatio
 1. **Search Zotero Library**:
    Execute the local Python CLI:
    ```bash
-   python "C:\Users\hejia\.gemini\config\skills\zotero-assistant\scripts\zotero_cli.py" search "<keyword>" --limit 5
+   python "~/.gemini/config/skills/zotero-assistant/scripts/zotero_cli.py" search "<keyword>" --limit 5
    ```
    Or list recent items if no keyword is specified:
    ```bash
-   python "C:\Users\hejia\.gemini\config\skills\zotero-assistant\scripts\zotero_cli.py" recent --limit 5
+   python "~/.gemini/config/skills/zotero-assistant/scripts/zotero_cli.py" recent --limit 5
    ```
 2. **Inspect Metadata & Attachments**:
    If a specific item needs deeper analysis, call `get`:
    ```bash
-   python "C:\Users\hejia\.gemini\config\skills\zotero-assistant\scripts\zotero_cli.py" get <itemID>
+   python "~/.gemini/config/skills/zotero-assistant/scripts/zotero_cli.py" get <itemID>
    ```
    Check the `pdf_paths` field in the JSON response.
 3. **Full-Text Analysis**:
-   If a valid local PDF path exists (e.g., in `C:\Users\hejia\Zotero\storage\...`), use `read_file` to read the document content and answer the user's research, mathematical, or firmware questions directly.
+   If a valid local PDF path exists (e.g., in `~/Zotero/storage/...`), use `read_file` to read the document content and answer the user's research, mathematical, or firmware questions directly.
 4. **Safety Guarantee**:
    All database connections use `file:...mode=ro` (read-only SQLite). Never execute write or mutate queries against `zotero.sqlite`.
 

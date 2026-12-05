@@ -21,3 +21,9 @@
 - **服务端**：启用 `sniff`，强制 `bittorrent` 与 `ip_is_private` 走 `reject`；对外分享槽位（`reserved-peer-*`）配置 `auth_user` 路由规则，仅放行白名单域名与 DoH，其余流量 `reject`。
 - **客户端**：统一锁死 `GLOBAL -> [DIRECT]` 防止误开全局吸干流量，下载器/BT/国内进程直连，`MATCH,DIRECT` 兜底；敏感配置与节点账本仅存外部私有目录（如 `E:\Internet\Messages\`），严禁入 Git。
 - **DNS 泄露守护**：定期检查本机网卡 DNS、IPv6 绑定状态与代理分流规则，异常时触发桌面置顶告警。
+
+## 4. `ProxyJump` 跳板巡检与 DNS 泄露闭环 (v1.1 新增)
+- **跳板单次聚合采集**：本机经代理直连 VPS SSH 易受路由切换或校园网干扰，推荐先确认内网跳板（如 `noc` -> `VPS:443` 连通），再通过一次 `ssh -J <jump_host> <vps>` 聚合输出 `sing-box` 状态、`journalctl -n 80 --no-pager` 与错误统计，避免多轮零碎 SSH 会话触发超时或风控。
+- **教育网/内网 DNS 泄露排查 (`dns_guard.py`)**：
+  1. 巡检出口 IP 符合落地节点（如 `23.238.22.145`）但仍检测到境内/教育网 DNS 时，优先核查物理网卡/WSL 虚拟网卡是否继承了 DHCP 下发的境内 DNS、IPv6 DNS 未接管或 Mihomo `dns.nameserver-policy` / `fake-ip` 绕过；
+  2. 巡检报告与快照严格落盘至外部私有目录（如 `E:\Internet\Messages\RackNerd_VPS\audits\`），严禁写入工作区或入 Git。

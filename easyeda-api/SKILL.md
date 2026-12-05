@@ -6,7 +6,7 @@ license: MIT
 compatibility: Requires Node.js 18+, EasyEDA Pro desktop client with extension support
 metadata:
   author: JLCEDA
-  version: "1.2.0"
+  version: v1.2.0
   openclaw:
     requires:
       bins:

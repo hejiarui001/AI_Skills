@@ -1,55 +1,45 @@
 ---
 name: routeros-network-master
-version: 1.3.0
-description: "MikroTik RouterOS v7 运维：双轨灾备、192.168.8.x 命脉防护、Bridge Horizon 硬件隔离与 agent-operator 最小权限。Trigger on: routeros, ros, mikrotik, 巡检路由, horizon, 远程防失联。"
+version: 1.4.0
+description: "MikroTik RouterOS v7 运维：192.168.8.x 命脉防护、Bridge Horizon 隔离、WAN/Suricata IPS 联动与 PoLP。Trigger on: routeros, ros, mikrotik, 巡检路由, horizon, suricata, 远程防失联。"
 license: Apache-2.0
 metadata:
-  version: v1.3.0
+  version: v1.4.0
   author: Antigravity
 ---
 
-# RouterOS & P2P Mesh Network Master Suite (路由系统运维与穿透网络大师)
+# RouterOS & Edge NOC Master Suite (v1.4)
 
-本技能覆盖 MikroTik RouterOS (v7.x) 核心架构运维、外置存储寿命保护、双轨灾备脚本部署、二层硬件端口隔离 (Bridge Horizon)、P2P 穿透（EasyTier/Tailscale）与二级网关远程命脉连续保护。
+覆盖 MikroTik RouterOS (v7.x) 架构运维、MicroSD 保护、双轨灾备、二层硬件端口隔离 (Bridge Horizon)、WAN 新连接审计、M710q 边缘节点 Suricata IPS 联动与 `192.168.8.x` 远程命脉保护。
 
 ---
 
 ## 1. 核心铁律（硬核防护红线）
 
-1. **远程命脉通道最高保护原则**：`ether2`（承载 `192.168.8.x` 二级网关）为用户远程接入的唯一控制通道。任何防火墙、路由、NAT 或流控变更，必须置顶放行 `ether2`，且任何网络操作前后**强制执行 `verify_remote_safety.py` 五层探活自检**；
-2. **SD 卡写损耗与 FAT32 崩溃物理隔离**：MIPS 架构路由器（如 hEX mmips）严禁将高频写入的 SQLite WAL 数据库（如 User-Manager）置于外置 MicroSD 卡；必须收敛至板载 Flash，并使用双轨 `:do on-error` 容灾脚本；
-3. **P2P 穿透与 TUN 代理仲裁标准**：Tailscale / EasyTier 穿透依赖对称端口与 STUN UDP 探测。TUN 代理必须切换为 `mixed` 或 `system` 堆栈，杜绝 `gvisor` 重打包导致源端口漂移；
-4. **工业级最小权限控制与严禁过度授权红线 (PoLP & IAM Hardening)**：
-   * 自动化运维账号必须绑定受限组（`agent-operator`），严格放行 `ssh,read,write,test,sensitive,api,rest-api`，绝对封死 `!reboot,!policy,!password,!sniff,!winbox,!web`；
-   * 备份操作优先使用 PoLP 兼容的 `/export` 文本导出，二进制 `.backup` 涉及全凭据哈希留交管理员手动或本地调度；
-5. **二层硬件端口隔离与规则有效性铁律 (Bridge Horizon & Zero Invalid Policy)**：
-   * 同网桥物理从属端口之间严禁使用三层 IP Filter 假隔离（被硬件卸载绕过且触发 invalid），强制配置二层 **Bridge Port Horizon** (`horizon=10`) 实现芯片线速隔离；
-   * 防火墙从属口匹配必须采用主网桥 (`bridge-lan`) 结合源/目的 IP 地址，严禁直接匹配从属物理口；
-   * 自动化巡检必须嵌入 `invalid == true` 拦截与核心规则零命中 (`packets == 0`) 审计门禁。
+1. **远程命脉通道最高保护**：`ether2`（`192.168.8.x` 二级网关）为唯一远程控制命脉。任何防火墙/路由/NAT 变更须置顶放行 `ether2`，且变更前后**强制执行 `verify_remote_safety.py` 五层探活自检**；
+2. **SD 卡写损耗物理隔离**：MIPS 架构（如 hEX mmips）严禁将 SQLite WAL 高频写库置于外置 MicroSD 卡；收敛至板载 Flash，并用 `:do on-error` 双轨容灾脚本；
+3. **P2P 穿透与 TUN 仲裁**：TUN 代理须切至 `mixed` 或 `system` 堆栈，杜绝 `gvisor` 重打包引发 UDP 源端口漂移；
+4. **PoLP 最小权限红线**：运维账号收敛在 `agent-operator`（`ssh,read,write,test,sensitive,api,rest-api`），封死 `!reboot,!policy,!password,!sniff,!winbox,!web` 并收紧 `address`；备份优先 `/export`；
+5. **二层硬件端口隔离与零失效门禁**：同网桥从属口禁止用 L3 IP Filter 假隔离，强制配置二层 **Bridge Port Horizon** (`horizon=10`)；L3 匹配改用主网桥 (`bridge-lan`) + IP；巡检强制拦截 `invalid == true` 与 `packets == 0` 假阳性；
+6. **WAN 审计、边缘 IPS 联动与三端容灾**：
+   * `input` 链采用 `wan-new-input` 新连接审计链 + 两阶段 PSD 防误杀（`35/50`），淘汰 Port Knocking 与手工 `Clamp-MSS-for-PPPoE`（回归 PPPoE 动态协商）；`/ip/service` 收紧至受控内网并保留 The Dude 回环；
+   * `switch1` 硬件端口镜像（`ether1 -> ether4`）对接 M710q 边缘节点（`/opt/00~04` 五层规范目录）Suricata + `ips_ros_sync.py` 自动封禁；异地快照脚本须排除 Syncthing 大目录与历史日志。
 
 ---
 
-## 2. 内置辅助工具链 (Scripts)
+## 2. 内置辅助工具链与意图映射
 
-| 脚本工具 | 核心功能 | 调用方法 (Cross-Platform) |
-| :--- | :--- | :--- |
-| **`verify_remote_safety.py`** | 远程命脉与网络五层探活自检（ARP/Ping/DNS/HTTP/Port） | `python scripts/verify_remote_safety.py` |
-| **`diagnose_routeros.py`** | ROS 全系统状态、存储空间与 CPU 负载巡检 | `python scripts/diagnose_routeros.py` |
-| **`check_p2p_mesh.py`** | P2P 穿透拓扑、DERP 中继与 Direct 状态诊断 | `python scripts/check_p2p_mesh.py` |
-
----
-
-## 3. 常见意图与指令映射
-
-* **巡检主路由**：执行 `diagnose_routeros.py`，核验 SD 卡读写状态、内存占用与固件版本；
-* **测试远程命脉与断网回滚**：执行 `verify_remote_safety.py`，若出现链路异常立即阻断变更；
-* **排查 P2P 穿透打洞**：执行 `check_p2p_mesh.py`，核验是否命中直连或中继；
-* **排查网桥端口隔离与无效规则**：查阅 `references/hardware_offload_vs_firewall_pitfalls.md`。
+| 脚本 / 意图 | 核心功能与调用方法 |
+| :--- | :--- |
+| **`verify_remote_safety.py`** | 远程命脉五层探活（ARP/Ping/DNS/HTTP/Port）：`python scripts/verify_remote_safety.py` |
+| **`diagnose_routeros.py`** | ROS 状态、SD 卡健康与内存巡检：`python scripts/diagnose_routeros.py` |
+| **`check_p2p_mesh.py`** | P2P 穿透、DERP 中继与 Direct 诊断：`python scripts/check_p2p_mesh.py` |
+| **排障 / 端口隔离 / IPS** | 查阅下方 `references/` 手册（含 SOP-01~09 及 `ProxyJump` 跳板巡检规范） |
 
 ---
 
-## 4. 深度参考手册
+## 3. 深度参考手册
 
-* 📘 **标准排障 SOP 手册**：查阅 [`references/routeros_ops_sop.md`](file:///C:/Users/hejia/.gemini/config/skills/routeros-network-master/references/routeros_ops_sop.md)（含 MicroSD 只读自愈、双轨灾备、PoLP 权限规约与 SOP-08 硬件隔离审计）。
-* ⚡ **二层硬件卸载与端口隔离避坑手册**：查阅 [`references/hardware_offload_vs_firewall_pitfalls.md`](file:///C:/Users/hejia/.gemini/config/skills/routeros-network-master/references/hardware_offload_vs_firewall_pitfalls.md)。
-* 🌐 **P2P 串流与穿透架构**：查阅 [`references/ROUTEROS_P2P_GUIDE.md`](file:///C:/Users/hejia/.gemini/config/skills/routeros-network-master/references/ROUTEROS_P2P_GUIDE.md)。
+* 📘 **标准排障 SOP 手册 (SOP-01 ~ SOP-09)**：[`references/routeros_ops_sop.md`](references/routeros_ops_sop.md)
+* ⚡ **二层硬件卸载与端口隔离避坑手册**：[`references/hardware_offload_vs_firewall_pitfalls.md`](references/hardware_offload_vs_firewall_pitfalls.md)
+* 🌐 **P2P 串流与穿透架构**：[`references/ROUTEROS_P2P_GUIDE.md`](references/ROUTEROS_P2P_GUIDE.md)

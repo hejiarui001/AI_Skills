@@ -34,4 +34,4 @@ metadata:
 
 ## 2. 深度参考手册
 
-* 📘 **包管理器检测大表与多平台对照**：查阅 [`references/package_managers.md`](file:///C:/Users/hejia/.gemini/config/skills/managing-python-dependencies/references/package_managers.md)。
+* 📘 **包管理器检测大表与多平台对照**：查阅 [`references/package_managers.md`](references/package_managers.md)。

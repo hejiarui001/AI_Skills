@@ -101,3 +101,17 @@
      将所有在 `/ip firewall filter` 中直接指定物理从属口的规则，统一修正为 `in-interface=bridge-lan` 搭配 `src-address=<目标IP>`；
   3. **清理失效规则**：移除原三层无用的 L3 跨网桥端口双向丢弃规则；
   4. **运行全量健康断言**：运行自动化巡检，确认全表 `invalid: true` 数量彻底归零。
+
+---
+
+## SOP-09: WAN 新连接审计链 (wan-new-input)、M710q 硬件镜像 IPS 联动与三端容灾闭环
+
+* **防火墙与链路收敛要点**：
+  1. **废弃冗余机制**：清理失效 `pppoe-server`、冗余特定口 `NAT` 及高误报的 Port Knocking；禁用 Mangle 手工 `Clamp-MSS-for-PPPoE`，回归 PPPoE 动态 MTU/MSS 协商；
+  2. **WAN 新连接审计 (`wan-new-input`)**：在 `input` 链对 `connection-state=new` 跳入 `wan-new-input`，依次配置可信管理列表 `Trusted_WAN_Mgmt`、ICMP 限速、两阶段二次确认 PSD 探测（如门限 `35/50` 防误杀）与末尾 `WAN drop` 兜底；
+  3. **管理服务与账号收口**：`/ip/service` (`ssh`/`www`/`winbox`/`api`) 白名单收紧至受控管理网段（`192.168.188.0/24, 192.168.8.0/24`）并保持 The Dude `127.0.0.1` 回环；`agent-operator` 账号 `address` 绑定来源网段与单把 `ed25519` 公钥。
+* **M710q 边缘节点 (`/opt/00~04`) 与 Suricata IPS 联动**：
+  1. **目录标准化**：边缘节点统一收敛为 `/opt/00_infrastructure`、`01_networking`（含 `suricata/`）、`02_monitoring`、`03_dev_workspaces`、`04_data_backups`，清理过期遗留目录与家目录临时脚本；
+  2. **硬件镜像与自动同步**：RouterOS 开启 `switch1` 端口镜像（`ether1 -> ether4`）送入 M710q 旁路网卡；`suricata` 联动 `ips_ros_sync.py`（变更前必先 `--dry-run` 校验）自动将高危攻击源写入 ROS 黑名单；
+  3. **跨节点跳板采集**：当客户端经代理直连外网不稳定时，优先通过边缘节点执行单次聚合 SSH 采集，避免循环探测超时；
+  4. **三端异地容灾**：主路由 SD 卡（`04:00`）→ M710q 拉取（`03:00`）+ 本地轻量快照（`03:10`，`backup.sh` 须 `--exclude` 大型 `syncthing/data` 与 Suricata 历史日志）→ 控制端定期冷备至 `E:\Internet\` 外部私有目录。
