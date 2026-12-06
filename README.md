@@ -1,5 +1,5 @@
 # AI Skills - Antigravity Agent Professional Skills Repository
-# Antigravity 智能体专业技能全量矩阵仓库 (v4.1.1 精炼架构版)
+# Antigravity 智能体专业技能全量矩阵仓库 (v4.2.0 精炼架构版)
 
 > **远端同步仓库**：`https://github.com/hejiarui001/AI_Skills.git`  
 > **多端部署路径**：
@@ -48,7 +48,7 @@
 ### 2. 系统管理与学术办公 (System, Academic & Utility Suite - 6 项)
 | 技能标识 | 当前版本 | 核心能力与架构定位 | 入口文档 |
 | :--- | :---: | :--- | :--- |
-| **`invoice-audit-master`** | `1.12.1` | 高校发票审计、支付时间命名、散件电子元件命名、多票卡片合并、Excel 动态行高与 11 列总账 | [SKILL.md](./invoice-audit-master/SKILL.md) |
+| **`invoice-audit-master`** | `1.13.0` | 高校发票审计、支付时间命名、全量单源总账同步、代付命名与订单号账号路由、多票卡片合并与 11 列总账 | [SKILL.md](./invoice-audit-master/SKILL.md) |
 | **`pc-maintenance-master`** | `2.4.0` | 系统体检、40 款兵器库、双系统租约交接、重装指南备份与多进程全树强杀 | [SKILL.md](./pc-maintenance-master/SKILL.md) |
 | **`everything-search`** | `1.0.0` | voidtools Everything 本地全盘毫秒级极速检索与文件调阅 | [SKILL.md](./everything-search/SKILL.md) |
 | **`zotero-assistant`** | `1.0.0` | Zotero 本地文献库只读检索、芯片 Datasheet 与学术元数据调阅 | [SKILL.md](./zotero-assistant/SKILL.md) |
@@ -119,7 +119,8 @@ git push origin main; git push origin vX.Y.Z
    * `v3.0.0` ~ `v3.3.0` -> 0-Token 内省/批量提炼、机器门禁、`description` 极限脱水与 `vps-proxy-ops`
    * `v4.0.0` -> 跨平台去硬编码与门禁 v2.0、5 项实战技能升级、新增 `workspace-ops-audit` 与 GCP 五合一 `gcp-bigdata-suite`
    * `v4.1.0` -> `invoice-audit-master v1.12.0`（散件电子元器件 `电子元件{型号}` 命名、Excel 中英文宽动态行高防截断标准与 `_错税号待重开` 隔离状态）
-   * `v4.1.1` -> **`invoice-audit-master v1.12.1`（补齐财务明细报表多发票卡片式合并 `A:G` & `J:M` 仅拆 `H/I` 及看板发票求和防漏算公式规范）**
+   * `v4.1.1` -> `invoice-audit-master v1.12.1`（补齐财务明细报表多发票卡片式合并与看板发票求和防漏算公式规范）
+   * `v4.2.0` -> **`invoice-audit-master v1.13.0`（全量单源总账实时同步与 A 列核查状态保护、`比赛支付宝(申请人名)` 支付方式命名与 28 位支付宝订单号特征段路由校验）**
 3. **本地一键回看历史原版（零上下文消耗）**：
    ```bash
    git show v3.3.0:bigquery-master/SKILL.md
