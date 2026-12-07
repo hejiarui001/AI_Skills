@@ -6,6 +6,22 @@
 
 ---
 
+## [v4.3.0] - 2026-12-06 (`invoice-audit-master v1.14.0`：一凭证一项目铁律、数电票无损紧凑合页与 openpyxl 安全插删行)
+
+**Tag**: `v4.3.0` | **升级技能**: `invoice-audit-master` (`1.13.0 -> 1.14.0`)
+
+<details open>
+<summary>🖨️ 票证完全对应合并规范、PyMuPDF 数电票 clean=False 独立页眉子集化拼合与安全插删行沉淀</summary>
+
+* **`invoice-audit-master` 升级至 `v1.14.0`**：
+  - **一凭证一项目与票证完全对应红线**：同一合并支付凭证对应多张物品发票时统一整单合并为单项目，杜绝共享截图拆分目录；未开齐或票证不完全对应的单据严禁混入新报销单；
+  - **PyMuPDF 数电票无损矢量拼合与紧凑合页**：固化处理中国数电票严禁 `clean=True`（防“小计/合计”位移）、强制 `show_pdf_page` + 独立页眉层 `subset_fonts()` 叠加（防 `.ttc` 全量嵌入膨胀至 GB 级）+ 原始截图字节直通 + `garbage=3, deflate=True, clean=False`（运行环境锁定 `pymupdf<2` 避开 `onnxruntime`）；支持单/双票与竖屏截图逆时针 90° 同向横翻紧凑合页，打印页数压缩近 50%；
+  - **`openpyxl` 拆并-平移-重并防重叠规范**：插删行前强制拆并受影响合并单元格并在平移后重建，交付前校验 0 重叠 / 0 空值 / A 列无损，详尽细则下沉至 [`references/lifecycle_and_extraction_guide.md`](invoice-audit-master/references/lifecycle_and_extraction_guide.md) 6.6 节。
+
+</details>
+
+---
+
 ## [v4.2.0] - 2026-12-05 (`invoice-audit-master v1.13.0`：全量单源总账同步、支付方式统一命名与订单号账号路由校验)
 
 **Tag**: `v4.2.0` | **升级技能**: `invoice-audit-master` (`1.12.1 -> 1.13.0`)
