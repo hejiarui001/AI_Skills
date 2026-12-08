@@ -6,6 +6,22 @@
 
 ---
 
+## [v4.3.2] - 2026-12-07 (`invoice-audit-master v1.14.2`：数电票红色发票监制章注释层固化与原件零修改护栏)
+
+**Tag**: `v4.3.2` | **升级技能**: `invoice-audit-master` (`1.14.1 -> 1.14.2`)
+
+<details open>
+<summary>🔴 修复 PyMuPDF show_pdf_page 静默丢弃数电票 Stamp 注释层导致红章消失的顽疾</summary>
+
+* **`invoice-audit-master` 修订至 `v1.14.2`**：
+  - **原始发票零修改红线**：明文固化严禁修改任何原始发票 PDF（`27赛季`、`物料材料明细`、`发票汇总` 保持 0 字节改动与 MD5 一致），仅允许控制拼版打印输出的布局与旋转方向；
+  - **内存 `bake(annots=True, widgets=True)` 固化红章注释层**：针对中国数电票普遍（实战 >75%）将红色`全国统一发票监制章`存于 PDF `Stamp` 注释层、被 `show_pdf_page()` 静默丢弃的问题，强制拼合前在内存中对只读打开的临时源文档调用 `bake(annots=True, widgets=True)` 再矢量嵌入，并沉淀读取嵌入 Form XObject `/Matrix` 精确旋转角以原位无损补章的修复范式；
+  - **目视抽检补充红章核验**：渲染 PNG 抽检清单显式纳入红章完整性、椭圆比例与旋转方向对齐检查。
+
+</details>
+
+---
+
 ## [v4.3.1] - 2026-12-06 (`invoice-audit-master v1.14.1`：Batch 4 实战复盘补丁——拆票差集防漏、禁非等比拉伸、专项用途清洗与防句柄锁封存)
 
 **Tag**: `v4.3.1` | **升级技能**: `invoice-audit-master` (`1.14.0 -> 1.14.1`)
