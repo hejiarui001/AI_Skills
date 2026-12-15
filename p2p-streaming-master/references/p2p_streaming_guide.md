@@ -74,3 +74,10 @@
 1. 临时启动 Tailscale：运行 `E:\AI_Workspace\Tools\enable_tailscale_autostart.bat`；
 2. 平板打开 Tailscale APP 连接；
 3. Moonlight 中添加 PC 的 Tailscale IP（`100.117.118.91`）作为备用连接入口。
+
+### SOP-04: Linux `easytier.service` 203/EXEC 死循环与 RPC 监控修复
+* **故障特征**：跨双系统（NTFS/Syncthing）同步后，Linux 端 `easytier.service` 反复报错 `status=203/EXEC` 进入重启死循环，或服务在线但 `easytier-cli peer` 无法读取对端状态；
+* **治理步骤**：
+  1. 补齐二进制可执行权限：`chmod +x 03_EasyTier_Mesh/bin/linux/easytier-{core,cli,web}`；
+  2. 核查 `config/easytier.toml`：顶层配置开启 `rpc_portal = "127.0.0.1:15888"`，并将 `dev_name = "easytier0"` 放入 `[flags]` 段内；
+  3. 重启服务 `sudo systemctl restart easytier.service` 并运行 `easytier-cli peer` 验证对端（如 `noc`）P2P 直连 RTT 与 0% 丢包。

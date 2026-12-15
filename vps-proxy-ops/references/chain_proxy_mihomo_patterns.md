@@ -18,3 +18,27 @@
 ## 4. 守护哨兵与静默运行
 - **16s 守护哨兵**：后台轻量探活 Google 204，连续 2 次阻断自动触发救砖切流，并启用 `45s` 防震荡冷却。
 - **Windows 无黑框托盘**：入口采用 `.pyw` / `pythonw.exe` + `kernel32.FreeConsole()` 脱壳，配合 Win32 `Shell_NotifyIcon` 驻留系统托盘。
+
+## 5. Clash Verge Rev UI 字段边界与 `geosite:cn` 测漏域防护
+- **UI 独占字段禁入 `Script.js`**：`tun.strict-route`、`tun.route-exclude-address`、`tun.dns-hijack` 由 Clash Verge UI (`config.yaml`) 独占接管；若写入全局扩展脚本 `Script.js` 会被内核/UI 丢弃并产生告警。`Script.js` 仅应接管：
+  - `ipv6: false`、`global-client-fingerprint: chrome`；
+  - `dns`（动态识别 `MATCH` 出口组名并拼装 `#<Group>` 远端 DoH + `respect-rules: true` + `nameserver-policy`）；
+  - `rules` 头部置顶补丁规则。
+- **`geosite:cn` 误收录 `browserleaks.com` 陷阱**：实测 `geosite.dat` 的 `cn` 集合包含 `browserleaks.com`，若未在 `rules` 头部显式置顶代理，访问该站会命中 `GeoSite(cn) -> DIRECT` 直接暴露国内宽带真实 IP（而 DNS 探针却全走美国远端 DoH，极易造成误判）。必须在 `Script.js` 头部规则与 `nameserver-policy` 中强制将以下测漏域指向代理组与远端 DoH：
+  - `browserleaks.com`、`browserleaks.org`、`ipleak.net`、`whoer.net`、`iphey.com`、`pixelscan.net`、`bash.ws`、`dnsleaktest.com`。
+
+## 6. Linux 物理网卡防 IPv6 旁路与浏览器进程级指纹隔离
+- **无断线清除 IPv6 DNS 旁路与主机名广播**：
+  - `nmcli connection modify "<conn>" ipv6.method disabled ipv4.dhcp-send-hostname no`
+  - `nmcli device reapply <iface>`（清除 `fe80::` IPv6 DNS 旁路，同时保留静态 IP 如 `192.168.8.2/24` 且不改 MAC，避免 SSH/会话闪断）。
+- **Chrome 企业级防泄漏策略**（`/etc/opt/chrome/policies/managed/antigravity_privacy.json`）：
+  - 固化 `WebRtcIPHandling: "disable_non_proxied_udp"`、`BuiltInDnsClientEnabled: false`、`DnsOverHttpsMode: "off"`、`NetworkPredictionOptions: 2`、`DefaultGeolocationSetting: 2`、`QuicAllowed: false`。
+- **进程级美西同州时区对齐（不改宿主机北京时间）**：
+  - 通过独立 `--user-data-dir`、`.desktop` 覆写或隔离启动脚本（如 `04_Proxy_Switcher/启动美西纯净浏览器.sh`）传入 `--proxy-server=http://127.0.0.1:7897`、`--host-resolver-rules="MAP * ~NOTFOUND , EXCLUDE 127.0.0.1"` 与 `env TZ=America/Los_Angeles LANG=en_US.UTF-8`；
+  - 保持浏览器时区与落地 VPS 所在州（如 RackNerd LA `California`）严格一致，避免跨州时区差（如 `America/Anchorage` 差 1 小时）触发风控扣分。
+
+## 7. Clash Verge Linux `.deb` 无损升级防失联范式
+- **机制陷阱**：Clash Verge `.deb` 的 `prerm` 脚本会执行 `clash-verge-service-uninstall`，但 `postinst` **不会自动重装系统服务**，直接安装升级会导致 TUN/系统服务失效断网。
+- **原子升级链路**：
+  1. 节点单线程限速时，使用多线程 Range 分片并发下载官方 `.deb` 并执行 SHA256 校验；
+  2. 在单条原子指令内依次完成：`sudo dpkg -i <pkg>.deb && sudo /usr/bin/clash-verge-service-install`，随后携带桌面环境变量重启 `clash-verge`。

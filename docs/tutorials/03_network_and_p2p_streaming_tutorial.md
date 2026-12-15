@@ -102,4 +102,7 @@
 
 1. **Sunshine Headless 锁屏崩溃**：PC 处于无物理显示器状态时，必须启用虚拟显示器驱动（固定 2560x1600@60Hz），否则视频编码器抓屏失败闪退；
 2. **TUN 代理导致 P2P 无法打洞**：Clash Verge 的 gVisor 堆栈会重新打包 UDP 源端口导致端口漂移，必须将网络堆栈设为 `mixed` 或在规则中将 STUN UDP `3478` 与 EasyTier UDP `11010` 直连放通；
-3. **MobaXterm 登录 ROS 语法报错**：禁用 MobaXterm 的“Auto-detect terminal size”，避免其发送 `ESC[6n` 探针触发 CLI 报错。
+3. **MobaXterm 登录 ROS 语法报错**：禁用 MobaXterm 的“Auto-detect terminal size”，避免其发送 `ESC[6n` 探针触发 CLI 报错；
+4. **Clash Verge UI 字段边界与 `geosite:cn` 测漏域误直连**：`tun.strict-route`/`route-exclude-address`/`dns-hijack` 须在 UI (`config.yaml`) 固化，勿写入全局 `Script.js`；实测 `geosite:cn` 误收录 `browserleaks.com`，必须在 `Script.js` 头部规则与 `nameserver-policy` 中显式置顶 `browserleaks.*`、`ipleak.net`、`whoer.net`、`bash.ws`、`dnsleaktest.com` 等测漏域；
+5. **Linux 零泄漏指纹对齐与 `.deb` 升级防失联**：用 `nmcli` 无断线关闭 `ipv6.method` 与 DHCP 主机名广播；通过 Chrome 企业策略 + 进程级 `TZ=America/Los_Angeles LANG=en_US.UTF-8` 对齐落地节点同州时区；`.deb` 升级须在原子指令内补跑 `/usr/bin/clash-verge-service-install`（`prerm` 会卸载服务但 `postinst` 不重装）；
+6. **EasyTier Linux `+x` 权限丢失与 RPC 陷阱**：跨 NTFS/Syncthing 同步后须恢复 `bin/linux/easytier-*` 可执行位防 `203/EXEC` 重启死循环，且 `easytier.toml` 须顶层配 `rpc_portal` 并将 `dev_name = "easytier0"` 放入 `[flags]` 段。

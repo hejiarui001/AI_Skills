@@ -6,6 +6,24 @@
 
 ---
 
+## [v4.4.0] - 2026-12-15 (沉淀 Linux 全链路零 DNS 泄漏、美西指纹对齐、Clash Verge 升级与 EasyTier 权限修复实战)
+
+**Tag**: `v4.4.0` | **升级技能**: `vps-proxy-ops` (`1.1.0 -> 1.2.0`)、`p2p-streaming-master` (`1.0.0 -> 1.1.0`)
+
+<details open>
+<summary>🐧 吸收 Ubuntu 端 12-16 实战留言区 4 项高价值网络经验与 EasyTier 跨端排障闭环</summary>
+
+* **`vps-proxy-ops` 升级至 `v1.2.0`**：
+  - **Clash Verge `Script.js` 边界与 `geosite:cn` 测漏域防护**：明确 `tun.strict-route` / `route-exclude-address` / `dns-hijack` 由 UI (`config.yaml`) 独占接管；沉淀 `geosite:cn` 误收录 `browserleaks.com` 导致真实 IP 直连暴露的根因与置顶规则/DoH 白名单清单；
+  - **Linux 物理网卡防 IPv6 旁路与美西同州指纹隔离**：固化 `nmcli` 无断线关闭 `ipv6.method` 与 DHCP 主机名广播、Chrome 企业防泄漏策略 (`/etc/opt/chrome/policies/managed/`) 与进程级 `TZ=America/Los_Angeles LANG=en_US.UTF-8` 隔离规范；
+  - **Clash Verge `.deb` 无损升级范式**：沉淀 `dpkg -i` 后显式补装 `/usr/bin/clash-verge-service-install` 防失联原子指令与多线程 Range 分片下载校验。
+* **`p2p-streaming-master` 升级至 `v1.1.0`**：
+  - **Linux 跨端 `+x` 权限与 RPC 监控修复 (`SOP-04`)**：固化跨 NTFS/Syncthing 同步后校验 `bin/linux/easytier-*` 执行位防 `easytier.service` `203/EXEC` 重启死循环，以及 `easytier.toml` 顶层开启 `rpc_portal` 并将 `dev_name = "easytier0"` 放入 `[flags]` 段的规范。
+
+</details>
+
+---
+
 ## [v4.3.2] - 2026-12-07 (`invoice-audit-master v1.14.2`：数电票红色发票监制章注释层固化与原件零修改护栏)
 
 **Tag**: `v4.3.2` | **升级技能**: `invoice-audit-master` (`1.14.1 -> 1.14.2`)

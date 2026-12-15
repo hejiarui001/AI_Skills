@@ -59,8 +59,8 @@
 | 技能标识 | 当前版本 | 核心能力与架构定位 | 入口文档 |
 | :--- | :---: | :--- | :--- |
 | **`routeros-network-master`** | `1.4.0` | MikroTik ROS v7 堡垒运维、Horizon 隔离、WAN 新连接审计、M710q Suricata IPS 与 PoLP | [SKILL.md](./routeros-network-master/SKILL.md) |
-| **`vps-proxy-ops`** | `1.1.0` | 云端 VPS 加固、非 root `sing-box` REALITY 围栏、Mihomo 链式优选、`ProxyJump` 与 DNS 防泄漏 | [SKILL.md](./vps-proxy-ops/SKILL.md) |
-| **`p2p-streaming-master`** | `1.0.0` | EasyTier 国内高速 Mesh 专网、Moonlight 4K 低延迟串流、NAT 穿透与 230 发阶梯压测 | [SKILL.md](./p2p-streaming-master/SKILL.md) |
+| **`vps-proxy-ops`** | `1.2.0` | 云端 VPS 加固、非 root `sing-box` REALITY、Clash Verge/Mihomo 防泄漏与 Linux 指纹对齐 | [SKILL.md](./vps-proxy-ops/SKILL.md) |
+| **`p2p-streaming-master`** | `1.1.0` | EasyTier 国内 Mesh 专网、Moonlight 4K 串流、Linux `+x`/RPC 守护与 230 发阶梯压测 | [SKILL.md](./p2p-streaming-master/SKILL.md) |
 | **`google-sync-guard`** | `1.0.0` | 实时网络探针、断网熔断、离线写前日志（WAL）与唤醒重放网关 | [SKILL.md](./google-sync-guard/SKILL.md) |
 
 ### 4. 云原生大数据工程 (GCP Cloud & BigData Suite - 1 项合集)
