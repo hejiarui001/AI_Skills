@@ -1,14 +1,14 @@
 ---
 name: skills-navigator
-version: 1.11.0
+version: 1.12.0
 description: "技能库总控台：全量技能导航、上游更新、损坏修复与发布门禁校验。Trigger on: 指令, 技能, 技能清单, 检查更新, 更新技能, 修复技能, menu, help。"
 license: Apache-2.0
 metadata:
-  version: v1.11.0
+  version: v1.12.0
   author: Antigravity
 ---
 
-# Skills Navigator & Update Monitor (v1.11)
+# Skills Navigator & Update Monitor (v1.12)
 
 本地 AI 研发与运维技能库的总控中枢：统筹健康审计、机器发布门禁、上游同步与清单修复。
 
@@ -32,7 +32,7 @@ metadata:
 | **05. 治理与元能力** | `skills-navigator`, `session-checkpoint-advisor`, `workspace-ops-audit`, `notebook-data-science`, `accidental-data-loss-prevention`, `managing-python-dependencies` | 技能门禁与更新、会话内省与删前批量提炼、全区扫描合并清理、数据科学、高危拦截、依赖隔离 |
 
 3. **管理、门禁与修复指令**：
-   * **发布终局机器门禁 (`v2.0`)**：`python .../scripts/verify_release_gate.py [--pre-tag]`（校验版本、`<80` 行、编译、死链、SSOT 一致性、`description` 字节与 Tag）
+   * **发布终局机器门禁 (`v2.1`)**：`python .../scripts/verify_release_gate.py [--pre-tag]`（七重强校验：版本、`<80` 行、编译、死链、SSOT 一致性、`README`/`ARCHITECTURE` 顶栏版本对齐、`description` 字节与 Tag）
    * **一键更新 / 修复**：`python .../check_skills_status.py update <skill>` / `repair <skill>`
 
 ---

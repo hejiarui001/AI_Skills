@@ -27,3 +27,16 @@
 - **教育网/内网 DNS 泄露排查 (`dns_guard.py`)**：
   1. 巡检出口 IP 符合落地节点（如 `23.238.22.145`）但仍检测到境内/教育网 DNS 时，优先核查物理网卡/WSL 虚拟网卡是否继承了 DHCP 下发的境内 DNS、IPv6 DNS 未接管或 Mihomo `dns.nameserver-policy` / `fake-ip` 绕过；
   2. 巡检报告与快照严格落盘至外部私有目录（如 `E:\Internet\Messages\RackNerd_VPS\audits\`），严禁写入工作区或入 Git。
+
+## 5. Google 动态 GeoIP“送中”解封与原生 IPv6 / WARP 双栈精细分流 (v1.3 新增)
+- **故障机理**：Google 采用基于终端遥测（手机 GPS/国内 Wi-Fi BSSID/`zh-CN`）的独立动态 GeoIP 库。高复用机房 IPv4（如 `AS36352`）乃至 Cloudflare WARP 共享 IPv4（`104.28.x.x`）常在 `ipinfo.io` / YouTube 仍显示 `US` 时被 Google 标记为 `CN/HK`（`hkredirect`），导致 AI Studio / Gemini API / Antigravity 报 `HTTP 400 User location is not supported (FAILED_PRECONDITION)`。
+- **双轨纯净 US IPv6 出站架构**：
+  1. **首选 — 机房免费原生 `/64 IPv6` 直出**（如 RackNerd LA DC-03 工单免费申请，SolusVM 核准网关与前缀）：
+     - 传统镜像（无 `netplan`）写入 `/etc/network/interfaces` 并 `ifquery` 校验；清除 `/etc/sysctl.conf` 禁用项，在 `/etc/sysctl.d/99-vps-tuning.conf` 固化 `accept_ra = 0` 与 `use_tempaddr = 0`；
+     - 核验 UFW `IPV6=yes`、`default deny incoming`，双栈仅放通 `22/tcp (LIMIT)`、`443/tcp` 及受控落地端口，并在 `sing-box` 保留全局入站 `::/0` 兜底 `reject`。
+  2. **冷备 / 纯 IPv4 母鸡兜底 — `sing-box` 原生用户态 WireGuard `warp-ep`**：
+     - 不装宿主机 `warp-cli`、不改内核路由与 UFW，直接在 `sing-box` `endpoints` 配置 `warp-ep`（`mtu: 1280`，经 IPv4 `162.159.192.1:2408` 隧道取专用美西 `2a09:bac...` IPv6 出口）。
+- **精细双栈分流与预检防覆盖门禁**：
+  - 全局默认 `dns.strategy = "ipv4_only"`（必须向既有 `dns.servers` 追加 `dns-local`，严禁整块覆盖既有 `dns` 键），普通网页与 `www.google.com` 搜索保持原生 IPv4 `direct`（规避共享 `/64` IPv6 或 WARP 触发搜索验证码）；
+  - 仅对 Google AI / Gemini（14 域）、YouTube（6 域）、OpenAI / ChatGPT（4 域）下发 `action: "resolve", strategy: "prefer_ipv6"` 指向原生 IPv6 `direct`（或 `warp-ep`）；外放槽位 `reserved-peer-*` 严格限制在 `auth_user` 白名单子集内不越界；
+  - **预检与脚本联动**：生产切换前必在 `/tmp` 起独立端口 `sing-box` 实例，用 `https://www.cloudflare.com/cdn-cgi/trace`（勿用对 WARP 限流 `429` 的 `ipinfo.io`）与 AI Studio 实测通过后再原子替换；`manage_peers.py` 增删槽位时必须检测并保留双栈分流规则，防止重置回单栈模板。

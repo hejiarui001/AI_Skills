@@ -21,7 +21,7 @@
 
 ## 5. Clash Verge Rev UI 字段边界与 `geosite:cn` 测漏域防护
 - **UI 独占字段禁入 `Script.js`**：`tun.strict-route`、`tun.route-exclude-address`、`tun.dns-hijack` 由 Clash Verge UI (`config.yaml`) 独占接管；若写入全局扩展脚本 `Script.js` 会被内核/UI 丢弃并产生告警。`Script.js` 仅应接管：
-  - `ipv6: false`、`global-client-fingerprint: chrome`；
+  - `ipv6: false`；对单节点 `proxies[]` 按需注入 `client-fingerprint: "chrome"`（**注意：Mihomo v1.19+ 已废弃顶层 `global-client-fingerprint`，顶层写入会触发内核告警**）；
   - `dns`（动态识别 `MATCH` 出口组名并拼装 `#<Group>` 远端 DoH + `respect-rules: true` + `nameserver-policy`）；
   - `rules` 头部置顶补丁规则。
 - **`geosite:cn` 误收录 `browserleaks.com` 陷阱**：实测 `geosite.dat` 的 `cn` 集合包含 `browserleaks.com`，若未在 `rules` 头部显式置顶代理，访问该站会命中 `GeoSite(cn) -> DIRECT` 直接暴露国内宽带真实 IP（而 DNS 探针却全走美国远端 DoH，极易造成误判）。必须在 `Script.js` 头部规则与 `nameserver-policy` 中强制将以下测漏域指向代理组与远端 DoH：
@@ -42,3 +42,14 @@
 - **原子升级链路**：
   1. 节点单线程限速时，使用多线程 Range 分片并发下载官方 `.deb` 并执行 SHA256 校验；
   2. 在单条原子指令内依次完成：`sudo dpkg -i <pkg>.deb && sudo /usr/bin/clash-verge-service-install`，随后携带桌面环境变量重启 `clash-verge`。
+
+## 8. CFPilot 纯 WS 大陆优选、全局 `Script.js` 防丢失与零中断调优 (v1.3 新增)
+- **CFPilot 生产避坑规范**：
+  1. **禁用 `XHTTP`，锁定纯 `VLESS + WebSocket`**：实测 `XHTTP (mode: packet-up)` 在浏览器高并发下频繁触发 `connect error: context canceled`（单次 0 字节 204 探针呈假阳性），而 `stream-one` 在 CF 未开 gRPC 时死锁；应在面板「入站配置」取消勾选 `VLESS + XHTTP` 并填入自定义数据面域名（SNI/Host），避免默认 `*.pages.dev` 轮换 `NXDOMAIN`。
+  2. **中国大陆第一跳就近原则**：落地出口已固定在美西 VPS 时，CFPilot 手动优选 IP 仅决定“大陆 → Cloudflare 第一跳边缘入口”——应剔除欧洲（`FRA` 反向绕路）与美西直连高抖动 IP（`LAX` `600ms+`），收敛为**纯低延迟香港（`HKG` `310~400ms`、高稳态下行、跨多 IP 段）**，跨洋段交由 Cloudflare 骨干网承载。
+- **全局 `Script.js` 防重导丢失与漫游 DNS 防死锁**：
+  - 在 Clash Verge 中删除并重新导入订阅会销毁旧 `s*.js` 并重置为空模板；裸订阅含被污染的 `fallback` 与域名版 DoH，在大陆直连会触发 `dns resolve failed: couldn't find ip` 死锁。
+  - **工程解**：在**全局扩展脚本 `Script.js`** 中按订阅特征（组名/节点特征）自动识别并接管加固：使用纯 IP 国内 DoH（`https://223.5.5.5/dns-query`），严禁单独写入离开实验室即失联的内网 DNS（如 `192.168.188.2`，必须配 `223.5.5.5` 并发兜底），并在 `GEOSITE,cn` 前置顶拦截 `UDP 443/3478/19302`（防 QUIC 晚高峰握手黑洞与 WebRTC 穿透泄漏）。
+- **物理网卡旁路隔离实测 & Clash Verge `v2.6+` 零中断减负**：
+  - **旁路实测**：校验/调试未激活订阅时，严禁直接切换在线主代理导致 AI 会话断联；应在临时目录拉起绑定物理网卡（如 `WLAN`）的独立端口 `verge-mihomo` 实例完成 `-t` 语法校验与 6~10 路并发 HTTPS 实测。
+  - **UI 卡顿零中断治理**：Verge `v2.6+` 长期驻留卡顿主因是 WebView2 持续绘制流量贝塞尔曲线及后台高频全组测速；将 `url-test`/`fallback` 调为 `interval: 300, lazy: true`，通过生产命名管道发送 **`PATCH /configs` `{"log-level":"warning"}`** 热生效（禁发触发内核重载断流的 `PUT /configs`），日常托盘开启**「轻量模式」**即可零断网释放 ~600 MB WebView2 内存与 GPU 负载。

@@ -1,5 +1,5 @@
 # AI Skills - Antigravity Agent Professional Skills Repository
-# Antigravity 智能体专业技能全量矩阵仓库 (v4.3.2 精炼架构版)
+# Antigravity 智能体专业技能全量矩阵仓库 (v4.5.0 精炼架构版)
 
 > **远端同步仓库**：`https://github.com/hejiarui001/AI_Skills.git`  
 > **多端部署路径**：
@@ -39,9 +39,9 @@
 ### 1. 嵌入式与硬件全栈工程 (Embedded & Hardware Suite - 5 项)
 | 技能标识 | 当前版本 | 核心能力与架构定位 | 入口文档 |
 | :--- | :---: | :--- | :--- |
-| **`embedded-engineering-master`** | `2.6.0` | 端到端软硬件开发、UCA/PIA 总线、MP2672A/CAN 开关选型与无 Office 书签 PDF 导出 | [SKILL.md](./embedded-engineering-master/SKILL.md) |
+| **`embedded-engineering-master`** | `2.7.0` | 端到端软硬件开发、24V同步Buck/SMT载流铜条、立创BOM核验、UCA/PIA 与无 Office PDF | [SKILL.md](./embedded-engineering-master/SKILL.md) |
 | **`embedded-stm32-rules`** | `1.11.0` | STM32 工业编码军规、PIA 四层架构、ST7789/PyQt5 加固与 VOFA+ 联调规范 | [SKILL.md](./embedded-stm32-rules/SKILL.md) |
-| **`easyeda-api`** | `1.2.0` | 嘉立创 EDA Pro (EasyEDA) 原理图/PCB/封装自动化与跨平台 Bridge | [SKILL.md](./easyeda-api/SKILL.md) |
+| **`easyeda-api`** | `1.3.0` | 嘉立创 EDA Pro A4 分区原理图、50 mil 网格与严格 0-DRC、PCB/封装自动化 Bridge | [SKILL.md](./easyeda-api/SKILL.md) |
 | **`cortex-m-pyocd`** | `1.2.0` | ARM Cortex-M 探针调试、pyOCD 固件烧录、Under-Reset 解锁与全片擦除 (Win/Linux) | [SKILL.md](./cortex-m-pyocd/SKILL.md) |
 | **`industrial-serial-agent`** | `1.2.0` | 工业级串口通信、BTHENUM 蓝牙过滤、帧收发与 VOFA+ 日志抓取 (COM/ttyUSB) | [SKILL.md](./industrial-serial-agent/SKILL.md) |
 
@@ -49,7 +49,7 @@
 | 技能标识 | 当前版本 | 核心能力与架构定位 | 入口文档 |
 | :--- | :---: | :--- | :--- |
 | **`invoice-audit-master`** | `1.14.2` | 高校发票审计、一凭证一项目合并、全量单源总账同步、数电票无损紧凑合页拼合与 11 列总账 | [SKILL.md](./invoice-audit-master/SKILL.md) |
-| **`pc-maintenance-master`** | `2.4.0` | 系统体检、40 款兵器库、双系统租约交接、重装指南备份与多进程全树强杀 | [SKILL.md](./pc-maintenance-master/SKILL.md) |
+| **`pc-maintenance-master`** | `2.5.0` | 系统体检、16GB内存/WebView2/Chrome治理、Bitwarden管道保护、EventID 225 弹出取证与双系统交接 | [SKILL.md](./pc-maintenance-master/SKILL.md) |
 | **`everything-search`** | `1.0.0` | voidtools Everything 本地全盘毫秒级极速检索与文件调阅 | [SKILL.md](./everything-search/SKILL.md) |
 | **`zotero-assistant`** | `1.0.0` | Zotero 本地文献库只读检索、芯片 Datasheet 与学术元数据调阅 | [SKILL.md](./zotero-assistant/SKILL.md) |
 | **`git-worklog-reporter`** | `1.0.0` | 本地 Git 提交提取与高管级研发日报/周报结构化撰写 | [SKILL.md](./git-worklog-reporter/SKILL.md) |
@@ -58,8 +58,8 @@
 ### 3. 路由系统、VPS 代理与容灾网关 (Routing, VPS Proxy & Safety Gateway - 4 项)
 | 技能标识 | 当前版本 | 核心能力与架构定位 | 入口文档 |
 | :--- | :---: | :--- | :--- |
-| **`routeros-network-master`** | `1.4.0` | MikroTik ROS v7 堡垒运维、Horizon 隔离、WAN 新连接审计、M710q Suricata IPS 与 PoLP | [SKILL.md](./routeros-network-master/SKILL.md) |
-| **`vps-proxy-ops`** | `1.2.0` | 云端 VPS 加固、非 root `sing-box` REALITY、Clash Verge/Mihomo 防泄漏与 Linux 指纹对齐 | [SKILL.md](./vps-proxy-ops/SKILL.md) |
+| **`routeros-network-master`** | `1.5.0` | MikroTik ROS v7.25+ 运维、扩容假卡 CID 鉴伪卸载、Horizon 隔离、AdGuard/Suricata 联动与 PoLP | [SKILL.md](./routeros-network-master/SKILL.md) |
+| **`vps-proxy-ops`** | `1.3.0` | 云端 VPS 加固、原生 IPv6/WARP 防送中双栈分流、CFPilot 纯 WS 优选、全局 `Script.js` 与零中断减负 | [SKILL.md](./vps-proxy-ops/SKILL.md) |
 | **`p2p-streaming-master`** | `1.1.0` | EasyTier 国内 Mesh 专网、Moonlight 4K 串流、Linux `+x`/RPC 守护与 230 发阶梯压测 | [SKILL.md](./p2p-streaming-master/SKILL.md) |
 | **`google-sync-guard`** | `1.0.0` | 实时网络探针、断网熔断、离线写前日志（WAL）与唤醒重放网关 | [SKILL.md](./google-sync-guard/SKILL.md) |
 
@@ -71,9 +71,9 @@
 ### 5. Agent 运行治理与元能力 (Governance & Meta-Skills Suite - 6 项)
 | 技能标识 | 当前版本 | 整合吸收的原技能 | 核心能力与架构定位 | 入口文档 |
 | :--- | :---: | :--- | :--- | :--- |
-| **`skills-navigator`** | `1.11.0` | `skill-repair` | 技能总控台、22 技能多维扫描、机器门禁 `v2.0`（含死链/SSOT 四方强校验）与修复 | [SKILL.md](./skills-navigator/SKILL.md) |
-| **`session-checkpoint-advisor`** | `1.3.0` | - | 本地 0-Token 会话内省、二轮熔断、删前跨会话批量提炼与免探核准零延迟接力 | [SKILL.md](./session-checkpoint-advisor/SKILL.md) |
-| **`workspace-ops-audit`** | `1.0.0` | - | 工作区全区扫描、活跃 Python 编译静检、`.venv/dist` 脱水、权威文档合并与看板对齐 | [SKILL.md](./workspace-ops-audit/SKILL.md) |
+| **`skills-navigator`** | `1.12.0` | `skill-repair` | 技能总控台、22 技能多维扫描、机器门禁 `v2.1`（七重强校验含根文档版本对齐）与修复 | [SKILL.md](./skills-navigator/SKILL.md) |
+| **`session-checkpoint-advisor`** | `1.4.0` | - | 本地 0-Token 会话内省、二轮熔断、云端私密库脱敏归档、本地 `brain/` 轻量化清理与免探接力 | [SKILL.md](./session-checkpoint-advisor/SKILL.md) |
+| **`workspace-ops-audit`** | `1.1.0` | - | 工作区全区扫描、活跃 Python 静检、Git 缺失 `.pack` 无损恢复、`.venv/dist` 脱水防护与权威文档合并 | [SKILL.md](./workspace-ops-audit/SKILL.md) |
 | **`notebook-data-science`** | `2.0.0` | `ml-best-practices`<br>`notebook-guidance` | **数据科学与交互式笔记本规范**：机器学习建模评估范式与 Jupyter Notebook 规约 | [SKILL.md](./notebook-data-science/SKILL.md) |
 | **`accidental-data-loss-prevention`** | `1.0.0` | - | 高危破坏性操作防御机制（DROP / RM / DELETE 强制拦截确认） | [SKILL.md](./accidental-data-loss-prevention/SKILL.md) |
 | **`managing-python-dependencies`** | `1.1.0` | - | Python 运行环境与依赖隔离治理、多包管理器探测与防全局污染守则 | [SKILL.md](./managing-python-dependencies/SKILL.md) |
@@ -118,12 +118,9 @@ git push origin main; git push origin vX.Y.Z
    * `v2.1.0-pre-slim` -> 精简前完整原版快照（保留 `easyeda-api v1.1.64` 747 行等完整历史原文）
    * `v3.0.0` ~ `v3.3.0` -> 0-Token 内省/批量提炼、机器门禁、`description` 极限脱水与 `vps-proxy-ops`
    * `v4.0.0` -> 跨平台去硬编码与门禁 v2.0、5 项实战技能升级、新增 `workspace-ops-audit` 与 GCP 五合一 `gcp-bigdata-suite`
-   * `v4.1.0` -> `invoice-audit-master v1.12.0`（散件电子元器件 `电子元件{型号}` 命名、Excel 中英文宽动态行高防截断标准与 `_错税号待重开` 隔离状态）
-   * `v4.1.1` -> `invoice-audit-master v1.12.1`（补齐财务明细报表多发票卡片式合并与看板发票求和防漏算公式规范）
-   * `v4.3.2` -> **`invoice-audit-master v1.14.2`（数电票红色监制章防丢失补丁：原件 0 修改红线 + 内存 `bake(annots=True, widgets=True)` 固化 `Stamp` 注释层 + `/Matrix` 同向无损叠加与红章目视抽检）**
-   * `v4.3.1` -> `invoice-audit-master v1.14.1`（Batch 4 实战复盘补丁：拆票差集防漏与全量票号穿透断言、严禁截图非等比拉伸、专项用途清洗与 Windows 防句柄锁封存）
-   * `v4.3.0` -> **`invoice-audit-master v1.14.0`（一凭证一项目与票证完全对应红线、PyMuPDF 数电票 `clean=False` 独立页眉子集化与 90° 同向紧凑合页、`openpyxl` 拆并-平移-重并防错规范）**
-   * `v4.2.0` -> **`invoice-audit-master v1.13.0`（全量单源总账实时同步与 A 列核查状态保护、`比赛支付宝(申请人名)` 支付方式命名与 28 位支付宝订单号特征段路由校验）**
+   * `v4.1.0` ~ `v4.3.2` -> `invoice-audit-master v1.12.0 ~ v1.14.2`（`电子元件{型号}`、全量单源总账同步、支付宝 28 位订单号路由、数电票 `clean=False` + `bake(annots=True)` 红章固化与原件 0 修改红线）
+   * `v4.4.0` -> `vps-proxy-ops v1.2.0` & `p2p-streaming-master v1.1.0`（吸收 Linux 端零 DNS 泄漏、美西同州指纹对齐、`.deb` 服务补装与 EasyTier `+x`/RPC 守护）
+   * `v4.5.0` -> **139 场会话复盘与八大技能系统升级 + 七重门禁 `v2.1`**（VPS 原生 IPv6/WARP 防送中双栈分流与 CFPilot 全局脚本、ROS 扩容假卡 CID 卸载与 AdGuard 双栈分流、嘉立创 EDA A4 分区 `50 mil` 0-DRC、24V 同步 Buck 与 SMT 载流铜条/立创 BOM 核验、16GB 内存/Bitwarden 管道保护与 `EventID 225` 弹出取证、Git 缺失 `.pack` 修复及会话云端私密库脱敏归档轻量化）
 3. **本地一键回看历史原版（零上下文消耗）**：
    ```bash
    git show v3.3.0:bigquery-master/SKILL.md

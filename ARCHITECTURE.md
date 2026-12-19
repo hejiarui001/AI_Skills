@@ -1,9 +1,9 @@
 # Antigravity Skills Architecture & Domain Partitioning
-# 技能库顶层架构设计与领域分区规范 (v4.0.0)
+# 技能库顶层架构设计与领域分区规范 (v4.5.0)
 
 > **架构设计准则**：
 > 1. **物理层解耦（Physical Stability）**：底层技能维持单层目录物理结构（`skills/<name>/SKILL.md`），入口正文严格 `< 80` 行，详尽 SOP 与案例下沉至 `references/`，严禁单端绝对路径硬编码；
-> 2. **逻辑层矩阵（5 大领域 22 项技能）**：严格通过 `skills-navigator/scripts/check_skills_status.py` (`DOMAINS`) 与 `verify_release_gate.py` (`v2.0`) 实施四方一致强校验；
+> 2. **逻辑层矩阵（5 大领域 22 项技能）**：严格通过 `skills-navigator/scripts/check_skills_status.py` (`DOMAINS`) 与 `verify_release_gate.py` (`v2.1`) 实施七重强校验（含根文档版本强对齐）；
 > 3. **无损演进（Zero-Breaking Evolution）**：所有历史拆分技能与原版全文均通过 Git Tags（如 `v1.1.0`、`v2.1.0-pre-slim`、`v3.3.0`）永久封存。
 
 ---
@@ -21,23 +21,23 @@
 ## 二、 五大专业领域分区矩阵 (22 项技能)
 
 ### 分区 01：嵌入式与硬件全栈工程 (`01_Embedded_Hardware` · 5 项)
-* [`embedded-engineering-master`](./embedded-engineering-master/SKILL.md)：端到端软硬件闭环编排、UCA/PIA 架构、MP2672A/CAN 开关选型与无 Office PDF 导出；
+* [`embedded-engineering-master`](./embedded-engineering-master/SKILL.md)：端到端软硬件编排、24V 同步 Buck/SMT 载流铜条、立创 BOM 核验、UCA/PIA 与无 Office PDF 导出；
 * [`embedded-stm32-rules`](./embedded-stm32-rules/SKILL.md)：STM32 工业编码军规、PIA 四层架构与静态门禁检查；
 * [`cortex-m-pyocd`](./cortex-m-pyocd/SKILL.md)：ARM Cortex-M 硬件调试与 pyOCD 固件烧录；
 * [`industrial-serial-agent`](./industrial-serial-agent/SKILL.md)：工业级串口（含蓝牙过滤）与 VOFA+ 遥测通道；
-* [`easyeda-api`](./easyeda-api/SKILL.md)：嘉立创 EDA Pro 原理图、PCB 与封装自动化协同。
+* [`easyeda-api`](./easyeda-api/SKILL.md)：嘉立创 EDA Pro A4 分区原理图、50 mil 严格 0-DRC、PCB 与封装自动化协同。
 
 ### 分区 02：系统管理与学术办公 (`02_System_Academic` · 6 项)
 * [`everything-search`](./everything-search/SKILL.md)：基于 voidtools Everything 的本地全盘秒级检索；
-* [`pc-maintenance-master`](./pc-maintenance-master/SKILL.md)：40 款运维兵器库、双系统租约交接、重装指南备份、同步冲突扫雷与多进程强杀；
+* [`pc-maintenance-master`](./pc-maintenance-master/SKILL.md)：40 款兵器库、16GB 内存/WebView2/Chrome 治理、Bitwarden 授权管道保护、`EventID 225` 弹出取证与双系统交接；
 * [`zotero-assistant`](./zotero-assistant/SKILL.md)：本地 Zotero 论文文献与芯片 Datasheet 只读索引；
-* [`invoice-audit-master`](./invoice-audit-master/SKILL.md)：高校竞赛发票审计、27 赛季支付时间命名、立创同日明细表、凑单与 11 列总账；
+* [`invoice-audit-master`](./invoice-audit-master/SKILL.md)：高校竞赛发票审计、一凭证一项目、数电票 `bake()` 红章无损拼合、全量单源总账与 11 列总账；
 * [`git-worklog-reporter`](./git-worklog-reporter/SKILL.md)：本地 Git 提交提取与高管级研发日报/周报生成；
 * [`divergent-search-guide`](./divergent-search-guide/SKILL.md)：启发式发散搜索与多维社区实操调研导航。
 
 ### 分区 03：路由、VPS 代理与云端网关 (`03_Cloud_Sync_Gateway` · 4 项)
-* [`routeros-network-master`](./routeros-network-master/SKILL.md)：RouterOS v7 运维、`192.168.8.x` 命脉防护、Bridge Horizon 隔离、WAN 审计、M710q Suricata IPS 联动与 PoLP；
-* [`vps-proxy-ops`](./vps-proxy-ops/SKILL.md)：云端 VPS 安全加固、非 root `sing-box` REALITY 围栏、Mihomo 链式优选、`ProxyJump` 巡检与 DNS 防泄漏；
+* [`routeros-network-master`](./routeros-network-master/SKILL.md)：RouterOS v7.25+ 运维、`192.168.8.x` 命脉防护、扩容假卡 CID 卸载与 Flash 灾备、Horizon 隔离、AdGuard/Suricata 联动与 PoLP；
+* [`vps-proxy-ops`](./vps-proxy-ops/SKILL.md)：云端 VPS 加固、原生 IPv6/WARP 防送中双栈分流、CFPilot 纯 WS 大陆优选、全局 `Script.js` 与零中断减负；
 * [`p2p-streaming-master`](./p2p-streaming-master/SKILL.md)：EasyTier 国内高速 Mesh 专网、Moonlight/Sunshine 4K 串流与 230 发压测；
 * [`google-sync-guard`](./google-sync-guard/SKILL.md)：实时代理探针、离线 WAL 缓存、断网熔断与唤醒重放网关。
 
@@ -45,9 +45,9 @@
 * [`gcp-bigdata-suite`](./gcp-bigdata-suite/SKILL.md)：统一整合原 BigQuery、GCS/gcsfuse、Composer/Airflow 2/3、dbt/Dataform/Dataflow/Spark/Bigtable 与 GCP ADC 治理五大套件（子域全文与脚本按目录保留于 `references/` 与 `scripts/`）。
 
 ### 分区 05：Agent 运行治理与元能力 (`05_Governance_Meta` · 6 项)
-* [`skills-navigator`](./skills-navigator/SKILL.md)：技能总控台、22 项技能健康巡检、上游更新、清单修复与 `verify_release_gate.py` (`v2.0`)；
-* [`session-checkpoint-advisor`](./session-checkpoint-advisor/SKILL.md)：0-Token 本地会话内省、精确锚点、二轮熔断、删前跨会话批量提炼与免探接力；
-* [`workspace-ops-audit`](./workspace-ops-audit/SKILL.md)：工作区全区扫描、活跃 Python 编译静检、桌面违规拦截、`.venv/dist` 脱水、权威文档合并与看板对齐；
+* [`skills-navigator`](./skills-navigator/SKILL.md)：技能总控台、22 项技能健康巡检、上游更新、清单修复与 `verify_release_gate.py` (`v2.1` 七重强门禁)；
+* [`session-checkpoint-advisor`](./session-checkpoint-advisor/SKILL.md)：0-Token 本地会话内省、二轮熔断、云端私密库脱敏归档、本地 `brain/` 轻量化清理与免探接力；
+* [`workspace-ops-audit`](./workspace-ops-audit/SKILL.md)：工作区全区扫描、活跃 Python 静检、Git 缺失 `.pack` 无损恢复、`.venv/dist` 脱水防护与权威文档合并；
 * [`notebook-data-science`](./notebook-data-science/SKILL.md)：机器学习建模评估与 Jupyter Notebook 交互式分析规约；
 * [`accidental-data-loss-prevention`](./accidental-data-loss-prevention/SKILL.md)：高危破坏性操作（DROP / RM / DELETE）强制拦截确认；
 * [`managing-python-dependencies`](./managing-python-dependencies/SKILL.md)：Python 虚拟环境（uv/Poetry/Pipenv/Conda/venv）隔离防污染守则。

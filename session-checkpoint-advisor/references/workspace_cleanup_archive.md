@@ -19,3 +19,19 @@
 
 ## 4. 交付免探接力 Prompt
 输出一段包含「工作区路径 + 各模块当前基线 + 外部私有目录 + 待续接方向」的紧凑 Prompt，供用户删完旧会话后在新会话中直接粘贴续接。
+
+---
+
+## 5. 云端私密库脱敏归档与本地 `brain/` 轻量化清理 SOP (v1.4 新增)
+
+### 5.1 归档 (`Archive`) vs 删除 (`Delete`) 物理边界
+- **IDE 归档 (`UpdateConversation` `archived: true`)**：仅从左侧默认列表隐藏，可逆恢复，但 **`~/.gemini/antigravity/brain/<id>` 原始目录仍 100% 占用本地磁盘**（含数百 MB 的临时 `.venv`、渲染 PNG 或预览 PDF）。
+- **本地轻量化 (`DeleteConversation` + 孤儿 `brain/` 清理)**：先将人类可读对话轨迹持久化至云端私密 Git 库，再永久释放本地 `brain/` 数百 MB 存储。
+
+### 5.2 先归档云端私密库、后选择性删除三铁律
+1. **防巨型脏污与财务隐私越界**：运行 `Tools/export_conversations.py` 前，确认同步器已排除 `tempmediaStorage`、`scratch/.venv`、`.onnx`/`.dll` 及任何财务报销合成 PDF（`Raw_Sessions/` 由 `.gitignore` 严格排除，不入 Git）；
+2. **Markdown 长卷脱敏断言**：推送 `Daily_Communication/会话记录/Markdown_Transcripts/*.md` 至私密库前，扫描确认无明文 SSH/sudo 密码、API Token，且 `02_Finance_Life/比赛发票/` 实体文件 `0` 追踪；
+3. **分级勾选与不可逆确认门禁**：
+   - **优先清理候选**：已归档至 Markdown 的巨型附件/临时环境会话（`>10MB`）、历史已同步旧会话、单轮 `git status` 巡检、未填目标的空接力桩与已结课作业会话；
+   - **默认保留基线**：当前正在执行的会话（`ANTIGRAVITY_CONVERSATION_ID`）+ 各在研活跃域最新 1 场里程碑会话；
+   - **强制人工审批**：输出精确的「拟删清单（ID / 标题 / 释放体积）+ 保留清单」，经用户明确批准后再调用 `ConversationService/DeleteConversation` 并清理未被 API 回收的残留 `brain/<id>` 文件夹。

@@ -1,14 +1,14 @@
 ---
 name: session-checkpoint-advisor
-version: 1.3.0
-description: "会话回退与断点续接：0-Token 内省、时间轴锚点、二轮熔断、删前批量提炼与免探接力。Trigger on: 回退, 会话太长, 重开会话, 清理对话, 删除会话, 总结会话, rewind, checkpoint。"
+version: 1.4.0
+description: "会话回退与生命周期治理：0-Token 内省、时间轴锚点、二轮熔断、云端私密库脱敏归档与本地选择性轻量化。Trigger on: 回退, 会话太长, 重开会话, 清理对话, 删除会话, 归档会话, rewind, checkpoint。"
 license: Apache-2.0
 metadata:
-  version: v1.3.0
+  version: v1.4.0
   author: Antigravity
 ---
 
-# Session Checkpoint & Rewind Advisor (v1.3.0)
+# Session Checkpoint & Rewind Advisor (v1.4.0)
 
 基于 94 场生产会话复盘打造的高阶上下文治理解法。实现 **“0 Token 本地会话内省 + 二轮空转主动熔断 + 物理与网络防锁死门禁 + 免探核准零延迟接力”** 四位一体闭环。
 
@@ -40,12 +40,13 @@ metadata:
 
 ---
 
-## 2. 删会话前全区批量提炼归档 (Pre-Delete Batch Digest)
+## 2. 删前批量提炼、云端私密库脱敏归档与本地轻量化 (Archive & Selective Prune)
 
-当用户准备删除当前文件夹下的历史对话时，执行零 Token 跨会话提炼：
-1. **批量抽取**：运行 `scripts/summarize_workspace_sessions.py` 拉取同项目历史会话并比对 `git status` / `TASK.md`；
-2. **缺口核对**：输出「演进总表 + 未提交/未落盘缺口清单」，必要时先补全 `TASK.md`；
-3. **免探接力**：交付新会话接力 Prompt，确保删除旧对话零信息损失。
+当用户准备清理历史对话或推进「本地轻量化 + 云端私密库保存」时，严格区分 **UI 归档 (`annotations.archived=true`，仅隐藏列表、仍占本地磁盘)** 与 **物理轻量化删除 (`DeleteConversation` + 清理 `brain/<id>`)**，执行四步闭环：
+1. **零 Token 批量提炼与缺口核对**：运行 `scripts/summarize_workspace_sessions.py` 比对 `git status` / `TASK.md` 未落盘缺口；
+2. **过滤巨型缓存与脱敏导出长卷**：调用工作区 `Tools/export_conversations.py`（强制跳过 `brain/<id>/scratch/.venv`、`tempmediaStorage` 及 `*报销*`/`*总汇*.pdf` 敏感文件，仅将脱敏校验 0 明文密钥/0 发票泄露的 `Markdown_Transcripts/*.md` 提交推送至云端私密库，`Raw_Sessions/` 保持 `.gitignore` 隔离）；
+3. **分级筛选与显式授权拦截**：列出拟删除会话（已完结大体积渲染/临时 `.venv` 会话、单轮巡检、空接力模板桩）与拟保留会话（当前活跃会话 + 各核心域最新里程碑基准）及预计释放 MB 数，**联动 `accidental-data-loss-prevention` 获用户明确同意后**，再调用 `ConversationService/DeleteConversation` 并清理残留孤儿 `brain/<id>` 目录；
+4. **免探接力**：按需交付新会话免探接力 Prompt，确保删旧会话零信息损失。
 
 ---
 

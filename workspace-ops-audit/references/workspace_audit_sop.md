@@ -30,3 +30,17 @@
 - [ ] 全区（不含 `.venv`/`.git`）`__pycache__`、`.tmp`、`.log`、`*.sync-conflict-*`、`~$*` 数量为 0；
 - [ ] 无向 `Desktop` / `~/桌面` 写入文件或快捷方式的未授权脚本；
 - [ ] `README.md` 与 `TASK.md` 更新日期、资产体量及脚本清单与磁盘实态 100% 一致。
+
+---
+
+## 4. Git 对象库缺失 `.pack` 无损恢复与 GUI 上位机脱水防护 (v1.1 新增)
+
+1. **`.git/objects/pack/*.pack` 丢失无损修复规约**：
+   - **症状**：工作区文件完好，但 `git commit` / `git status` 报错 `unable to read <sha>`，`objects/pack/` 下仅余 `.idx`/`.rev` 而缺失 `.pack` 数据包。
+   - **标准无损恢复（不触碰未提交工作树文件）**：
+     1. 运行 `git fsck` 确认缺失范围并 `git ls-remote origin` 核验远端分支可达；
+     2. 在仓外临时目录执行裸克隆（**关键：仓内 `.git/config` 的 `http.proxy` 不会自动继承到仓外命令，必须显式附带 `-c http.proxy=http://127.0.0.1:7897`**）：
+        `git -c http.proxy=http://127.0.0.1:7897 clone --bare <remote_url> <temp_bare_dir>`
+     3. 将裸仓 `objects/pack/*.{pack,idx}` 补拷回工作区 `.git/objects/pack/`，清理失效 `multi-pack-index`（如有），复跑 `git fsck` 通过后正常提交并删除临时裸仓。
+2. **双击型 GUI 上位机 (`.pyw` / `run_app.bat`) `.venv` 脱水防闪退门禁**：
+   - 对 `01_Embedded_Hardware` 或 `05_Network_Development` 下的 GUI 应用执行 `.venv` 体积脱水前，须核查其 `.bat` 启动器（须为 `CRLF` 且无括号内 `::` 中文注释）是否显式依赖该 `.venv`：由于 `pythonw.exe` 无控制台，缺少 `PyQt5`/`python-can` 等第三方包会在首行 `import` 静默退出（用户体感“双击无反应”），脱水后须在 `TASK.md`/`README.md` 标明使用前重建 `.venv` 指引或在 `.bat` 保留缺环境弹窗提示。

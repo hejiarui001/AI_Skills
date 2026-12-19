@@ -2,15 +2,16 @@
 # -*- coding: utf-8 -*-
 """
 AI Skills Release Gate Verifier (确定性机器交付核验门禁)
-版本: v2.0.0
+版本: v2.1.0
 
-六重强校验：
+七重强校验：
 1. Frontmatter 语义化版本、metadata.version 一致性与 <80 行 Token 预算门禁；
 2. 全库所有 .py 脚本内存 compile() 静态编译核验（不生成 __pycache__）；
 3. 扫描拦截脏污残留 (__pycache__, *.sync-conflict-*, *.tmp, index.lock)；
 4. 跨平台硬编码与死链拦截（禁 file:///C:/, file:///D:/, C:\\Users\\hejia；校验相对链接存在性）；
 5. SSOT 四方一致性强校验（磁盘目录 == check_skills_status.DOMAINS == skills-navigator 清单 == prompt_matrix == README.md 版本表）；
-6. 常驻 description 总字节预算 (<= 5,000 B) 与 CHANGELOG 最新版 Tag 一致性校验（--pre-tag 可跳过 Tag 检查）。
+6. 根目录 README.md / ARCHITECTURE.md 顶栏版本声明与 CHANGELOG 最新版强制对齐；
+7. 常驻 description 总字节预算 (<= 5,000 B) 与 CHANGELOG 最新版 Tag 一致性校验（--pre-tag 可跳过 Tag 检查）。
 """
 
 import argparse
@@ -222,11 +223,29 @@ def check_changelog_tag_sync():
     return latest_ver, has_tag, None if has_tag else f"CHANGELOG 最新版 {latest_ver} 尚未创建本地 Git Tag!"
 
 
+def check_root_doc_version_alignment(latest_ver: str):
+    issues = []
+    if not latest_ver:
+        return issues
+    for doc_name in ("README.md", "ARCHITECTURE.md"):
+        doc_path = SKILLS_ROOT / doc_name
+        if not doc_path.exists():
+            issues.append(f"缺少根目录权威文档: {doc_name}")
+            continue
+        header_chunk = "\n".join(doc_path.read_text(encoding="utf-8", errors="ignore").splitlines()[:6])
+        m = re.search(r"\((v\d+\.\d+\.\d+)[^)]*\)", header_chunk)
+        if not m:
+            issues.append(f"{doc_name} 顶部标题缺少 (vX.Y.Z) 版本标识")
+        elif m.group(1) != latest_ver:
+            issues.append(f"{doc_name} 顶栏版本滞后: 声明 {m.group(1)} != CHANGELOG 最新版 {latest_ver}")
+    return issues
+
+
 def main():
     if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-    parser = argparse.ArgumentParser(description="AI Skills Release Gate Verifier v2.0.0")
+    parser = argparse.ArgumentParser(description="AI Skills Release Gate Verifier v2.1.0")
     parser.add_argument("--pre-tag", action="store_true", help="Skip Git tag existence check before tagging")
     args = parser.parse_args()
 
@@ -235,14 +254,15 @@ def main():
     dirty_files = check_stray_artifacts()
     ssot_issues = check_ssot_consistency(disk_skills)
     latest_ver, has_tag, tag_msg = check_changelog_tag_sync()
+    root_doc_issues = check_root_doc_version_alignment(latest_ver)
 
-    all_issues = skill_issues + py_failed + ssot_issues
+    all_issues = skill_issues + py_failed + ssot_issues + root_doc_issues
     if not args.pre_tag and tag_msg:
         all_issues.append(tag_msg)
 
     passed = not (all_issues or dirty_files)
     report = {
-        "gate_version": "2.0.0",
+        "gate_version": "2.1.0",
         "pre_tag_mode": args.pre_tag,
         "gate_passed": passed,
         "skills_audited": len(disk_skills),

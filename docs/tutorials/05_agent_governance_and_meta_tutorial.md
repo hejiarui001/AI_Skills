@@ -67,4 +67,9 @@
    - 重大架构重构升 `MAJOR`，功能性新增/新外设支持升 `MINOR`，文档修补与时钟参数微调升 `PATCH`；
 3. **双端协同 Git 冲突防御**：
    - 更新技能前必须运行 `git fetch origin main`；
-   - 若远端有更新，先执行 `pull` 并在本地完成语义分析与增量融合，确认无误后再 `push`。
+   - 若远端有更新，先执行 `pull` 并在本地完成语义分析与增量融合，确认无误后再 `push`；
+4. **七重发布门禁 (`verify_release_gate.py v2.1`) 与 Git 缺失 `.pack` 修复**：
+   - 门禁强制同步校验 `README.md` 与 `ARCHITECTURE.md` 顶栏版本标识对齐 `CHANGELOG.md` 最新版；
+   - 工作区若遇 `.git/objects/pack/*.pack` 丢失，禁止重置工作树，通过仓外显式 `-c http.proxy=http://127.0.0.1:7897 clone --bare` 补齐缺失 `.pack` 无损恢复；
+5. **会话云端私密库脱敏归档与本地 `brain/` 轻量化**：
+   - 导出前过滤 `brain/<id>/scratch/.venv` 与敏感报销合成 PDF，校验 `Markdown_Transcripts/*.md` 零明文凭据后推送云端私密库；区分 UI `Archive`（仅隐藏仍占磁盘）与 `DeleteConversation`（获用户显式授权后物理释放数百 MB `brain/` 空间）。

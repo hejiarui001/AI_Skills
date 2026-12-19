@@ -1,12 +1,12 @@
 ---
 name: easyeda-api
-version: 1.2.0
-description: "嘉立创 EDA (EasyEDA) 专业版 API 与 WebSocket 桥接：原理图、PCB 与封装自动化。Trigger on: 嘉立创EDA, EasyEDA, PCB, schematic, footprint, 原理图。"
+version: 1.3.0
+description: "嘉立创 EDA (EasyEDA) 专业版 API 与 WebSocket 桥接：A4 分区原理图、0-DRC 校验、PCB 与封装自动化。Trigger on: 嘉立创EDA, EasyEDA, PCB, schematic, 原理图, DRC。"
 license: MIT
 compatibility: Requires Node.js 18+, EasyEDA Pro desktop client with extension support
 metadata:
   author: JLCEDA
-  version: v1.2.0
+  version: v1.3.0
   openclaw:
     requires:
       bins:
@@ -15,7 +15,7 @@ metadata:
         - CLAUDE_SKILL_DIR
 ---
 
-# EasyEDA Pro API Skill (v1.2)
+# EasyEDA Pro API Skill (v1.3)
 
 Control EasyEDA Pro (嘉立创EDA专业版) programmatically via WebSocket bridge or author extensions using full API/document-format specs.
 
@@ -44,7 +44,7 @@ curl -s http://127.0.0.1:$BRIDGE_PORT/eda-windows
 * **Execute JS**: `POST http://127.0.0.1:<port>/execute` with JSON `{"code": "return await eda.dmt_Project.getCurrentProjectInfo();"}` (pass `"windowId"` or `POST /eda-windows/select` if 2+ windows exist).
 * **Session Stop Policy**: Keep Bridge alive during work; only ask to stop after **3 consecutive non-EDA turns**. Stop via `Get-NetTCPConnection -LocalPort <port> | ForEach-Object { Stop-Process -Id $_.OwningProcess }` (Win) or `lsof -ti :<port> | xargs kill` (Linux).
 
-## 2. Five Non-Negotiable Core Rules
+## 2. Six Non-Negotiable Core Rules
 
 1. **Browser Sandbox Runtime**: Code wraps in `async function(eda) { ... }`. No Node `fs`/`path`; no `console.log` capture (MUST `return await ...`); omit `//` comments when flattening code into single-line `/execute` JSON.
 2. **Signature & Enum Verification**: **NEVER guess signatures or raw enum numbers.** Inspect `_quick-reference.md` & `references/classes/` first; ALWAYS `await` `Promise<T>` returns and use enums (`EPCB_LayerId.TOP`, `EDMT_EditorDocumentType.PCB`).
@@ -53,6 +53,11 @@ curl -s http://127.0.0.1:$BRIDGE_PORT/eda-windows
    * **Schematic domain**: `1 unit = 0.01 inch = 10 mil` (`0.254 mm`, `1 mm ≈ 3.937`) — mixing units misplaces parts by **10x**.
 4. **Document State & Mutation Protocol**: Verify `dmt_Project.getCurrentProjectInfo()` (after `createProject()` you MUST `openProject()`) and confirm `dmt_SelectControl.getCurrentDocumentInfo()?.documentType` matches PCB/SCH before calls. Mutate primitives strictly via `prim.toAsync()` -> `setState_*()` -> `done()`.
 5. **Extension & IFrame Isolation**: Main extension process forbids `alert`/`confirm`/`localStorage`/`window.open` (use `eda.sys_Dialog`, `eda.sys_Storage`, `eda.sys_IFrame`, `eda.sys_Window`). Inside `sys_IFrame`, access **`eda` directly** (`await eda.*`), NEVER `window.parent.eda`.
+6. **A4 Schematic Layout, `50 mil` Grid & Zero-Warning Strict DRC**:
+   * **Pre-Wiring Part Audit**: Verify simulation virtual parts (e.g. `DCD_HEX` -> real `74LS48`), single-digit static vs multi-digit dynamic-scan 7-seg displays, power ratings (`1/4W` vs `3W`), and DIP vs SMD consistency before routing;
+   * **`5`-Unit (`50 mil`) Integer Grid**: Assert `x % 5 === 0 && y % 5 === 0` for all components, wire vertices, netflags, and netlabels to eliminate 400+ `NETOBJECTONGRID` strict DRC warnings;
+   * **Clean A4 Partitioning**: Fit inside A4 frame (clearing bottom-right title block) with bordered zones (`sch_PrimitiveRectangle` + `sch_PrimitiveText`); use pure orthogonal `sch_PrimitiveWire` inside zones (NEVER label every wire segment with overlapping red/blue double text, avoid nested multi-branch buses, stagger dense resistor arrays) and short netlabels across zones;
+   * **`No-Connect` & Two-Phase Netlist/DRC Gate**: Mark unused IC outputs/DP pins via `getAllPinsByPrimitiveId` -> `pin.toAsync()` -> `setState_NoConnected(true)` -> `await done()`; wait `~800ms`, flush `sch_ManufactureData.getNetlistFile('JLCEDA')` (assert `0` single-pin nets), then in a separate call verify `sch_Drc.check(true, true, true)` (`0` electrical warnings) + `checkComponentOverlaps()` + rendered zoom PNG inspection.
 
 ## 3. On-Demand References & Source Format Docs
 

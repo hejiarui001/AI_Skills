@@ -215,3 +215,46 @@ const passed = await eda.pcb_Drc.check(true, true, false);
 
 ### Standard Execution Workflow
 1. Identify domain (`PCB` / `SCH` / `LIB` / `DMT`) -> 2. Check active project & document type -> 3. Lookup exact signature in `references/_quick-reference.md` + `references/classes/` -> 4. Verify enums/interfaces -> 5. Execute single-line JS via `POST /execute` -> 6. Validate result & iterate.
+
+---
+
+## 7. A4 Partitioned Schematic Layout, Clean Wiring & Zero-Warning Strict DRC SOP (v1.3)
+
+Derived from 97-component real-board A4 schematic & PCB design (`定时器抢答系统`):
+
+### 7.1 Pre-Wiring Physical Component Sanity Check
+Before automated placement/wiring, scan `sch_PrimitiveComponent.getAll()` (`getState_ComponentType() === 'part'`) for:
+- **Simulation-only omissions**: Replace Multisim/Proteus virtual displays (`DCD_HEX`) with real BCD decoders (`74LS48` × digit count) + current-limiting resistors;
+- **Static vs. Dynamic Display Conflicts**: Multi-digit multiplexed 7-segment modules share `A~G` pins and **short-circuit** if wired directly to multiple static `74LS48` outputs — enforce single-digit (`1位`) displays for static decoders;
+- **Footprint Mismatches**: Catch oversized `3W` wirewound resistors where `1/4W` suffices, and unintended SMD micro-switches on all-DIP through-hole boards.
+
+### 7.2 `50 mil` (`5`-Unit) Grid Law & A4 Clean Partitioning
+- **`NETOBJECTONGRID` Root Cause**: Library symbol pin offsets snap to `5` schematic units (`50 mil`). Enforce `assert ix % 5 == 0 and iy % 5 == 0` on every component anchor, wire vertex, `createNetFlag`, and `createNetLabel` to achieve **0 `NETOBJECTONGRID` warnings** under strict DRC.
+- **A4 Readable Layout**:
+  - Keep all primitives inside the A4 frame (`X: 35..1145, Y: 40..795`), leaving the bottom-right title block clear;
+  - Group functional blocks with `sch_PrimitiveRectangle.create(...)` and `sch_PrimitiveText.create(...)`;
+  - Route intra-zone connections with pure orthogonal `sch_PrimitiveWire.create([x1, y1, x2, y2, ...])` **without redundant per-wire netlabels** (avoids overlapping red/blue text clutter); stagger parallel resistor arrays into two X-columns (`cx = 715` / `750`) so pins and common ground buses (`COM`) never collide with adjacent segment wires.
+
+### 7.3 Unused Pin `No-Connect` & Two-Phase Netlist + Strict DRC Verification
+```javascript
+// 1. Mark intentionally unused output / DP pins as No-Connect (eliminates floating-pin DRC warnings)
+const pins = await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(compId);
+const targetPin = (pins || []).find(p => String(p.getState_PinNumber()) === String(pinNumber));
+if (targetPin) {
+  const ap = targetPin.toAsync();
+  ap.setState_NoConnected(true);
+  await ap.done();
+}
+
+// 2. Phase A (after ~800ms settle): Flush JLCEDA netlist & assert zero single-pin nets
+const f = await eda.sch_ManufactureData.getNetlistFile('JLCEDA');
+const nl = JSON.parse(await f.text());
+// Inspect nl.components[*].pinInfoMap[*].net -> verify single-pin nets === [] and +5V/GND pin counts
+
+// 3. Phase B (separate /execute call): Run normal + strict DRC, overlap check & visual zoom capture
+const normalDrc = await eda.sch_Drc.check(true, false, true);
+const strictDrc = await eda.sch_Drc.check(true, true, true);
+const overlaps = await eda.sch_Document.checkComponentOverlaps();
+await eda.sch_Document.save();
+// Zoom & capture PNG via eda.dmt_EditorControl.zoomToAllPrimitives() + getCurrentRenderedAreaImage()
+```

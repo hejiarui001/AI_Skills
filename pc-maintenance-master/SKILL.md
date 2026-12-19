@@ -1,14 +1,14 @@
 ---
 name: pc-maintenance-master
-version: 2.4.0
-description: "Windows 系统运维与 40 款兵器库：内存/垃圾清理、硬件监控、双系统交接与同步冲突扫雷。Trigger on: 清理电脑, 内存优化, 硬件监控, sync conflict, 双系统交接, 电脑卡顿。"
+version: 2.5.0
+description: "Windows 系统运维与 40 款兵器库：16GB内存/WebView2/Chrome治理、双系统交接、EventID 225 弹出取证与冲突扫雷。Trigger on: 清理电脑, 内存优化, 硬件监控, sync conflict, 双系统交接, 弹出G盘。"
 license: Apache-2.0
 metadata:
-  version: v2.4.0
+  version: v2.5.0
   author: Antigravity
 ---
 
-# PC Maintenance Master (个人电脑维护与全栈工具箱管家) v2.4
+# PC Maintenance Master (个人电脑维护与全栈工具箱管家) v2.5
 
 专为当前主机（华为 MateBook / i5-13420H / 16GB / Windows 11 + Ubuntu 双系统）定制的系统运维、深度诊断、跨端同步防雪崩、双系统租约交接与 40 款工具箱集成管家。
 
@@ -16,13 +16,12 @@ metadata:
 
 ## 1. 核心安全守则与红线规则
 
-1. **🔒 核心进程保护 & 多进程全树强杀**：
-   * 严禁停用/查杀华为 `RemotePC_Service` / `RemotePC.exe` 与 SolidWorks `lmgrd.exe`；
-   * 现代 Electron / 多进程应用（`lceda-pro`、VS Code、Chrome 等）清理或关机拦截时，严禁仅杀首个 PID，必须按**全部 PID 矩阵 / 进程树**并发终结。
-2. **🛡️ 备份优先、跨端同步防雪崩与双系统交接**：
-   * 自启项修改前必备份注册表；清理仅限 `$env:TEMP`、`CrashDumps`、`INetCache` 等无状态缓存；
-   * Syncthing 必须固化 `ignorePerms="true"`、`<maxConflicts>0</maxConflicts>`、`<modTimeWindowS>2</modTimeWindowS>`；
-   * 双系统切换严格走状态总线（`Tools/handover.py in/out/check`），关机释放系统代理（`ProxyEnable=0`）并安全刷盘弹出外置 SSD；系统安装包与重装指南遵循 `G:\Reinstallation-Guide\` 双端物理独立架构。
+1. **🔒 核心进程/授权管道保护 & 多进程全树强杀**：
+   * 严禁停用/查杀华为 `RemotePC_Service` / `RemotePC.exe`、SolidWorks `lmgrd.exe`，以及托管全局 **`\\.\pipe\openssh-ssh-agent`** 与生物识别解锁桥接的 **`Bitwarden` 桌面端**（误杀会导致 Git/VPS/ROS 免密 SSH 全面断链）；
+   * 清理历史退出的 Antigravity 孤儿 sidecar / `multicall schedule` 进程树；现代 Electron / WebView2 多进程应用（`lceda-pro`、VS Code、`rayburst` 等）严禁仅杀首 PID，必须按**全部 PID 矩阵 / 进程树**并发终结。
+2. **🛡️ 16GB 内存 `Commit Charge` 治理、跨端防雪崩与 `EventID 225` 安全弹出**：
+   * **WebView2 & Chrome 瘦身**：Clash Verge 开启托盘**「轻量模式」**零断网释放 ~600MB WebView2；PowerToys 保留 `0MB` 右键工具（`File Locksmith`/`PowerRename`/`图像大小调整器`），关闭不常用常驻快捷键模块（`命令面板`/`速览`/`快捷键指南`）与资源管理器 `.md`/Monaco 预览；Chrome 开启原生 `Memory Saver=Maximum` + 禁 `Preload pages`，以 MV3 `uBlock Origin Lite` 替代重型 JS 拦截器，低频插件统一降权为 **`Site access: On click`**；C 盘紧张时按需 `uv cache clean`；
+   * **跨端与 SSD `EventID 225` 取证弹出**：Syncthing 固化 `ignorePerms="true"`、`<maxConflicts>0</maxConflicts>`、`<modTimeWindowS>2</modTimeWindowS>`；双系统切换走 `Tools/handover.py`，关机置 `ProxyEnable=0` 并安全弹出 `G:` 盘——若遇 `CR_REMOVE_VETOED (23)`，检索 Windows `System` 日志 **`Kernel-PnP EventID 225`** 定位真实占用句柄进程树（高频元凶如后台自启 `rayburst.exe` + `aria2-next.exe`），核验无活动传输后整树关闭再弹出。
 3. **🚫 桌面零入侵红线**：严禁未获明确指令向桌面（`Desktop` / `~/桌面`）写入任何快捷方式或临时文件。
 
 ---

@@ -1,14 +1,14 @@
 ---
 name: embedded-engineering-master
-version: 2.6.0
-description: "STM32/Cortex-M/ESP32 全栈嵌入式软硬件编排器：引脚校验、PMIC/CAN 选型、UCA/PIA 固件、烧录与串口闭环。Trigger on: 全链路开发, 端到端调通, 板子死机排查, 软硬件全栈。"
+version: 2.7.0
+description: "STM32/Cortex-M/ESP32 全栈嵌入式与电源编排器：引脚校验、24V同步Buck/PMIC/CAN选型、立创BOM核验、UCA/PIA固件、烧录与串口闭环。Trigger on: 全链路开发, 端到端调通, 电源模块设计, BOM核验, 板子死机排查。"
 license: Apache-2.0
 metadata:
-  version: v2.6.0
+  version: v2.7.0
   author: Antigravity
 ---
 
-# 嵌入式软硬件全栈工程大师 (Embedded Engineering Master) v2.6
+# 嵌入式软硬件全栈工程大师 (Embedded Engineering Master) v2.7
 
 端到端嵌入式研发编排中枢：打通 **原理图/器件选型核查 -> 分级架构与双端契约 -> 无头编译 -> 探针烧录 -> 串口/上位机联调 -> 卫生审计与文档/快照归档** 全链路闭环。
 
@@ -29,7 +29,10 @@ metadata:
 2. **PMIC 供电域与 I2C 物理下电铁律**：
    * 对 MP2672/BQ 等充电管理 IC，I2C NACK 先核实 `VIN` / `BATT` 是否供电（仅接 ST-Link 3.3V 未上电必 NACK）及 `CV`/模式引脚配置；
    * **MP2672A 纯电池供电陷阱**：MP2672A 内部数字内核与 I2C 仅由外部 `IN`（Type-C 5V）供电域维持；**未接外部输入仅靠电池供电时 I2C 物理下电绝对无法挂载**（切勿尝试用电池电阻分压反灌 `IN` 引脚，以免与充电输入通道短路），需系统侧直读电量计或改用支持纯电池待机通信的独立路径架构。
-3. **差分总线开关与三方时钟核验**：CAN 120Ω 终端电阻切换等浮地差分信号禁止直接用普通 3.3V 模拟开关/单 MOS（首选光电 MOS 继电器，次选 `LM74502DDFR` + 背靠背 N-MOS），详见 [`references/hardware_selection_and_doc_export.md`](references/hardware_selection_and_doc_export.md)；时钟对齐“BOM 晶振丝印 ∩ `.ioc` `HSE_VALUE` ∩ PLL 寄存器”，修改必固化 `.ioc`。
+3. **差分总线开关、24V 大电流同步 Buck 与立创 BOM 核验**：
+   * **CAN 120Ω 终端开关**：浮地差分信号禁直接用 3.3V 模拟开关/单 MOS（首选光电 MOS 继电器，次选 `LM74502DDFR` + 背靠背 N-MOS）；时钟对齐“BOM 晶振丝印 ∩ `.ioc` `HSE_VALUE` ∩ PLL 寄存器”，修改必固化 `.ioc`；
+   * **24V 中大功率同步降压（5~10A，如 `MPS MP9928GF`）与免费 4 层 `1oz` 载流**：锁单前必核原厂 **OPN 封装后缀**（`MP9928GF` 外露 `TSSOP-20EP` 好手焊 vs `GL` `QFN-20`）、`VCC2` 耐压（5V 输出回接提效，12V/19V 输出必须接地）与 `SENSE` 共模上限（`<=28V`，`2512 3W` 合金阻置 `L1` 后 + 开尔文 `1nF` 差分滤波）；入口遵循 **`2410` 125V 一次性慢熔保险丝（严禁 24V/120W 用低压自恢复 PPTC！）→ 双向 `SMCJ28CA` → P-MOS 防反接 → 固态+MLCC+液态铝电解热插拔阻尼**；`6.8μH@10A` 饱和电流须升档 **`1770`** 合金电感，免费 4 层 `1oz` 板大电流干道采用**多层过孔并铜 + SMT 镀锡紫铜载流条（分段开钢网）**替代手工开窗堆锡；
+   * **立创商城 (`Cxxxxxx`) 穿透防串行**：逐行交叉校验 C 码实际品类、三位 EIA 容值码（防 `332=3.3nF` 误当 `33nF` 差 10 倍）及实装封装列同步（如 `1770` / 插件固态 `D8x12 P=3.5mm`），多表工程 BOM `.xlsx` 默认取消置顶 `freeze_panes` 防遮挡，详见 [`references/hardware_selection_and_doc_export.md`](references/hardware_selection_and_doc_export.md)。
 
 ### 阶段 2：双端契约与固件工程 (Contract & Firmware)
 1. **契约先行与原子同步**：UI 模式（`UiMode_t`）、遥测帧与控制指令先在中央黑板/通信头文件显式定义；MCU 与 PyQt5 上位机改动必须在同一迭代同步交付，物理清零旧轮播与容错残留。

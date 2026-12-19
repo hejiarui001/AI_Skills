@@ -4,15 +4,18 @@
 
 ---
 
-## SOP-01: MicroSD 卡 FAT32 损坏与只读锁死自愈
-* **故障特征**：系统日志突发 `file operation error (:export; line 4)`，磁盘显示存在大于卡物理容量的幽灵文件，内核处于 `-EIO` 只读锁。
-* **根因**：异常断电导致 FAT32 目录表项断裂，叠加 User-Manager SQLite 高频写放大。
-* **治理标准流程**：
-  1. 停止依赖进程：`/dude/set enabled=no`；
-  2. 剥离高频写数据库：`/user-manager/database/set db-path=flash/user-manager5`；
-  3. 执行非交互式格式化：`/disk/format-drive numbers=[find slot=sd1-part1] file-system=fat32`；
-  4. 恢复监控目录：`/dude/set data-directory=sd1-part1/dude enabled=yes`；
-  5. 验证读写能力：创建测试文件并立即删除。
+## SOP-01: MicroSD 卡 CID 鉴伪、扩容假卡安全卸载与 FAT32 自愈 (v1.5 升级)
+* **故障特征**：系统日志突发 `file operation error`、`AutoBackup: SD Card write failed!`，磁盘出现幽灵损坏目录项或 `-EIO` 只读锁。
+* **第一步 — 底层 CID 真伪核验（必做前置门禁）**：
+  - 检查 `/disk/print detail` 中的硬件 `model`、`serial` 与实际可用块特征：
+  - **扩容/假冒卡红线**（如现网查获 `model="asdfg 11/2026"`、`serial="0x00000012"`）：断电后扩容卡 NAND 地址回绕会永久破坏 FAT32 目录表！**绝对严禁对其执行 `ext4` 格式化、重新挂载或重新启用 The Dude**；必须立即：
+    1. 停用 Dude（监控统一收敛至边缘节点 `noc`）：`/dude/set enabled=no`；
+    2. 安全卸载假卡槽位：`/disk/set [find slot="sd1-part1"] mount-filesystem=no`；
+    3. 将每日 `04:00` 备份脚本切换为板载 Flash 固定文件名原地覆写：`flash/AutoBackup-Emergency.{backup,rsc}`（合计约 `49 KiB`，占 `~1.9 MiB` 剩余 Flash `<3%`），配合 `noc` 每日 `03:00` 异地拉取 `/export` 形成零磨损双保险，直至更换正品高耐久工业卡。
+* **第二步 — 确认正品高耐久卡后的 FAT32 恢复流程（RouterOS v7.25+ 语法）**：
+  1. 停止依赖进程并剥离高频写库：`/dude/set enabled=no`；`/user-manager/database/set db-path=flash/user-manager5`；
+  2. 执行格式化（**注意：RouterOS `v7.25.x` 已移除旧 `/disk/format-drive`，统一使用 `/disk/format`**）：`/disk/format [find slot="sd1-part1"] file-system=fat32`；
+  3. 验证读写正常后再按需挂载非高频归档目录。
 
 ---
 
@@ -114,4 +117,18 @@
   1. **目录标准化**：边缘节点统一收敛为 `/opt/00_infrastructure`、`01_networking`（含 `suricata/`）、`02_monitoring`、`03_dev_workspaces`、`04_data_backups`，清理过期遗留目录与家目录临时脚本；
   2. **硬件镜像与自动同步**：RouterOS 开启 `switch1` 端口镜像（`ether1 -> ether4`）送入 M710q 旁路网卡；`suricata` 联动 `ips_ros_sync.py`（变更前必先 `--dry-run` 校验）自动将高危攻击源写入 ROS 黑名单；
   3. **跨节点跳板采集**：当客户端经代理直连外网不稳定时，优先通过边缘节点执行单次聚合 SSH 采集，避免循环探测超时；
-  4. **三端异地容灾**：主路由 SD 卡（`04:00`）→ M710q 拉取（`03:00`）+ 本地轻量快照（`03:10`，`backup.sh` 须 `--exclude` 大型 `syncthing/data` 与 Suricata 历史日志）→ 控制端定期冷备至 `E:\Internet\` 外部私有目录。
+  4. **三端异地容灾**：主路由 `04:00`（正品 SD 卡归档，或假卡卸载态下原地覆写 `flash/AutoBackup-Emergency.{backup,rsc}`）→ M710q 拉取（`03:00`）+ 本地轻量快照（`03:10`，`backup.sh` 须 `--exclude` 大型 `syncthing/data` 与 Suricata 历史日志）→ 控制端 `pull_offsite_backup.py` 冷备至 `E:\Internet\Messages\05_Offsite_Backups\`。
+
+---
+
+## SOP-10: 边缘节点 AdGuard 双栈校园网分流、Vaultwarden 封口与只读离线故障快照 (v1.5 新增)
+* **主备旁路 DNS 与防 IPv6 绕过**：
+  1. 主路由 `/ip/dhcp-server/network` 下发主备 DNS `192.168.188.2, 192.168.188.1`（保障 M710q 维护重启时内网秒级回退主路由不断网）；
+  2. 同步设置 `/ipv6/nd set [find] advertise-dns=no`，防止双栈终端直连公共 IPv6 DNS 绕过 AdGuard 过滤。
+* **`AdGuardHome.yaml` 语法陷阱与防误杀白名单**：
+  1. **强制单引号红线**：在 `upstream_dns:` 顶部配置校园网校内域名分流时，**必须加单引号**（如 `'[/edu.cn/]211.85.192.7'`）；裸写 `[/edu.cn/]` 会被 YAML 解析器识别为流式数组导致容器启动失败；
+  2. **40 万级规则防误杀**：针对云存储/小程序/滑块验证码误封，在 `user_rules` 用高精度 `@@||domain^` 放行（如华为云 `obs.*.myhuaweicloud.com`/`grs.dbankcloud.*`、微信 `szlong.weixin.qq.com`/`wxa.wxs.qq.com`、网易易盾/阿里云滑块、`clientservices.googleapis.com`）；客户端开 Mihomo 代理时，`direct-nameserver` 若填入 `192.168.188.2` 必须并列 `223.5.5.5` 兜底，防止携机离开实验室断网。
+* **Vaultwarden 注册封口铁律**：Caddy HTTPS 网关对齐 `DOMAIN` 并确认用户完成注册（核查 SQLite 主库 + WAL 日志 `users >= 1`）后，立即切换 `SIGNUPS_ALLOWED=false` 重建容器并向注册接口发反向探针（确认返回 `HTTP 400`）。
+* **Windows 免密跳板与 100% 只读离线快照 (`offline_diag_snapshot.py`)**：
+  - 从 Windows 调用 OpenSSH 免密连 `noc` 若遇系统/Bitwarden `ssh-agent` 拒签，显式附加 `-o IdentityAgent=none -i ~/.ssh/id_ed25519`（连主路由再跳 `ssh -n -i ~/.ssh/id_ros antigravity@192.168.188.1`）；
+  - 断电移机或疑似故障时优先运行 `offline_diag_snapshot.py`（双通道只读采集本机网络栈 + `noc`/REST 兜底，自动将密钥字段脱敏为 `<REDACTED>` 并输出至 `E:\Internet\Messages\01_RouterOS_Reports\`）。
