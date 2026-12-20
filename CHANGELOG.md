@@ -6,6 +6,26 @@
 
 ---
 
+## [v4.7.0] - 2026-12-20 (RoboMaster 开源架构 & FreeRTOS + STM32 生产硬规约蒸馏 · 静态审查器扩展)
+
+**Tag**: `v4.7.0` | **升级技能 (2 项)**: `embedded-stm32-rules` (`1.11.0 -> 1.12.0`)、`embedded-engineering-master` (`2.8.0 -> 2.9.0`)
+
+<details open>
+<summary>⚙️ 吸收 RM 社区 7 大标杆架构（`basic_framework` / `Meta-Embedded-NG` / `RoboWalker` / `SRML` / `sp_middleware` / `LibXR` / `PID&INS`）与 FreeRTOS 8 大硬规约</summary>
+
+* **`embedded-stm32-rules` (`v1.12.0`)**：
+  - 新增 [`references/freertos_stm32_hardening.md`](embedded-stm32-rules/references/freertos_stm32_hardening.md)：固化 `TIM6/7` 时基分离、`NVIC_PRIORITYGROUP_4` 双区红线（`<5` 禁 OS API）、静态内存优先、`TaskNotification` / `StreamBuffer` / `Mutex` 同步阶梯、`vTaskDelayUntil` 绝对周期、`configCHECK_FOR_STACK_OVERFLOW=2` 与 FPU Lazy Stacking、临界区延迟、STM32H7 D-Cache/MPU 与 C++ `-fno-exceptions -fno-rtti`；
+  - 新增 [`references/rm_control_and_bus_patterns.md`](embedded-stm32-rules/references/rm_control_and_bus_patterns.md)：沉淀 `CANRegister` 回调路由 + `void *id` 反向归属指针、DJI 4 合 1 `sender_assignment` 帧聚合、达妙 DM4310 MIT `float_to_uint` 定点打包、`DWT_GetDeltaT()` + 位掩码 `PID_Improvement_e`、多圈过零与 RLS 功率缩放、集中式 `Daemon` 软狗表、固定槽 Pub/Sub 及 `Class_FSM` 零堆模式；
+  - 升级 `scripts/check_c_embedded_rules.py`：新增 ISR 内非 `FromISR` FreeRTOS API 与 Mutex 拦截、控制环 `vTaskDelay` 漂移告警、C++ 裸 `new`/`delete` 与异常关键字检测，并内置 `--self-test` 单测套件（12 项用例）。
+* **`embedded-engineering-master` (`v2.9.0`)**：
+  - 在阶段 2 编码军规与第 3 节路由表接入 FreeRTOS 硬规约与 RM 总线/控制参考手册，保持正文 `<70` 行。
+* **外部留存六维解剖 SOP**：
+  - 在 `G:\Data\Windows\Documents\01_Embedded_Hardware\Embedded_Repo_Anatomy_And_Distillation_SOP.md` 建立后续工程投喂解剖清单、评分卡片与 7 大参考仓库台账。
+
+</details>
+
+---
+
 ## [v4.6.0] - 2026-12-20 (8 大开源 Agent 项目全景蒸馏 · 新增 `engineering-debug-verify` + 四大技能升级 + 零常驻 FTS5 记忆 & ARTEX 三级护栏)
 
 **Tag**: `v4.6.0` | **新增技能 (1 项)**: `engineering-debug-verify` (`1.0.0`) | **升级技能 (4 项)**: `session-checkpoint-advisor` (`1.4.0 -> 1.5.0`)、`accidental-data-loss-prevention` (`1.0.0 -> 1.1.0`)、`embedded-engineering-master` (`2.7.0 -> 2.8.0`)、`skills-navigator` (`1.12.0 -> 1.13.0`)

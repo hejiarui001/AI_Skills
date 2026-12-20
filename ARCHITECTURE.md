@@ -1,5 +1,5 @@
 # Antigravity Skills Architecture & Domain Partitioning
-# 技能库顶层架构设计与领域分区规范 (v4.6.0)
+# 技能库顶层架构设计与领域分区规范 (v4.7.0)
 
 > **架构设计准则**：
 > 1. **物理层解耦（Physical Stability）**：底层技能维持单层目录物理结构（`skills/<name>/SKILL.md`），入口正文严格 `< 80` 行，详尽 SOP 与案例下沉至 `references/`，严禁单端绝对路径硬编码；
@@ -21,8 +21,8 @@
 ## 二、 五大专业领域分区矩阵 (23 项技能)
 
 ### 分区 01：嵌入式与硬件全栈工程 (`01_Embedded_Hardware` · 5 项)
-* [`embedded-engineering-master`](./embedded-engineering-master/SKILL.md)：端到端软硬件编排、24V 同步 Buck/SMT 载流铜条、立创 BOM 核验、UCA/PIA、按需 `sculta` 3D 外壳与无 Office PDF 导出；
-* [`embedded-stm32-rules`](./embedded-stm32-rules/SKILL.md)：STM32 工业编码军规、PIA 四层架构与静态门禁检查；
+* [`embedded-engineering-master`](./embedded-engineering-master/SKILL.md)：端到端软硬件编排、24V 同步 Buck/SMT 载流铜条、立创 BOM 核验、UCA/PIA/FreeRTOS、RM 总线聚合、按需 `sculta` 3D 外壳与无 Office PDF 导出；
+* [`embedded-stm32-rules`](./embedded-stm32-rules/SKILL.md)：STM32 工业编码军规、PIA/FreeRTOS 八大硬规约、RM `CANRegister`/MIT/DWT+PID 范式与静态门禁检查（含 RTOS/C++ 扫描）；
 * [`cortex-m-pyocd`](./cortex-m-pyocd/SKILL.md)：ARM Cortex-M 硬件调试与 pyOCD 固件烧录；
 * [`industrial-serial-agent`](./industrial-serial-agent/SKILL.md)：工业级串口（含蓝牙过滤）与 VOFA+ 遥测通道；
 * [`easyeda-api`](./easyeda-api/SKILL.md)：嘉立创 EDA Pro A4 分区原理图、50 mil 严格 0-DRC、PCB 与封装自动化协同。

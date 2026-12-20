@@ -1,14 +1,14 @@
 ---
 name: embedded-engineering-master
-version: 2.8.0
+version: 2.9.0
 description: "STM32/Cortex-M/ESP32 全栈嵌入式与电源编排器：引脚校验、24V同步Buck/PMIC/CAN选型、立创BOM核验、UCA/PIA固件、烧录与串口闭环。Trigger on: 全链路开发, 端到端调通, 电源模块设计, BOM核验, 板子死机排查。"
 license: Apache-2.0
 metadata:
-  version: v2.8.0
+  version: v2.9.0
   author: Antigravity
 ---
 
-# 嵌入式软硬件全栈工程大师 (Embedded Engineering Master) v2.8
+# 嵌入式软硬件全栈工程大师 (Embedded Engineering Master) v2.9
 
 端到端嵌入式研发编排中枢：打通 **原理图/器件选型核查 -> 分级架构与双端契约 -> 无头编译 -> 探针烧录 -> 串口/上位机联调 -> 卫生审计与文档/快照归档** 全链路闭环。
 
@@ -36,7 +36,7 @@ metadata:
 
 ### 阶段 2：双端契约与固件工程 (Contract & Firmware)
 1. **契约先行与原子同步**：UI 模式（`UiMode_t`）、遥测帧与控制指令先在中央黑板/通信头文件显式定义；MCU 与 PyQt5 上位机改动必须在同一迭代同步交付，物理清零旧轮播与容错残留。
-2. **编码军规与外设要点**：遵循 [`embedded-stm32-rules`](../embedded-stm32-rules/SKILL.md)（单文件 `<=400` 行、`<=0` 动态内存、`9-Clock` I2C 自愈并重设 `AF_OD` + `HAL_I2C_DeInit`、`ST7789` `MADCTL` 与偏移转置/RGB565 高字节先行/差分刷屏与 DMA 分片保护、PyQt5 `sys.excepthook` 异常兜底与 UTF-8 `.bat` 禁用 `::`）。
+2. **编码军规、FreeRTOS 硬规约与 RM 总线范式**：遵循 [`embedded-stm32-rules`](../embedded-stm32-rules/SKILL.md)（单文件 `<=400` 行、`<=0` 动态内存、`9-Clock` I2C 自愈、`ST7789` DMA 分片；FreeRTOS 工程强制 TIM6/7 时基、NVIC `>=5` `FromISR`、`vTaskDelayUntil` 与 `>=30%` 栈水位；多电机采用 `CANRegister` 回调路由与 4 合 1 帧聚合）。
 
 ### 阶段 3：跨平台无头编译 (Headless Build)
 * **Keil MDK-ARM**：`UV4.exe -b <proj>.uvprojx -j0`（动态探测 `$env:KEIL_ROOT` 或通用路径，严禁硬编码）；ArmClang 6 注意 `-fshort-enums -fshort-wchar` 与 V5.06 `armlink` 备选。
@@ -64,3 +64,5 @@ metadata:
 | 调试器探测、烧录、全片擦除与解锁 | [`cortex-m-pyocd`](../cortex-m-pyocd/SKILL.md) |
 | COM/ttyUSB 扫描、协议收发与日志抓取 | [`industrial-serial-agent`](../industrial-serial-agent/SKILL.md) |
 | 按需 3D 外壳/结构建模（`sculta` WASM/MCP） | [`references/sculta_3d_enclosure_ondemand.md`](references/sculta_3d_enclosure_ondemand.md) |
+| FreeRTOS + STM32 时基/NVIC/同步/栈水位 | [`freertos_stm32_hardening.md`](../embedded-stm32-rules/references/freertos_stm32_hardening.md) |
+| RM CAN 注册聚合/MIT/DWT+PID/Daemon/PubSub | [`rm_control_and_bus_patterns.md`](../embedded-stm32-rules/references/rm_control_and_bus_patterns.md) |

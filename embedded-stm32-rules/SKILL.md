@@ -1,14 +1,14 @@
 ---
 name: embedded-stm32-rules
-version: 1.11.0
-description: "STM32 嵌入式 C/C++ 编码军规与 PIA 四层架构：HAL/LL 外设驱动 (UART/SPI/DMA/PWM)、调度器与 VOFA+ 协议。"
+version: 1.12.0
+description: "STM32 嵌入式 C/C++ 军规与 PIA/FreeRTOS 架构：HAL/LL 驱动、CAN注册聚合、DWT+增强PID、FreeRTOS硬规约与 VOFA+ 协议。"
 license: Apache-2.0
 metadata:
-  version: v1.11.0
-  source: awesome-cursorrules-embedded & PIA Architecture Standard
+  version: v1.12.0
+  source: awesome-cursorrules-embedded, PIA & RM/FreeRTOS Standards
 ---
 
-# Embedded STM32 & MCU Engineering Guidelines (v1.11)
+# Embedded STM32 & MCU Engineering Guidelines (v1.12)
 
 Production-grade C/C++ standards and **PIA (Progressive Instance-driven Architecture)** for STM32 / ARM Cortex-M platforms.
 
@@ -35,7 +35,7 @@ Isolate concerns strictly while leaving CubeMX/IDE anchors at project root (`Cor
    * **CubeMX `.ioc` Sync & Clock Triangulation**: Never rely solely on hand-edits in `Core/Src/`; lock pull-ups, open-drain, and `HSE_VALUE` into `.ioc`, verifying BOM crystal x `.ioc` x runtime PLL registers.
    * **Scaffolding Pruning**: Physically remove temporary test loops, multi-resolution carousels, and obsolete command fallbacks immediately once hardware specs are locked.
 4. **Validation & Snapshot Gate**:
-   * Lint code & PIA hierarchy: `python scripts/check_c_embedded_rules.py <workspace_or_file>`
+   * Lint code & PIA/FreeRTOS/C++ rules: `python -B scripts/check_c_embedded_rules.py <workspace_or_file>` (self-test: `--self-test`)
    * Save pre-refactor / verified snapshots: `python scripts/embedded_checkpoint.py <workspace> create <tag> "<note>"`
 
 ---
@@ -47,6 +47,8 @@ Load detailed implementation guides only for the domain you are actively working
 | Domain | Trigger / Focus | Reference Manual |
 | :--- | :--- | :--- |
 | **PIA Architecture** | 4-tier layout, <50-line cooperative scheduler, handle instances, blackboard | [`progressive_architecture_pia.md`](./references/progressive_architecture_pia.md) |
+| **FreeRTOS Hardening** | TIM6/7 timebase, NVIC `>=5` `FromISR`, static alloc, TaskNotify/StreamBuffer/Mutex, stack watermark, H7 Cache | [`freertos_stm32_hardening.md`](./references/freertos_stm32_hardening.md) |
+| **RM Bus & Control** | `CANRegister` + `void *id`, 4-in-1 TX pack, MIT `float_to_uint`, `DWT_GetDeltaT`, bitmask PID, Daemon/PubSub, C++ | [`rm_control_and_bus_patterns.md`](./references/rm_control_and_bus_patterns.md) |
 | **Dual Build (MDK + CMake)** | Shared `Firmware/` across Keil AC6 + CMake/Ninja/GCC, dynamic CubeCLT paths | [`dual_workflow_mdk_cmake_guide.md`](./references/dual_workflow_mdk_cmake_guide.md) |
 | **ArmClang 6 & CMSIS-DSP** | `-fshort-enums -fshort-wchar`, MicroLIB `--pd`, L6907E V5.06 armlink, builtins | [`armclang_cmsis_dsp_compatibility.md`](./references/armclang_cmsis_dsp_compatibility.md) |
 | **I2C Recovery & PMIC Traps** | 9-clock recovery, `AF4` remapping + `HAL_I2C_DeInit`, MP2672 `CV`/`VCC` check | [`i2c_bus_recovery_and_pwr_traps.md`](./references/i2c_bus_recovery_and_pwr_traps.md) |

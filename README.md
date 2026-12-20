@@ -1,5 +1,5 @@
 # AI Skills - Antigravity Agent Professional Skills Repository
-# Antigravity 智能体专业技能全量矩阵仓库 (v4.6.0 精炼架构版)
+# Antigravity 智能体专业技能全量矩阵仓库 (v4.7.0 精炼架构版)
 
 > **远端同步仓库**：`https://github.com/hejiarui001/AI_Skills.git`  
 > **多端部署路径**：
@@ -39,8 +39,8 @@
 ### 1. 嵌入式与硬件全栈工程 (Embedded & Hardware Suite - 5 项)
 | 技能标识 | 当前版本 | 核心能力与架构定位 | 入口文档 |
 | :--- | :---: | :--- | :--- |
-| **`embedded-engineering-master`** | `2.8.0` | 端到端软硬件开发、24V同步Buck/SMT载流铜条、立创BOM核验、UCA/PIA、按需3D外壳与无 Office PDF | [SKILL.md](./embedded-engineering-master/SKILL.md) |
-| **`embedded-stm32-rules`** | `1.11.0` | STM32 工业编码军规、PIA 四层架构、ST7789/PyQt5 加固与 VOFA+ 联调规范 | [SKILL.md](./embedded-stm32-rules/SKILL.md) |
+| **`embedded-engineering-master`** | `2.9.0` | 端到端软硬件开发、24V同步Buck/SMT载流铜条、UCA/PIA/FreeRTOS、RM总线聚合、按需3D外壳与无 Office PDF | [SKILL.md](./embedded-engineering-master/SKILL.md) |
+| **`embedded-stm32-rules`** | `1.12.0` | STM32 工业编码军规、PIA/FreeRTOS 硬规约、RM CAN注册聚合、DWT+增强PID、静态审查与 VOFA+ 联调 | [SKILL.md](./embedded-stm32-rules/SKILL.md) |
 | **`easyeda-api`** | `1.3.0` | 嘉立创 EDA Pro A4 分区原理图、50 mil 网格与严格 0-DRC、PCB/封装自动化 Bridge | [SKILL.md](./easyeda-api/SKILL.md) |
 | **`cortex-m-pyocd`** | `1.2.0` | ARM Cortex-M 探针调试、pyOCD 固件烧录、Under-Reset 解锁与全片擦除 (Win/Linux) | [SKILL.md](./cortex-m-pyocd/SKILL.md) |
 | **`industrial-serial-agent`** | `1.2.0` | 工业级串口通信、BTHENUM 蓝牙过滤、帧收发与 VOFA+ 日志抓取 (COM/ttyUSB) | [SKILL.md](./industrial-serial-agent/SKILL.md) |

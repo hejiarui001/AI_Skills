@@ -37,6 +37,7 @@
   - `DEV`（智能外设驱动：OLED/ST7789、传感器、PMIC、电机）
   - `SYS`（中央黑板、状态总线、时间片轮询调度器）
   - `APP`（顶层业务状态机、双端通信协议处理）
+  - **FreeRTOS / RM 进阶**：TIM6/7 独立时基、NVIC `>=5` `FromISR` 红线、`TaskNotify` / `StreamBuffer` / `Mutex`、CAN 注册回调 + 4 合 1 帧聚合、`DWT_GetDeltaT()` + 位掩码增强 PID 与静态审查。
 * **【联动技能】**：[`embedded-stm32-rules`](../../embedded-stm32-rules/SKILL.md)
   - *触发示例*：“按照 PIA 架构与标准目录规范重构当前工程”、“用 HAL 库写一个双缓冲 UART DMA 接收驱动并检查合规性”。
 
@@ -67,4 +68,5 @@
 2. **ST7789 显存偏移与字节序**：驱动需根据分辨率（如 240x240 / 240x280 / 240x320）补偿 `Row/Col Offset`，RGB565 数据在 SPI 传输时必须为高字节在前（大端传输）；
 3. **ArmClang 6 编译冲突**：开启 MicroLIB 时严禁使用标准 C 库的大型 `printf` 浮点支持，避免栈溢出；
 4. **嘉立创 EDA A4 原理图 0-DRC 铁律**：坐标统一对齐 `50 mil`（`5` 单位整数网格）清零 `NETOBJECTONGRID`，A4 图框内采用分区正交纯导线（免每段线重复标签重叠），未用输出/DP 脚显式设 `setState_NoConnected(true)`，延迟 `800ms` 先刷 `JLCEDA` 网表再跑严格 DRC；
-5. **24V 120W 同步 Buck 与 `1oz` 载流/立创 C 码防坑**：核准原厂 OPN 封装后缀（如 `MP9928GF` `TSSOP-20EP` vs `GL` `QFN`）与 `VCC2` 高压接地；入口禁用低压 PPTC，采用 `2410 125V` 慢熔保险丝 + 双向 `SMCJ28CA` + P-MOS 防反接 + 液态电解热插拔阻尼；`6.8μH@10A` 升档 `1770` 合金电感，免费 4 层 `1oz` 板用多层并铜 + **SMT 镀锡紫铜载流条（分段开钢网）**；BOM 立创 `C` 码逐项核对品类、三位 EIA 容值码与实装封装同步。
+5. **24V 120W 同步 Buck 与 `1oz` 载流/立创 C 码防坑**：核准原厂 OPN 封装后缀（如 `MP9928GF` `TSSOP-20EP` vs `GL` `QFN`）与 `VCC2` 高压接地；入口禁用低压 PPTC，采用 `2410 125V` 慢熔保险丝 + 双向 `SMCJ28CA` + P-MOS 防反接 + 液态电解热插拔阻尼；`6.8μH@10A` 升档 `1770` 合金电感，免费 4 层 `1oz` 板用多层并铜 + **SMT 镀锡紫铜载流条（分段开钢网）**；BOM 立创 `C` 码逐项核对品类、三位 EIA 容值码与实装封装同步；
+6. **FreeRTOS + STM32 并发红线与 RM 总线范式**：HAL 时基迁至 `TIM6/7` 避免抢占 `SysTick`；`NVIC_PRIORITYGROUP_4` 下 `<5` 号中断禁调任何 OS API；控制环强制 `vTaskDelayUntil` + `DWT_GetDeltaT` 防止周期漂移；C++ 强制 `-fno-exceptions -fno-rtti`；多电机采用 `CANRegister` 回调路由 + `void *id` 反向指针与 4 合 1 发送槽聚合。
