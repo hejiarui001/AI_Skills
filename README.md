@@ -1,11 +1,11 @@
 # AI Skills - Antigravity Agent Professional Skills Repository
-# Antigravity 智能体专业技能全量矩阵仓库 (v4.5.0 精炼架构版)
+# Antigravity 智能体专业技能全量矩阵仓库 (v4.6.0 精炼架构版)
 
 > **远端同步仓库**：`https://github.com/hejiarui001/AI_Skills.git`  
 > **多端部署路径**：
 > - **Windows 11**：`C:\Users\hejia\.gemini\config\skills\`
 > - **Linux (Ubuntu)**：`~/.gemini/config/skills/`
-> **架构设计准则**：22 大高内聚全场景专业技能（含跨平台相对链接与门禁 v2.0 四方强校验），涵盖嵌入式硬件全栈、系统运维、学术办公、路由代理网关、GCP 大数据与治理元能力。
+> **架构设计准则**：23 大高内聚全场景专业技能（含跨平台相对链接与门禁 v2.1 七重强校验），涵盖嵌入式硬件全栈、系统运维、学术办公、路由代理网关、GCP 大数据与治理元能力。
 
 ---
 
@@ -34,12 +34,12 @@
 
 ---
 
-## 二、 五大领域 22 大精炼技能矩阵清单
+## 二、 五大领域 23 大精炼技能矩阵清单
 
 ### 1. 嵌入式与硬件全栈工程 (Embedded & Hardware Suite - 5 项)
 | 技能标识 | 当前版本 | 核心能力与架构定位 | 入口文档 |
 | :--- | :---: | :--- | :--- |
-| **`embedded-engineering-master`** | `2.7.0` | 端到端软硬件开发、24V同步Buck/SMT载流铜条、立创BOM核验、UCA/PIA 与无 Office PDF | [SKILL.md](./embedded-engineering-master/SKILL.md) |
+| **`embedded-engineering-master`** | `2.8.0` | 端到端软硬件开发、24V同步Buck/SMT载流铜条、立创BOM核验、UCA/PIA、按需3D外壳与无 Office PDF | [SKILL.md](./embedded-engineering-master/SKILL.md) |
 | **`embedded-stm32-rules`** | `1.11.0` | STM32 工业编码军规、PIA 四层架构、ST7789/PyQt5 加固与 VOFA+ 联调规范 | [SKILL.md](./embedded-stm32-rules/SKILL.md) |
 | **`easyeda-api`** | `1.3.0` | 嘉立创 EDA Pro A4 分区原理图、50 mil 网格与严格 0-DRC、PCB/封装自动化 Bridge | [SKILL.md](./easyeda-api/SKILL.md) |
 | **`cortex-m-pyocd`** | `1.2.0` | ARM Cortex-M 探针调试、pyOCD 固件烧录、Under-Reset 解锁与全片擦除 (Win/Linux) | [SKILL.md](./cortex-m-pyocd/SKILL.md) |
@@ -68,14 +68,15 @@
 | :--- | :---: | :--- | :--- | :--- |
 | **`gcp-bigdata-suite`** | `4.0.0` | `bigquery-master`<br>`gcs-storage-suite`<br>`gcp-airflow-composer-suite`<br>`gcp-data-engineering`<br>`gcp-governance-assets` | **GCP 云原生大数据全栈中枢**：BigQuery/BQML/BigFrames/GQL、GCS/gcsfuse/IAM、Composer/Airflow 2/3、dbt/Dataform/Dataflow/Spark/Bigtable 与 ADC 治理 | [SKILL.md](./gcp-bigdata-suite/SKILL.md) |
 
-### 5. Agent 运行治理与元能力 (Governance & Meta-Skills Suite - 6 项)
+### 5. Agent 运行治理与元能力 (Governance & Meta-Skills Suite - 7 项)
 | 技能标识 | 当前版本 | 整合吸收的原技能 | 核心能力与架构定位 | 入口文档 |
 | :--- | :---: | :--- | :--- | :--- |
-| **`skills-navigator`** | `1.12.0` | `skill-repair` | 技能总控台、22 技能多维扫描、机器门禁 `v2.1`（七重强校验含根文档版本对齐）与修复 | [SKILL.md](./skills-navigator/SKILL.md) |
-| **`session-checkpoint-advisor`** | `1.4.0` | - | 本地 0-Token 会话内省、二轮熔断、云端私密库脱敏归档、本地 `brain/` 轻量化清理与免探接力 | [SKILL.md](./session-checkpoint-advisor/SKILL.md) |
+| **`skills-navigator`** | `1.13.0` | `skill-repair` | 技能总控台、23 技能多维扫描、机器门禁 `v2.1`（七重强校验含根文档版本对齐）与修复 | [SKILL.md](./skills-navigator/SKILL.md) |
+| **`session-checkpoint-advisor`** | `1.5.0` | - | 0-Token 会话内省、二轮熔断、零常驻 SQLite FTS5 跨会话记忆检索与脱敏归档清理 | [SKILL.md](./session-checkpoint-advisor/SKILL.md) |
 | **`workspace-ops-audit`** | `1.1.0` | - | 工作区全区扫描、活跃 Python 静检、Git 缺失 `.pack` 无损恢复、`.venv/dist` 脱水防护与权威文档合并 | [SKILL.md](./workspace-ops-audit/SKILL.md) |
+| **`engineering-debug-verify`** | `1.0.0` | - | 蒸馏自 `superpowers`：交付前五步实证门禁、四阶段根因追踪、约束块与双阶段审查 | [SKILL.md](./engineering-debug-verify/SKILL.md) |
 | **`notebook-data-science`** | `2.0.0` | `ml-best-practices`<br>`notebook-guidance` | **数据科学与交互式笔记本规范**：机器学习建模评估范式与 Jupyter Notebook 规约 | [SKILL.md](./notebook-data-science/SKILL.md) |
-| **`accidental-data-loss-prevention`** | `1.0.0` | - | 高危破坏性操作防御机制（DROP / RM / DELETE 强制拦截确认） | [SKILL.md](./accidental-data-loss-prevention/SKILL.md) |
+| **`accidental-data-loss-prevention`** | `1.1.0` | - | 高危操作防御与 ARTEX 式 `command_guardrail.py` 三级命令预检（硬拒/审批/放通） | [SKILL.md](./accidental-data-loss-prevention/SKILL.md) |
 | **`managing-python-dependencies`** | `1.1.0` | - | Python 运行环境与依赖隔离治理、多包管理器探测与防全局污染守则 | [SKILL.md](./managing-python-dependencies/SKILL.md) |
 
 ---

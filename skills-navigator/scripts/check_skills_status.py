@@ -32,8 +32,8 @@ DOMAINS = {
     ],
     "05_Governance_Meta": [
         "skills-navigator", "session-checkpoint-advisor", "workspace-ops-audit",
-        "notebook-data-science", "accidental-data-loss-prevention",
-        "managing-python-dependencies",
+        "engineering-debug-verify", "notebook-data-science",
+        "accidental-data-loss-prevention", "managing-python-dependencies",
     ],
 }
 

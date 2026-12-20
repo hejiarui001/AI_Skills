@@ -6,6 +6,28 @@
 
 ---
 
+## [v4.6.0] - 2026-12-20 (8 大开源 Agent 项目全景蒸馏 · 新增 `engineering-debug-verify` + 四大技能升级 + 零常驻 FTS5 记忆 & ARTEX 三级护栏)
+
+**Tag**: `v4.6.0` | **新增技能 (1 项)**: `engineering-debug-verify` (`1.0.0`) | **升级技能 (4 项)**: `session-checkpoint-advisor` (`1.4.0 -> 1.5.0`)、`accidental-data-loss-prevention` (`1.0.0 -> 1.1.0`)、`embedded-engineering-master` (`2.7.0 -> 2.8.0`)、`skills-navigator` (`1.12.0 -> 1.13.0`)
+
+<details open>
+<summary>🧠 蒸馏吸收 `superpowers` / `claude-mem` / `ARTEX` / `sculta` 高价值原语，保持零常驻内存与前缀精简</summary>
+
+* **新增 `engineering-debug-verify` (`v1.0.0`)**（蒸馏自 `obra/superpowers`）：
+  - 固化交付前五步实证门禁 (`Identify -> Run -> Read -> Verify -> Claim`)、四阶段根因追踪（衔接二轮熔断）、`Global Constraints` 约束块及双阶段审查 (`Spec Compliance -> Code Quality`)，深度手册下沉至 `references/superpowers_distilled_playbook.md`。
+* **升级 `session-checkpoint-advisor` (`v1.5.0`)**（蒸馏自 `thedotmack/claude-mem`）：
+  - 新增零常驻跨会话记忆脚本 `scripts/session_memory_index.py`（SQLite `FTS5 unicode61` + 中文 `LIKE` 混合兜底），实现 `search -> timeline -> get` 三层渐进式披露与 `export-digest` 蒸馏快照；DB 隔离在 `~/.gemini/cache/session_memory/memory_fts.db`，强制跳过发票与 `Internet/Messages` 并执行凭据/代理/证件号脱敏。
+* **升级 `accidental-data-loss-prevention` (`v1.1.0`)**（蒸馏自 `BaaRai/ARTEX`）：
+  - 新增确定性预检脚本 `scripts/command_guardrail.py`（`32/32` 自检通过），落地 `DENY_HARD` (exit `2`) / `REQUIRE_APPROVAL` (exit `1`) / `ALLOW` (exit `0`) 三级护栏矩阵，涵盖 `192.168.8.x`/`ether2` 命脉、PoLP 越权、`RemotePC_Service`/`lmgrd`/`Bitwarden`、发票原件、未授权写桌面与高危 SQL/云/Git/硬件操作。
+* **升级 `embedded-engineering-master` (`v2.8.0`)**（按需接入 `wrong-nebula/sculta`）：
+  - 新增 `references/sculta_3d_enclosure_ondemand.md`，配合工作区 `01_Embedded_Hardware/Tools_Sculta_3D/`（`sculta-3d 0.4.7` WASM CLI，`npx.cmd` 跨平台封装，默认不写入全局 `mcp_config.json`）。
+* **升级 `skills-navigator` (`v1.13.0`) 与 SSOT 同步**：
+  - 全库扩展至 23 项技能，同步更新 `DOMAINS`、`prompt_matrix.md`、`README.md`、`ARCHITECTURE.md` 与治理教程；完整复盘与可重复蒸馏 SOP 归档于 `G:\Data\Windows\Documents\04_System_Automation\OpenSource_Agent_Distillation_2026-12\`。
+
+</details>
+
+---
+
 ## [v4.5.0] - 2026-12-18 (全量 139 场会话与 24 版本全景复盘 · 八大技能实战升级 + 发布门禁 v2.1 + 跨领域全局蒸馏)
 
 **Tag**: `v4.5.0` | **升级技能 (8 项)**: `vps-proxy-ops` (`1.2.0 -> 1.3.0`)、`routeros-network-master` (`1.4.0 -> 1.5.0`)、`easyeda-api` (`1.2.0 -> 1.3.0`)、`embedded-engineering-master` (`2.6.0 -> 2.7.0`)、`pc-maintenance-master` (`2.4.0 -> 2.5.0`)、`workspace-ops-audit` (`1.0.0 -> 1.1.0`)、`session-checkpoint-advisor` (`1.3.0 -> 1.4.0`)、`skills-navigator` (`1.11.0 -> 1.12.0`)

@@ -1,14 +1,14 @@
 ---
 name: embedded-engineering-master
-version: 2.7.0
+version: 2.8.0
 description: "STM32/Cortex-M/ESP32 全栈嵌入式与电源编排器：引脚校验、24V同步Buck/PMIC/CAN选型、立创BOM核验、UCA/PIA固件、烧录与串口闭环。Trigger on: 全链路开发, 端到端调通, 电源模块设计, BOM核验, 板子死机排查。"
 license: Apache-2.0
 metadata:
-  version: v2.7.0
+  version: v2.8.0
   author: Antigravity
 ---
 
-# 嵌入式软硬件全栈工程大师 (Embedded Engineering Master) v2.7
+# 嵌入式软硬件全栈工程大师 (Embedded Engineering Master) v2.8
 
 端到端嵌入式研发编排中枢：打通 **原理图/器件选型核查 -> 分级架构与双端契约 -> 无头编译 -> 探针烧录 -> 串口/上位机联调 -> 卫生审计与文档/快照归档** 全链路闭环。
 
@@ -63,3 +63,4 @@ metadata:
 | STM32 代码审计、PIA 重构与踩坑手册 | [`embedded-stm32-rules`](../embedded-stm32-rules/SKILL.md) |
 | 调试器探测、烧录、全片擦除与解锁 | [`cortex-m-pyocd`](../cortex-m-pyocd/SKILL.md) |
 | COM/ttyUSB 扫描、协议收发与日志抓取 | [`industrial-serial-agent`](../industrial-serial-agent/SKILL.md) |
+| 按需 3D 外壳/结构建模（`sculta` WASM/MCP） | [`references/sculta_3d_enclosure_ondemand.md`](references/sculta_3d_enclosure_ondemand.md) |

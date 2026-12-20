@@ -1,57 +1,57 @@
 ---
 name: session-checkpoint-advisor
-version: 1.4.0
-description: "会话回退与生命周期治理：0-Token 内省、时间轴锚点、二轮熔断、云端私密库脱敏归档与本地选择性轻量化。Trigger on: 回退, 会话太长, 重开会话, 清理对话, 删除会话, 归档会话, rewind, checkpoint。"
+version: 1.5.0
+description: "会话回退与跨会话记忆治理：0-Token 内省、二轮熔断、SQLite FTS5 渐进式检索、脱敏归档与轻量化清理。Trigger on: 回退, 会话太长, 重开会话, 清理对话, 归档会话, 历史记忆, rewind, checkpoint。"
 license: Apache-2.0
 metadata:
-  version: v1.4.0
+  version: v1.5.0
   author: Antigravity
 ---
 
-# Session Checkpoint & Rewind Advisor (v1.4.0)
+# Session Checkpoint & Rewind Advisor (v1.5.0)
 
-基于 94 场生产会话复盘打造的高阶上下文治理解法。实现 **“0 Token 本地会话内省 + 二轮空转主动熔断 + 物理与网络防锁死门禁 + 免探核准零延迟接力”** 四位一体闭环。
-
----
-
-## 1. 运行规约与四步闭环 (Standard Operating Procedure)
-
-### 步骤 1：本地零 Token 会话内省与物理态势扫描 (Introspect & Scan)
-* **首句定心丸**：“IDE 回退仅清除大模型记忆，本地磁盘代码、远端 Docker 容器与芯片固件 **100% 常驻绝不丢失**！”
-* **运行本地内省引擎**（自动剖析最新 `transcript.jsonl`、时间轴锚点、空转死锁区间、Git 与代理端口 `7897`）：
-  - **Linux**: `python ~/.gemini/config/skills/session-checkpoint-advisor/scripts/analyze_checkpoint.py`
-  - **Windows**: `python "$env:USERPROFILE\.gemini\config\skills\session-checkpoint-advisor\scripts\analyze_checkpoint.py"`
-
-### 步骤 2：精确时间轴锚点与二轮空转熔断研判
-* **精确锚点定位**：直接引用脚本抽取出的 `Txx [HH:MM]: "原话前35字..."`，指导用户点击对应消息右上角弯箭头（`↶`）；
-* **空转熔断红线**：若检测到连续 $\ge 2$ 轮无效“试试/不行”或重发循环，必须切断试错，推荐退至拐点之前或直接开新窗口（方案 C）。
-
-### 步骤 3：回退前“零损失 + 防自断网”双维门禁 (Safety Gates)
-1. **成果 DoD 验收**：确认已完成落盘文件、监听端口与权威规范（`docs/*_SPEC.md`）；
-2. **代码保全与后台任务**：提示 `git stash save "pre-rewind"`，并预警会话内拉起的后台 task 会被 IDE 强杀；
-3. **网络悬空态预检**：若涉及代理/路由调试，确认本地 `7897` 代理端口活跃且未遗留残缺网络配置。
-
-### 步骤 4：交付带“免探核准印章”的极简接力 Prompt
-生成 Prompt 必须包含：
-1. **确定性免探核准印章 (Pre-Verified Stamp)**：附带 Git 状态签名与时间戳，授权新 AI 跳过开局重复 `git status`，首轮直入执行；
-2. **单一权威 SSOT 文档指针** (`docs/<MODULE>_SPEC.md`)；
-3. **脱敏外部凭据指针**（严禁明文密钥入上下文，统一指引用本地 `E:\Internet\Messages\...`）；
-4. **死路黑名单 + 本轮唯一目标**。
+实现 **“0 Token 本地会话内省 + 二轮空转主动熔断 + 零常驻跨会话 FTS5 记忆 + 免探核准接力”** 闭环。
 
 ---
 
-## 2. 删前批量提炼、云端私密库脱敏归档与本地轻量化 (Archive & Selective Prune)
+## 1. 回退内省四步闭环 (Rewind SOP)
 
-当用户准备清理历史对话或推进「本地轻量化 + 云端私密库保存」时，严格区分 **UI 归档 (`annotations.archived=true`，仅隐藏列表、仍占本地磁盘)** 与 **物理轻量化删除 (`DeleteConversation` + 清理 `brain/<id>`)**，执行四步闭环：
-1. **零 Token 批量提炼与缺口核对**：运行 `scripts/summarize_workspace_sessions.py` 比对 `git status` / `TASK.md` 未落盘缺口；
-2. **过滤巨型缓存与脱敏导出长卷**：调用工作区 `Tools/export_conversations.py`（强制跳过 `brain/<id>/scratch/.venv`、`tempmediaStorage` 及 `*报销*`/`*总汇*.pdf` 敏感文件，仅将脱敏校验 0 明文密钥/0 发票泄露的 `Markdown_Transcripts/*.md` 提交推送至云端私密库，`Raw_Sessions/` 保持 `.gitignore` 隔离）；
-3. **分级筛选与显式授权拦截**：列出拟删除会话（已完结大体积渲染/临时 `.venv` 会话、单轮巡检、空接力模板桩）与拟保留会话（当前活跃会话 + 各核心域最新里程碑基准）及预计释放 MB 数，**联动 `accidental-data-loss-prevention` 获用户明确同意后**，再调用 `ConversationService/DeleteConversation` 并清理残留孤儿 `brain/<id>` 目录；
-4. **免探接力**：按需交付新会话免探接力 Prompt，确保删旧会话零信息损失。
+1. **零 Token 本地内省**（先提示：回退仅清模型记忆，本地代码/容器/固件 100% 留存）：
+   - `python -B ~/.gemini/config/skills/session-checkpoint-advisor/scripts/analyze_checkpoint.py`（Win 用 `$env:USERPROFILE\.gemini\config\skills\...`）
+2. **锚点定位与二轮熔断**：引用 `Txx [HH:MM]: "原话..."` 指示回退锚点；连续 `>= 2` 轮无效试错立即熔断。
+3. **双维门禁**：确认已落盘文件与 `docs/*_SPEC.md`、`git stash save "pre-rewind"`、留意后台 task 会被中止、确认 `7897` 代理活跃。
+4. **免探接力 Prompt**：含 Git 状态时间戳印章、SSOT 文档指针、脱敏外部凭据指针、死路黑名单与唯一目标。
 
 ---
 
-## 3. 深度参考实战库 (Authoritative Playbook)
+## 2. 删前批量提炼、云端私密库脱敏归档与本地轻量化
 
+严格区分 **UI 归档 (`archived=true`，仍占磁盘)** 与 **物理删除 (`DeleteConversation` + 清理 `brain/<id>`)**：
+1. 运行 `scripts/summarize_workspace_sessions.py` 比对 `git status` / `TASK.md` 缺口；
+2. 运行工作区 `Tools/export_conversations.py`（跳过 `scratch/.venv`/`tempmediaStorage`/敏感报销 PDF，脱敏校验后推 `Markdown_Transcripts/*.md`）；
+3. 联动 `accidental-data-loss-prevention` 列清拟删/拟留与预计释放 MB，获显式授权后再删；
+4. 按需交付免探接力 Prompt。
+
+---
+
+## 3. 零常驻跨会话记忆索引 (SQLite FTS5 渐进式披露)
+
+蒸馏自 `claude-mem` 的 `search -> timeline -> get` 三层读路径，**0 常驻后台进程**、DB 隔离于 `~/.gemini/cache/session_memory/memory_fts.db`：
+```bash
+# 增量构建（自动脱敏并跳过发票与 Internet/Messages）
+python -B ~/.gemini/config/skills/session-checkpoint-advisor/scripts/session_memory_index.py build --extra-dir "<归档目录>"
+# Tier-1 检索 / Tier-2 时间轴 / Tier-3 分片正文 / 导出蒸馏快照
+python -B ~/.gemini/config/skills/session-checkpoint-advisor/scripts/session_memory_index.py search "<关键词>" --limit 10
+python -B ~/.gemini/config/skills/session-checkpoint-advisor/scripts/session_memory_index.py timeline <doc_id> --window 3
+python -B ~/.gemini/config/skills/session-checkpoint-advisor/scripts/session_memory_index.py get <doc_id> --max-chars 3000
+python -B ~/.gemini/config/skills/session-checkpoint-advisor/scripts/session_memory_index.py export-digest --out "<snapshot.md>"
+```
+
+---
+
+## 4. 深度参考实战库
+
+* 📘 **跨会话 FTS5 记忆架构与重蒸馏指南**：[`references/cross_session_memory_guide.md`](references/cross_session_memory_guide.md)
 * 📘 **实战暗坑与 9 大认知铁律**：[`references/ground_truth_lessons.md`](references/ground_truth_lessons.md)
 * 📘 **决策树与场景对照表**：[`references/checkpoint_decision_tree.md`](references/checkpoint_decision_tree.md)
 * 📘 **破局重生 Prompt 模板库**：[`references/prompt_templates.md`](references/prompt_templates.md)

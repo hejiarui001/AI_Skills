@@ -1,9 +1,9 @@
 # Antigravity Skills Architecture & Domain Partitioning
-# 技能库顶层架构设计与领域分区规范 (v4.5.0)
+# 技能库顶层架构设计与领域分区规范 (v4.6.0)
 
 > **架构设计准则**：
 > 1. **物理层解耦（Physical Stability）**：底层技能维持单层目录物理结构（`skills/<name>/SKILL.md`），入口正文严格 `< 80` 行，详尽 SOP 与案例下沉至 `references/`，严禁单端绝对路径硬编码；
-> 2. **逻辑层矩阵（5 大领域 22 项技能）**：严格通过 `skills-navigator/scripts/check_skills_status.py` (`DOMAINS`) 与 `verify_release_gate.py` (`v2.1`) 实施七重强校验（含根文档版本强对齐）；
+> 2. **逻辑层矩阵（5 大领域 23 项技能）**：严格通过 `skills-navigator/scripts/check_skills_status.py` (`DOMAINS`) 与 `verify_release_gate.py` (`v2.1`) 实施七重强校验（含根文档版本强对齐）；
 > 3. **无损演进（Zero-Breaking Evolution）**：所有历史拆分技能与原版全文均通过 Git Tags（如 `v1.1.0`、`v2.1.0-pre-slim`、`v3.3.0`）永久封存。
 
 ---
@@ -18,10 +18,10 @@
 
 ---
 
-## 二、 五大专业领域分区矩阵 (22 项技能)
+## 二、 五大专业领域分区矩阵 (23 项技能)
 
 ### 分区 01：嵌入式与硬件全栈工程 (`01_Embedded_Hardware` · 5 项)
-* [`embedded-engineering-master`](./embedded-engineering-master/SKILL.md)：端到端软硬件编排、24V 同步 Buck/SMT 载流铜条、立创 BOM 核验、UCA/PIA 与无 Office PDF 导出；
+* [`embedded-engineering-master`](./embedded-engineering-master/SKILL.md)：端到端软硬件编排、24V 同步 Buck/SMT 载流铜条、立创 BOM 核验、UCA/PIA、按需 `sculta` 3D 外壳与无 Office PDF 导出；
 * [`embedded-stm32-rules`](./embedded-stm32-rules/SKILL.md)：STM32 工业编码军规、PIA 四层架构与静态门禁检查；
 * [`cortex-m-pyocd`](./cortex-m-pyocd/SKILL.md)：ARM Cortex-M 硬件调试与 pyOCD 固件烧录；
 * [`industrial-serial-agent`](./industrial-serial-agent/SKILL.md)：工业级串口（含蓝牙过滤）与 VOFA+ 遥测通道；
@@ -44,10 +44,11 @@
 ### 分区 04：云原生大数据工程 (`04_GCP_Data_Cloud` · 1 项合集)
 * [`gcp-bigdata-suite`](./gcp-bigdata-suite/SKILL.md)：统一整合原 BigQuery、GCS/gcsfuse、Composer/Airflow 2/3、dbt/Dataform/Dataflow/Spark/Bigtable 与 GCP ADC 治理五大套件（子域全文与脚本按目录保留于 `references/` 与 `scripts/`）。
 
-### 分区 05：Agent 运行治理与元能力 (`05_Governance_Meta` · 6 项)
-* [`skills-navigator`](./skills-navigator/SKILL.md)：技能总控台、22 项技能健康巡检、上游更新、清单修复与 `verify_release_gate.py` (`v2.1` 七重强门禁)；
-* [`session-checkpoint-advisor`](./session-checkpoint-advisor/SKILL.md)：0-Token 本地会话内省、二轮熔断、云端私密库脱敏归档、本地 `brain/` 轻量化清理与免探接力；
+### 分区 05：Agent 运行治理与元能力 (`05_Governance_Meta` · 7 项)
+* [`skills-navigator`](./skills-navigator/SKILL.md)：技能总控台、23 项技能健康巡检、上游更新、清单修复与 `verify_release_gate.py` (`v2.1` 七重强门禁)；
+* [`session-checkpoint-advisor`](./session-checkpoint-advisor/SKILL.md)：0-Token 本地会话内省、二轮熔断、零常驻 SQLite FTS5 跨会话记忆索引与脱敏归档轻量化清理；
 * [`workspace-ops-audit`](./workspace-ops-audit/SKILL.md)：工作区全区扫描、活跃 Python 静检、Git 缺失 `.pack` 无损恢复、`.venv/dist` 脱水防护与权威文档合并；
+* [`engineering-debug-verify`](./engineering-debug-verify/SKILL.md)：蒸馏自 `obra/superpowers`，固化五步实证交付门禁、四阶段根因追踪、`Global Constraints` 约束块与双阶段审查；
 * [`notebook-data-science`](./notebook-data-science/SKILL.md)：机器学习建模评估与 Jupyter Notebook 交互式分析规约；
-* [`accidental-data-loss-prevention`](./accidental-data-loss-prevention/SKILL.md)：高危破坏性操作（DROP / RM / DELETE）强制拦截确认；
+* [`accidental-data-loss-prevention`](./accidental-data-loss-prevention/SKILL.md)：高危操作防御与 ARTEX 式 `command_guardrail.py` 三级命令预检（`DENY_HARD` / `REQUIRE_APPROVAL` / `ALLOW`）；
 * [`managing-python-dependencies`](./managing-python-dependencies/SKILL.md)：Python 虚拟环境（uv/Poetry/Pipenv/Conda/venv）隔离防污染守则。

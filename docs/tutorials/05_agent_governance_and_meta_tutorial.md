@@ -1,7 +1,7 @@
 # Agent 运行治理、元能力与安全守则教程 (Agent Governance & Meta Tutorial)
 
-> **领域定位**：Antigravity Agent 自进化机制、技能库巡检修复与门禁 v2.0、工作区全区扫描与文档合并、会话断点内省与删前批量提炼、高危拦截与依赖隔离  
-> **联动技能群**：`skills-navigator`、`session-checkpoint-advisor`、`workspace-ops-audit`、`notebook-data-science`、`accidental-data-loss-prevention`、`managing-python-dependencies`  
+> **领域定位**：Antigravity Agent 自进化机制、技能库巡检修复与门禁 v2.1、工作区全区扫描与文档合并、会话断点内省与 FTS5 跨会话记忆、根因调试与实证交付、三级命令护栏与依赖隔离  
+> **联动技能群**：`skills-navigator`、`session-checkpoint-advisor`、`workspace-ops-audit`、`engineering-debug-verify`、`notebook-data-science`、`accidental-data-loss-prevention`、`managing-python-dependencies`  
 > **更新机制**：随 Agent 技能扩展、上游同步与环境适配持续循环演进
 
 ---
@@ -26,7 +26,7 @@
 ## 二、 阶段实战指南与技能联动矩阵
 
 ### 1. 技能库总控、健康巡检、上游更新与损坏修复
-* **核心目标**：统一管控全局 22 项专业技能，监控 GitHub 上游提交，提供一键同步、manifest 修复与 `verify_release_gate.py` (`v2.0`) 四方一致性门禁。
+* **核心目标**：统一管控全局 23 项专业技能，监控 GitHub 上游提交，提供一键同步、manifest 修复与 `verify_release_gate.py` (`v2.1`) 七重一致性门禁。
 * **【联动技能】**：[`skills-navigator`](../../skills-navigator/SKILL.md)
   - *触发示例*：“技能清单”、“检查技能更新”、“更新 嘉立创EDA技能”、“修复损坏的技能清单”。
 
@@ -55,6 +55,11 @@
 * **核心目标**：对复杂工程目录执行体量盘点、活跃 `.py` 内存 `compile()` 静检、桌面违规脚本清理、`.venv/dist` 脱水确认、权威 `docs/` 合并与 `README/TASK` 对齐。
 * **【联动技能】**：[`workspace-ops-audit`](../../workspace-ops-audit/SKILL.md)
   - *触发示例*：“对这个文件夹做全区扫描、无用脚本清理、docs 合并与文档对齐”。
+
+### 7. 通用工程根因调试与实证交付门禁
+* **核心目标**：蒸馏自 `obra/superpowers`，通过五步实证门禁（`Identify -> Run -> Read -> Verify -> Claim`）、四阶段根因追踪、`Global Constraints` 约束块与双阶段审查，杜绝未验证的臆测性交付。
+* **【联动技能】**：[`engineering-debug-verify`](../../engineering-debug-verify/SKILL.md)
+  - *触发示例*：“按四阶段根因调试排查，附新鲜测试证据后再报完成”。
 
 ---
 

@@ -1,6 +1,6 @@
 # 全量技能自然语言指令矩阵手册 (Prompt Matrix Reference)
 
-本文档承载 `skills-navigator` 的完整 **22 项**专业技能中英文常用指令、典型触发话术与实战 Prompt 矩阵。
+本文档承载 `skills-navigator` 的完整 **23 项**专业技能中英文常用指令、典型触发话术与实战 Prompt 矩阵。
 
 ---
 
@@ -70,17 +70,19 @@
 
 ---
 
-### 05. Agent 运行治理与元能力 (Governance & Meta Suite · 6 项)
+### 05. Agent 运行治理与元能力 (Governance & Meta Suite · 7 项)
 * 🧭 **技能全景总控、更新与修复管家 (`skills-navigator`)**:
   - *“技能清单” / “检查技能更新” / “运行发布门禁校验” / “修复技能 manifest 报错”*
-* 🛰️ **会话断点与删前提炼顾问 (`session-checkpoint-advisor`)**:
+* 🛰️ **会话断点与跨会话记忆顾问 (`session-checkpoint-advisor`)**:
   - *“当前聊得太长了，帮我分析精确回退锚点并生成免探接力 Prompt”*
-  - *“把本地会话记录脱敏归档提交云端私密库，并分级选择性删除以释放本地空间”*
+  - *“用 SQLite FTS5 索引检索历史会话里的送中/MP9928GF 踩坑记录，或导出蒸馏快照”*
 * 🧹 **工作区全区扫描与资产治理 (`workspace-ops-audit`)**:
   - *“对这个文件夹做全区扫描、Python 编译静检、.venv 脱水、docs 合并与 Git 对象健检”*
+* 🧪 **通用工程调试与实证交付门禁 (`engineering-debug-verify`)**:
+  - *“按四阶段根因追踪定位这个 Bug，并用五步实证门禁附证据确认修复完成”*
 * 🔬 **数据科学与交互式笔记本规范 (`notebook-data-science`)**:
   - *“按照专业数据科学规范重构并审计这个 Jupyter Notebook”*
-* 🛡️ **误删与数据安全防线 (`accidental-data-loss-prevention`)**:
-  - *“拦截 DROP / Broad DELETE / rm -rf 等高危操作并要求人工确认”*
+* 🛡️ **误删防御与三级命令护栏 (`accidental-data-loss-prevention`)**:
+  - *“用 command_guardrail 预检高危命令，拦截越权/强删/保护进程误杀并要求人工确认”*
 * 🐍 **Python 环境依赖隔离防污染 (`managing-python-dependencies`)**:
   - *“审计当前项目的虚拟环境（uv/poetry/venv）与依赖健康度”*
