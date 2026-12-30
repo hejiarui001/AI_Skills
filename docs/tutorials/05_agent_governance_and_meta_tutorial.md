@@ -1,6 +1,6 @@
 # Agent 运行治理、元能力与安全守则教程 (Agent Governance & Meta Tutorial)
 
-> **领域定位**：Antigravity Agent 自进化机制、技能库巡检修复与门禁 v2.1、工作区全区扫描与文档合并、会话断点内省与 FTS5 跨会话记忆、根因调试与实证交付、三级命令护栏与依赖隔离  
+> **领域定位**：Antigravity Agent 自进化机制、技能库巡检修复与门禁 v2.2、工作区全区扫描与文档合并、会话断点内省与 FTS5 跨会话记忆、根因调试与实证交付、三级命令护栏与依赖隔离  
 > **联动技能群**：`skills-navigator`、`session-checkpoint-advisor`、`workspace-ops-audit`、`engineering-debug-verify`、`notebook-data-science`、`accidental-data-loss-prevention`、`managing-python-dependencies`  
 > **更新机制**：随 Agent 技能扩展、上游同步与环境适配持续循环演进
 
@@ -26,7 +26,7 @@
 ## 二、 阶段实战指南与技能联动矩阵
 
 ### 1. 技能库总控、健康巡检、上游更新与损坏修复
-* **核心目标**：统一管控全局 23 项专业技能，监控 GitHub 上游提交，提供一键同步、manifest 修复与 `verify_release_gate.py` (`v2.1`) 七重一致性门禁。
+* **核心目标**：统一管控全局 24 项专业技能，监控 GitHub 上游提交，提供一键同步、manifest 修复与 `verify_release_gate.py` (`v2.2`) 七重一致性门禁（含 `references/*.md` 死链扫描）。
 * **【联动技能】**：[`skills-navigator`](../../skills-navigator/SKILL.md)
   - *触发示例*：“技能清单”、“检查技能更新”、“更新 嘉立创EDA技能”、“修复损坏的技能清单”。
 
@@ -73,7 +73,7 @@
 3. **双端协同 Git 冲突防御**：
    - 更新技能前必须运行 `git fetch origin main`；
    - 若远端有更新，先执行 `pull` 并在本地完成语义分析与增量融合，确认无误后再 `push`；
-4. **七重发布门禁 (`verify_release_gate.py v2.1`) 与 Git 缺失 `.pack` 修复**：
+4. **七重发布门禁 (`verify_release_gate.py v2.2`) 与 Git 缺失 `.pack` 修复**：
    - 门禁强制同步校验 `README.md` 与 `ARCHITECTURE.md` 顶栏版本标识对齐 `CHANGELOG.md` 最新版；
    - 工作区若遇 `.git/objects/pack/*.pack` 丢失，禁止重置工作树，通过仓外显式 `-c http.proxy=http://127.0.0.1:7897 clone --bare` 补齐缺失 `.pack` 无损恢复；
 5. **会话云端私密库脱敏归档与本地 `brain/` 轻量化**：

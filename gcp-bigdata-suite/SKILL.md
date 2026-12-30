@@ -1,7 +1,7 @@
 ---
 name: gcp-bigdata-suite
 version: 4.0.0
-description: "GCP 大数据全栈套件：BigQuery/BQML/BigFrames、GCS/gcsfuse、Composer/Airflow、dbt/Dataform/Dataflow/Spark 与 ADC 治理。Trigger on: BigQuery, GCS, gcsfuse, Composer, Airflow, dbt, Dataform, Dataflow, Dataproc, Bigtable。"
+description: "GCP大数据全栈：BigQuery/GCS/gcsfuse、Airflow/dbt/Dataflow/Spark与ADC治理。Trigger on: BigQuery, GCS, gcsfuse, Composer, Airflow, dbt, Dataform, Dataflow, Dataproc, Bigtable。"
 license: Apache-2.0
 metadata:
   version: v4.0.0

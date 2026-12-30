@@ -11,7 +11,7 @@
    - 小内存主机（<= 1GB RAM）将 TCP `rmem`/`wmem` 上限封顶 `16777216` (16MB) 防 OOM。
 2. **Stage 2（UFW 与 SSH 收口）**：
    - `/etc/ssh/sshd_config.d/00-antigravity-hardening.conf`：`PermitRootLogin no`、`PasswordAuthentication no`、`KbdInteractiveAuthentication no`、`AllowUsers <agent_user>`；
-   - UFW：`default deny incoming`，仅放行 `22/tcp (LIMIT IN)` 与 `443/tcp (ALLOW IN)`，部署后必须做外网正反例测试。
+   - UFW：`default deny incoming`，仅放行 `22/tcp (LIMIT IN)` 与 `443/tcp (ALLOW IN)`（直连 REALITY 裸露基线；若前挂 Cloudflare 源站隐身，按第 6 节收口为 `cf-only-443` 仅放行 CF `15 IPv4 + 7 IPv6` 网段），部署后必须做外网正反例测试。
 3. **Stage 3（官方 `sing-box` + REALITY）**：
    - 仅从 GitHub Releases 拉取官方二进制并校验 SHA256；以系统用户 `sing-box` (`CAP_NET_BIND_SERVICE`) 托管于 systemd；
    - 从 VPS 实地测速候选伪装域名（要求 `TLSv1.3` + `h2` + `HTTP 200` + 低 RTT），反向证伪时从本机发起无 ShortID TLS 1.3 探针，核验返回真实目标证书链；
@@ -40,3 +40,20 @@
   - 全局默认 `dns.strategy = "ipv4_only"`（必须向既有 `dns.servers` 追加 `dns-local`，严禁整块覆盖既有 `dns` 键），普通网页与 `www.google.com` 搜索保持原生 IPv4 `direct`（规避共享 `/64` IPv6 或 WARP 触发搜索验证码）；
   - 仅对 Google AI / Gemini（14 域）、YouTube（6 域）、OpenAI / ChatGPT（4 域）下发 `action: "resolve", strategy: "prefer_ipv6"` 指向原生 IPv6 `direct`（或 `warp-ep`）；外放槽位 `reserved-peer-*` 严格限制在 `auth_user` 白名单子集内不越界；
   - **预检与脚本联动**：生产切换前必在 `/tmp` 起独立端口 `sing-box` 实例，用 `https://www.cloudflare.com/cdn-cgi/trace`（勿用对 WARP 限流 `429` 的 `ipinfo.io`）与 AI Studio 实测通过后再原子替换；`manage_peers.py` 增删槽位时必须检测并保留双栈分流规则，防止重置回单栈模板。
+
+## 6. Cloudflare + 源站 mTLS 隐身架构、DPAPI 一键授权与代理隧道 (v1.4 新增)
+- **源站彻底收敛与双向 mTLS**：
+  1. Caddy 仅监听 `127.0.0.1:8443`，配置 `auto_https off`（关闭 `80` 端口）与 `admin off`；启用 Cloudflare Authenticated Origin Pulls 双向 mTLS 强校验，无客户端证书直连源站直接拒连 (`rc=56`)；
+  2. UFW 将 `443/tcp` 严格锁定为 Cloudflare 官方 `15 IPv4 + 7 IPv6` 网段（`cf-only-443` 规则共 22 条），直连源站 `80/443/8443/2053/2083/2087/2096` 公网探测全部 `TIMEOUT`，仅保留 `22/tcp (LIMIT)`；
+  3. **`admin off` 重启避坑**：`systemctl reload caddy` 必定失败；修改 Caddyfile 须使用 `setsid nohup` 脱离终端执行「配置校验 → 重启 → 双端探活验证 → 失败自动回滚」原子脚本。
+- **Cloudflare 边缘安全与响应头核验**：
+  - 启用 `Full (strict)` + `TLS 1.3` + `Always Use HTTPS` + `ECH` + 6 端口 Origin Rule（`443/2053/2083/2087/2096/8443`）+ WAF (`protect-sub-endpoint`) + `DNSSEC DS`（验证 `AD=True`）；
+  - 补齐权威 DNS `SPF`（`TXT v=spf1 -all`）与 `_dmarc`（`TXT v=DMARC1; p=reject;`）；
+  - **HSTS 常见误配**：若 Edge Certificates 的 `Max Age Header` 停在 `0 (Disable)`，边缘仅返回 `x-content-type-options: nosniff` 而**不会发送 `Strict-Transport-Security`**，须设为 `6 months (15552000/15768000)` + `Include subdomains`（暂不勾 `Preload`）；
+  - **WAF 探测 UA 陷阱**：访问订阅端点须显式携带 `clash-verge/v2.6.0` 或 `ClashMetaForAndroid/2.11.39.Meta`；在 VPS 拉取 CF 官方 IP 段必须用 `curl -fsSL`（Python 默认 UA 会触发 `403`）。
+- **per-host Windows DPAPI 一键确认托管与代理隧道**：
+  - 遵循分层凭据分工：SSH 密钥统一走 Bitwarden 审批；API Token 与各主机 `sudo` 密码（如 VPS、ThinkCentre NOC、CF 只读 Token）使用 **per-host Windows DPAPI** 加密存储（独立密文路径 + 独立应用熵，隔离于外部 `E:\Internet\Messages\` 目录，零明文落盘、不碰 Bitwarden 本体，支持 `--clear-sudo` / `--clear-noc` / `--clear-token` 覆写清除）；弹窗提供「确认授权 / 手动输入 / 拒绝」一键交互；
+  - 控制端 `vps_ssh.py` / `ssh_proxy_tunnel.py` 默认经本地 `127.0.0.1:7897` HTTP CONNECT 转发 SSH（支持 `VPS_SSH_PROXY` 覆写，代理未监听时自动回退直连）。
+- **`inspect_vps.py` `warn` 级别日志噪声分类**：
+  - 生产 `sing-box` 运行在 `log_level: warn`（配合 `journald 150M / 14day`）时，不记录 `INFO` 单连接明细，巡检须提示级别语义而非误报“无合法连接”；
+  - 将非故障噪声拆解为 `mux_eof`、`ws_close`、`dns_fail`（`NXDOMAIN`/`empty result`/`SERVFAIL`）、`dial_timeout` 四类计数，仅保留真正的未分类 `ERROR` 与 `reject` 告警；公网直连 `443` 超时自动标注为 `cf-only-443 物理阻断预期表现`。

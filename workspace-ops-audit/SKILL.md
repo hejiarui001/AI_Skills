@@ -1,14 +1,14 @@
 ---
 name: workspace-ops-audit
-version: 1.1.0
-description: "工作区全区扫描与治理：体量审计、Python静检、Git缺失pack恢复、.venv脱水防护、docs合并与看板对齐。Trigger on: 全区扫描, 整理文件夹, 文档合并, 无用脚本清理, 工作区审计, git fsck。"
+version: 1.2.0
+description: "工作区全区扫描与治理：体量/Python静检、Git缺失blob/pack修复、非Git整理与看板对齐。Trigger on: 全区扫描, 整理文件夹, 文档合并, 无用脚本清理, 工作区审计, git fsck。"
 license: Apache-2.0
 metadata:
-  version: v1.1.0
+  version: v1.2.0
   author: Antigravity
 ---
 
-# 工作区全区扫描与资产治理 (Workspace Ops & Audit) v1.1
+# 工作区全区扫描与资产治理 (Workspace Ops & Audit) v1.2
 
 沉淀自 20 场全区扫描与工程整理实战，固化 **“体量盘点 → 静态编译与违规拦截 → 体积脱水确认 → 权威文档合并 → 看板自洁终验”** 五步闭环 SOP。
 
@@ -32,7 +32,7 @@ metadata:
    * 各子域 `README.md` 轻量化，统一回锚至根 `docs/` 与 `TASK.md`。
 5. **看板原子更新、Git 对象库健检与 DoD 终验**：
    * 同步更新根目录及各域 `README.md`、`TASK.md` 与 `WORKSPACE_INDEX.md`；
-   * 再次核验零缓存残留及 `.gitignore`/`.stignore` 完好；若提交时遇 `.git/objects/pack/*.pack` 缺失（`unable to read <sha>`），严禁重置工作树，通过仓外显式传代理 `git -c http.proxy=http://127.0.0.1:7897 clone --bare` 补齐缺失 `.pack` 文件无损修复。
+   * 再次核验零缓存残留及 `.gitignore`/`.stignore` 完好；若遇 `.git/objects/pack/*.pack` 或历史 `blob` 缺失（`unable to read <sha>`），严禁重置工作树，通过仓外显式传代理 `clone --bare` 补齐缺失对象并执行 `git gc` 瘦身；清理过期 `0` 字节 `.git/index.lock`；对外部非 Git 目录（如 `E:\Internet`）执行“零删数据 + 顶层收敛 + 根 `README.md` 索引”无损整理。
 
 ---
 

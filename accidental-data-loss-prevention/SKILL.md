@@ -1,14 +1,14 @@
 ---
 name: accidental-data-loss-prevention
-version: 1.1.0
-description: "高危操作防御与前置门禁：ARTEX 式 DENY_HARD/审批/放通三级命令预检，拦截 SQL DROP、rm -rf、越权与误杀保护进程。Trigger on: 删库, 高危拦截, 安全预检, DROP, DELETE, guardrail。"
+version: 1.2.0
+description: "高危防御与ARTEX三级命令预检：拦截删库、rm -rf、越权、误杀保护进程、Caddy reload与直改profiles.yaml。Trigger on: 删库, 高危拦截, 安全预检, DROP, DELETE, guardrail。"
 license: Apache-2.0
 metadata:
-  version: v1.1.0
+  version: v1.2.0
   publisher: google
 ---
 
-# Accidental Data Loss Prevention (v1.1.0)
+# Accidental Data Loss Prevention (v1.2.0)
 
 > [!CAUTION]
 > **STOP AND VERIFY**: Before running any command that risks irreversible data loss, PoLP escalation, or lifeline disruption, run the guardrail preflight and obtain explicit user consent when required.
@@ -16,13 +16,13 @@ metadata:
 ## 1. Deterministic Preflight Checker (ARTEX-Inspired)
 
 ```bash
-python -B ~/.gemini/config/skills/accidental-data-loss-prevention/scripts/command_guardrail.py --cmd "<command>" [--domain auto|fs|sql|git|cloud|routeros|process] [--json]
+python -B ~/.gemini/config/skills/accidental-data-loss-prevention/scripts/command_guardrail.py --cmd "<command>" [--domain auto|fs|sql|git|cloud|routeros|vps|process] [--json]
 python -B ~/.gemini/config/skills/accidental-data-loss-prevention/scripts/command_guardrail.py --self-test
 ```
 
 | Verdict | Exit | Required Action |
 | :--- | :---: | :--- |
-| **`DENY_HARD`** | `2` | **Hard abort** — never execute (`192.168.8.x`/`ether2`, `group=full`/`NOPASSWD: ALL`, `RemotePC_Service`/`lmgrd`/`Bitwarden`, `比赛发票` originals, root wipe, unapproved Desktop writes). |
+| **`DENY_HARD`** | `2` | **Hard abort** — never execute (`192.168.8.x`/`ether2`, `group=full`/`NOPASSWD: ALL`, `RemotePC_Service`/`lmgrd`/`Bitwarden`, `比赛发票` originals, root wipe, unapproved Desktop writes, `systemctl reload caddy`, direct writes to running Clash Verge `profiles.yaml`). |
 | **`REQUIRE_APPROVAL`** | `1` | **Halt and ask** — show impact, reason, and target scope; wait for explicit user approval (`DROP/TRUNCATE/broad DELETE`, `gsutil rm`, `rm -rf`, `git push -f`, `pyocd erase --chip`, `/disk/format`, `DeleteConversation`). |
 | **`ALLOW`** | `0` | Proceed within task scope. |
 

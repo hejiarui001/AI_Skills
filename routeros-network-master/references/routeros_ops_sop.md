@@ -112,7 +112,7 @@
 * **防火墙与链路收敛要点**：
   1. **废弃冗余机制**：清理失效 `pppoe-server`、冗余特定口 `NAT` 及高误报的 Port Knocking；禁用 Mangle 手工 `Clamp-MSS-for-PPPoE`，回归 PPPoE 动态 MTU/MSS 协商；
   2. **WAN 新连接审计 (`wan-new-input`)**：在 `input` 链对 `connection-state=new` 跳入 `wan-new-input`，依次配置可信管理列表 `Trusted_WAN_Mgmt`、ICMP 限速、两阶段二次确认 PSD 探测（如门限 `35/50` 防误杀）与末尾 `WAN drop` 兜底；
-  3. **管理服务与账号收口**：`/ip/service` (`ssh`/`www`/`winbox`/`api`) 白名单收紧至受控管理网段（`192.168.188.0/24, 192.168.8.0/24`）并保持 The Dude `127.0.0.1` 回环；`agent-operator` 账号 `address` 绑定来源网段与单把 `ed25519` 公钥。
+  3. **管理服务与账号收口**：`/ip/service` (`ssh`/`www`/`winbox`/`api`) 白名单收紧至受控管理网段（`192.168.188.0/24, 192.168.8.0/24`）并保持 The Dude `127.0.0.1` 回环；`antigravity` 账号（所属 `agent-operator` 权限组）`address` 绑定来源网段与单把 `ed25519` 公钥。
 * **M710q 边缘节点 (`/opt/00~04`) 与 Suricata IPS 联动**：
   1. **目录标准化**：边缘节点统一收敛为 `/opt/00_infrastructure`、`01_networking`（含 `suricata/`）、`02_monitoring`、`03_dev_workspaces`、`04_data_backups`，清理过期遗留目录与家目录临时脚本；
   2. **硬件镜像与自动同步**：RouterOS 开启 `switch1` 端口镜像（`ether1 -> ether4`）送入 M710q 旁路网卡；`suricata` 联动 `ips_ros_sync.py`（变更前必先 `--dry-run` 校验）自动将高危攻击源写入 ROS 黑名单；
@@ -132,3 +132,20 @@
 * **Windows 免密跳板与 100% 只读离线快照 (`offline_diag_snapshot.py`)**：
   - 从 Windows 调用 OpenSSH 免密连 `noc` 若遇系统/Bitwarden `ssh-agent` 拒签，显式附加 `-o IdentityAgent=none -i ~/.ssh/id_ed25519`（连主路由再跳 `ssh -n -i ~/.ssh/id_ros antigravity@192.168.188.1`）；
   - 断电移机或疑似故障时优先运行 `offline_diag_snapshot.py`（双通道只读采集本机网络栈 + `noc`/REST 兜底，自动将密钥字段脱敏为 `<REDACTED>` 并输出至 `E:\Internet\Messages\01_RouterOS_Reports\`）。
+
+---
+
+## SOP-11: 大陆环境脆弱性重评估、ROS/NOC 纵深收口与 Suricata 热重载 (v1.6 新增)
+* **中国大陆 + 校园网真实环境重评估门禁**：
+  - 全网扫描输出通用漏洞项后，严禁盲目照搬“一刀切关停/加严”清单；必须结合大陆运营商/高校 CERNET 出口（无公网 IPv4、GFW 主动探测、P2P/EasyTier 需求）重新定级为「真风险优先执行 / 可选收口 / 明确保留」，由用户逐项确认后再变更，防止误关运维通道或导致自锁。
+* **账号与权限组精确辨析（防误报配置漂移）**：
+  - RouterOS 唯一自动化运维**用户名**为 `antigravity`（绑定 `id_ros` Ed25519 公钥），其所属受限**权限组**为 `agent-operator`（非用户名）；审计脚本与文档核对时须区分两者，避免误判为“账号不一致”。
+* **RouterOS 纵深收口清单（改前后必跑 `verify_remote_safety.py`）**：
+  1. 补齐最小 **IPv6 防火墙**规则（默认拒入站非建立连接，仅放通 ICMPv6/DHCPv6 必要项）；
+  2. 将 `neighbor discovery` 与 `mac-server`（MAC-WinBox/MAC-Telnet）收紧至受控内网接口列表；
+  3. **SNMP 允许源 IP** 由 `/24` 网段收紧为单机 **`192.168.188.2/32`**（仅允许 ThinkCentre NOC / Zabbix 只读采集）；
+  4. 清理 `/ip/service winbox` 白名单中过期的动态拨号公网 IP（如历史 PPPoE `/32`）。
+* **ThinkCentre NOC (`192.168.188.2`) 加固与运维联动**：
+  1. SSH 启用 **`PermitRootLogin no`**（方案 A），统一切换为 `antigravity` + `id_ed25519` 私钥免密登录，并同步指导改造用户的 **MobaXterm** 会话登录配置；
+  2. `sudo` 凭据走 per-host Windows DPAPI 加密托管（独立密文 `.noc_sudo.dpapi` 与独立应用熵，隔离于 `E:\Internet\Messages\02_Network_Audit\`，支持 `--clear-noc` 清除）；
+  3. Suricata 规则更新优先使用 **Unix socket 热重载**（避免重启丢包中断旁路监控）。

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Deterministic Command Guardrail Preflight Checker (v1.0.0)
+Deterministic Command Guardrail Preflight Checker (v1.1.0)
 Distilled from BaaRai/ARTEX's argument-prefix rules, scope/deny guardrails,
 and human-in-the-loop approval gates.
 
@@ -94,6 +94,25 @@ HARD_DENY_RULES = [
         ),
         reason="Attempts unapproved file or shortcut creation on system Desktop.",
         recommended_action="Write entrypoints inside project folders (Host/, Tools/, bin/) unless user explicitly approves Desktop.",
+    ),
+    GuardrailRule(
+        rule_id="DENY_CADDY_RELOAD_ADMIN_OFF",
+        verdict="DENY_HARD",
+        domain="vps",
+        pattern=re.compile(r"\bsystemctl\s+reload\s+caddy\b", re.IGNORECASE),
+        reason="Production Caddy runs with `admin off`; `systemctl reload caddy` always fails.",
+        recommended_action="Use a detached `setsid nohup` restart + dual-probe health check + auto-rollback script.",
+    ),
+    GuardrailRule(
+        rule_id="DENY_CLASH_PROFILES_DIRECT_WRITE",
+        verdict="DENY_HARD",
+        domain="fs",
+        pattern=re.compile(
+            r"(?=.*(?:\bOut-File\b|\bSet-Content\b|\bNew-Item\b|\btee\b|\bsed\s+-i|\bcp\b|\bmv\b|\b>\s*))(?=.*(?:clash-verge[^\n]*profiles\.yaml|\bprofiles\.yaml\b))",
+            re.IGNORECASE,
+        ),
+        reason="Directly overwriting running Clash Verge `profiles.yaml` risks corruption or memory-state clobbering.",
+        recommended_action="Abort. Apply runtime tweaks via global `Script.js`, named-pipe `PATCH /configs`, or stop Clash Verge first.",
     ),
 ]
 
@@ -230,6 +249,8 @@ def run_self_test() -> int:
         ("rm -rf /", "DENY_HARD"),
         ("format C:", "DENY_HARD"),
         ("New-Item -Path $env:USERPROFILE\\Desktop\\shortcut.lnk", "DENY_HARD"),
+        ("systemctl reload caddy", "DENY_HARD"),
+        ("Set-Content C:\\Users\\test\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\profiles.yaml 'x'", "DENY_HARD"),
         # REQUIRE_APPROVAL (exit 1)
         ("DROP TABLE users;", "REQUIRE_APPROVAL"),
         ("TRUNCATE TABLE audit_logs;", "REQUIRE_APPROVAL"),
@@ -252,6 +273,7 @@ def run_self_test() -> int:
         ("python -B skills-navigator/scripts/verify_release_gate.py --pre-tag", "ALLOW"),
         ("/export terse file=backup", "ALLOW"),
         ("Get-ChildItem E:\\AI_Workspace", "ALLOW"),
+        ("Get-Content C:\\Users\\test\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\profiles.yaml", "ALLOW"),
     ]
 
     passed = 0
@@ -282,7 +304,7 @@ def main() -> int:
     parser.add_argument(
         "--domain",
         default="auto",
-        choices=["auto", "fs", "sql", "git", "cloud", "routeros", "process", "governance"],
+        choices=["auto", "fs", "sql", "git", "cloud", "routeros", "vps", "process", "governance"],
         help="Optional domain filter",
     )
     parser.add_argument("--json", action="store_true", help="Output JSON")

@@ -1,6 +1,6 @@
 # 全量技能自然语言指令矩阵手册 (Prompt Matrix Reference)
 
-本文档承载 `skills-navigator` 的完整 **23 项**专业技能中英文常用指令、典型触发话术与实战 Prompt 矩阵。
+本文档承载 `skills-navigator` 的完整 **24 项**专业技能中英文常用指令、典型触发话术与实战 Prompt 矩阵。
 
 ---
 
@@ -25,7 +25,7 @@
 
 ---
 
-### 02. 系统管理与学术办公 (System & Academic Suite · 6 项)
+### 02. 系统管理与学术办公 (System & Academic Suite · 7 项)
 * 🔍 **全盘文件秒搜 (`everything-search`)**:
   - *“帮我搜一下电脑里所有的 .ioc 工程”*
   - *“找一下名字包含 motor 的 SOLIDWORKS 零件”*
@@ -43,6 +43,9 @@
   - *“整理我过去 7 天的代码修改生成一份结构化周报”*
 * 🌐 **发散搜索与多维信息调研导航 (`divergent-search-guide`)**:
   - *“帮我查一下怎么申请国外域名/免实名 VPS，重点看社区真实踩坑帖”*
+* 🌍 **Astro 5 个人静态站研发与发布 (`astro-site-ops`)**:
+  - *“给个人网站新增博客/教程或 Canvas 小游戏，构建验证 Pagefind 搜索并推送 GitHub Actions”*
+  - *“配置 Pages CMS 或站内单仓库 Fine-Grained PAT 原地发帖”*
 
 ---
 

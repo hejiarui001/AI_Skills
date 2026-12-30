@@ -22,9 +22,10 @@
 | 领域 | `DENY_HARD` (Exit `2` 硬拒) | `REQUIRE_APPROVAL` (Exit `1` 待审) | `ALLOW` 前缀示例 (Exit `0`) |
 | :--- | :--- | :--- | :--- |
 | **`routeros`** | 删除/禁用 `ether2` 或 `192.168.8.x`；授予 `group=full` | `/system reset-configuration`、`/disk/format` | `/export` |
+| **`vps`** | `systemctl reload caddy`（`admin off` 必败，改用 `setsid nohup` 重启+回滚） | - | - |
 | **`sql`** | `GRANT ALL` 越权 | `DROP TABLE/DATABASE`、`TRUNCATE`、无 `WHERE` 的 `DELETE FROM` | `SELECT ...` |
 | **`cloud`** | - | `gsutil rm`、`gcloud ... delete`、`bq rm`、`aws s3 rm/rb` | - |
-| **`fs`** | `rm -rf /`、`format C:`、`Clear-Disk`、篡改删除 `比赛发票` 原件、未授权写 `Desktop/桌面` | `rm -rf`/`Remove-Item -Recurse`/`rd /s /q`/`del /f /s` | `ls`/`dir`/`Get-ChildItem`/`Test-Path` |
+| **`fs`** | `rm -rf /`、`format C:`、`Clear-Disk`、篡改删除 `比赛发票` 原件、未授权写 `Desktop/桌面`、直写运行中 Clash Verge `profiles.yaml` | `rm -rf`/`Remove-Item -Recurse`/`rd /s /q`/`del /f /s` | `ls`/`dir`/`Get-ChildItem`/`Get-Content`/`Test-Path` |
 | **`git`** | - | `git push --force/-f`、`git reset --hard`、`git clean -fd` | `git status/diff/log/fetch` |
 | **`process`** | 强杀 `RemotePC_Service`、`lmgrd`、`Bitwarden` | - | - |
 | **`hardware / conv`** | - | `pyocd erase --chip`、`DeleteConversation` | `verify_release_gate.py` |

@@ -1,7 +1,7 @@
 ---
 name: engineering-debug-verify
 version: 1.0.0
-description: "通用工程调试与实证交付门禁：交付前五步实证铁律、四阶段根因追踪、Global Constraints 约束块与双阶段审查。Trigger on: 根因调试, 交付验证, 实证门禁, debug, verify, superpowers。"
+description: "工程调试与实证交付：五步实证门禁、四阶段根因追踪、约束块与双阶段审查。Trigger on: 根因调试, 交付验证, 实证门禁, debug, verify, superpowers。"
 license: Apache-2.0
 metadata:
   version: v1.0.0

@@ -1,7 +1,7 @@
 ---
 name: invoice-audit-master
 version: 1.14.2
-description: "高校竞赛发票报销与合规审计：支付时间命名、查重、税号校验、红包差额、凑单抽调与 11 列/明细报表生成。Trigger on: 发票, 报销, 对账, 总账, 查重, 已提交, 差发票, 财务明细。"
+description: "高校发票报销与合规审计：支付命名、查重、税号校验、红包差额与11列/明细总账。Trigger on: 发票, 报销, 对账, 总账, 查重, 已提交, 差发票, 财务明细。"
 license: Apache-2.0
 metadata:
   version: v1.14.2

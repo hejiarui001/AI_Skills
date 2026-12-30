@@ -1,7 +1,7 @@
 ---
 name: session-checkpoint-advisor
 version: 1.5.0
-description: "会话回退与跨会话记忆治理：0-Token 内省、二轮熔断、SQLite FTS5 渐进式检索、脱敏归档与轻量化清理。Trigger on: 回退, 会话太长, 重开会话, 清理对话, 归档会话, 历史记忆, rewind, checkpoint。"
+description: "会话回退与跨会话记忆：0-Token内省、二轮熔断、FTS5检索与脱敏归档清理。Trigger on: 回退, 会话太长, 重开会话, 清理对话, 归档会话, 历史记忆, rewind, checkpoint。"
 license: Apache-2.0
 metadata:
   version: v1.5.0

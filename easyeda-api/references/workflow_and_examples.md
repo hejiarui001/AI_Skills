@@ -258,3 +258,14 @@ const overlaps = await eda.sch_Document.checkComponentOverlaps();
 await eda.sch_Document.save();
 // Zoom & capture PNG via eda.dmt_EditorControl.zoomToAllPrimitives() + getCurrentRenderedAreaImage()
 ```
+
+---
+
+## 8. Multi-Team Privacy Boundary, Open-Source Export & Netlist Electrical Audit (v1.4)
+- **Strict Team Scope Filtering**: EasyEDA accounts may belong to multiple teams (Personal, Main Competition Team, Private Hardware Team). During batch discovery, export, or public showcase generation:
+  1. **Default-deny private teams** (`硬件团队`): skip reading schematics, netlists, BOMs, or rendered images from non-authorized teams;
+  2. Export only projects on an explicit user-approved allowlist (personal / main competition team), and record the target open-source hardware license (e.g., `CERN-OHL-S v2`) in every published project card.
+- **Full-Board Netlist Electrical Audit Workflow**:
+  1. Verify bridge health returns `edaConnected: true` before reading sheets (if `false`, instruct the user to enable the `API Gateway` menu in EasyEDA Pro);
+  2. Read all schematic sheets, total part count, and the complete `JLCEDA` netlist;
+  3. Cross-verify against official datasheets for: **USB `D+/D-` polarity** (`ESP32-S3 IO19/20`, `STM32 PA11/12`), **cross-MCU bus contention** (do not share LCD SPI with inter-MCU link), **power-tree feedback & `EN` divider math** (including internal pull-down/zener clamp), and **antenna keepout vs continuous GND** (`-1` vs `-1U`).

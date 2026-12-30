@@ -1,7 +1,7 @@
 ---
 name: p2p-streaming-master
 version: 1.1.0
-description: "国内 P2P Mesh 组网与超低延迟串流：EasyTier + Tailscale 双轨穿透、Moonlight/Sunshine 调优、Linux 权限/RPC 守护与阶梯压测。Trigger on: easytier, tailscale, p2p, 串流, moonlight, sunshine, 穿透, 打洞。"
+description: "国内P2P Mesh组网与低延迟串流：EasyTier/Tailscale、Moonlight调优、Linux守护与压测。Trigger on: easytier, tailscale, p2p, 串流, moonlight, sunshine, 穿透, 打洞。"
 license: Apache-2.0
 metadata:
   version: v1.1.0

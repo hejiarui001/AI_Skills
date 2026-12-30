@@ -6,6 +6,27 @@
 
 ---
 
+## [v4.8.0] - 2026-12-30 (12-20 ~ 12-30 22 场会话复盘 · 新增 `astro-site-ops` + 八大技能升级 + 门禁 `v2.2` & 描述瘦身)
+
+**Tag**: `v4.8.0` | **新增技能 (1 项)**: `astro-site-ops` (`1.0.0`) | **升级技能 (8 项)**: `vps-proxy-ops` (`1.3.0 -> 1.4.0`)、`routeros-network-master` (`1.5.0 -> 1.6.0`)、`embedded-engineering-master` (`2.9.0 -> 2.10.0`)、`easyeda-api` (`1.3.0 -> 1.4.0`)、`pc-maintenance-master` (`2.5.0 -> 2.6.0`)、`workspace-ops-audit` (`1.1.0 -> 1.2.0`)、`accidental-data-loss-prevention` (`1.1.0 -> 1.2.0`)、`skills-navigator` (`1.13.0 -> 1.14.0`)
+
+<details open>
+<summary>🚀 沉淀 CF mTLS 隐身、DPAPI 分层授权、大陆安全重评估、双主控硬件体检、EasyEDA 隐私边界、Astro 5 个人站与门禁 v2.2</summary>
+
+* **新增 `astro-site-ops` (`v1.0.0`)**：沉淀 `06_Personal_Website`（Astro 5 + Pagefind + KaTeX + Mermaid + Pages CMS + Canvas `/arcade/` + GitHub Pages）架构基线、本地构建/搜索核验、单仓库 Fine-Grained PAT 原地发帖、EasyEDA 隐私联动与 GitHub Actions 验收清单。
+* **`vps-proxy-ops` (`v1.4.0`)**：沉淀 Caddy `127.0.0.1:8443` (`auto_https off` / `admin off` + `setsid nohup` 回滚) + CF Authenticated Origin Pulls 双向 mTLS + UFW `cf-only-443`（15v4+7v6，同步澄清 Stage 2 基线边界）、CF `ECH` / 6 端口 Origin Rule / WAF UA / `DNSSEC`/`SPF`/`DMARC`/`HSTS`（警惕 `max-age=0` 仅发 `nosniff`）、`inspect_vps.py` `warn` 噪声分类、per-host Windows DPAPI 一键确认托管、`127.0.0.1:7897` SSH 代理隧道、`ech-opts` 与 `client-fingerprint` uTLS 互斥、校园网 CF Anycast 黑洞 `>40%` 防误换门禁、WebRTC 5 条 TCP+UDP STUN/TURN 规则、NCSI 直连 DoH、假节点剔除、`p01` / `f01~f10` 三层隔离及 Android `Clash Meta` 包名规则与精简 `GeoIP.dat`。
+* **`routeros-network-master` (`v1.6.0`)**：新增 `SOP-11` 大陆/校园网脆弱性重评估门禁、明确区分用户名 `antigravity` 与权限组 `agent-operator`（同步修正 `SOP-09` 历史表述）、ROS 纵深收口（最小 IPv6 防火墙、`neighbor`/`mac-server` 限内网、SNMP 缩至 `192.168.188.2/32`、清理拨号公网 `winbox` 旧白名单）、ThinkCentre NOC `PermitRootLogin no` + MobaXterm 改造、Suricata Unix socket 热重载与 per-host DPAPI `sudo` 托管。
+* **`embedded-engineering-master` (`v2.10.0`)**：沉淀 `STM32 + ESP32-S3` 双主控硬件体检（USB `D+/D-` 极性、16-Pin Type-C 正反插分连双机 vs Hub、双机 SPI `LINK_ESP_RDY` 握手脚与 ESP32-S3 禁区脚、`WROOM-1U` IPEX 外接天线下方保留完整 `GND` 参考地、`EN` 分压计入 `1MΩ` 内部下拉与钳位、立创 B2B 公母配对与高度核验）。
+* **`easyeda-api` (`v1.4.0`)**：新增多团队隐私边界（默认禁读硬件团队私有工程，仅公开授权清单并标注 `CERN-OHL-S v2` 等开源协议）与全板网表电气体检流程。
+* **`pc-maintenance-master` (`v2.6.0`)**：新增 PowerToys `settings.json` UTF-8 BOM 导致 `LightSwitch` 等模块重启复位修复、Bitwarden/DPAPI 个人凭据分工基线，以及 Android `adb offline` 与工作资料（壶中界 `user 10`）风控排查要点。
+* **`workspace-ops-audit` (`v1.2.0`)**：补充 Git 缺失历史 `blob` 仓外定向注入与 `git gc` 压缩瘦身、过期 0 字节 `.git/index.lock` 安全清理，以及外部非 Git 目录“零删数据 + 顶层收敛 + 根索引 `README.md`”无损整理范式。
+* **`accidental-data-loss-prevention` (`v1.2.0`)**：`command_guardrail.py v1.1.0` 新增 `vps` 域与 2 条 `DENY_HARD` 规则（拦截 `admin off` 源站 `systemctl reload caddy` 与直写运行中 Clash Verge `profiles.yaml`），自检扩至 `35/35`。
+* **`skills-navigator` (`v1.14.0`)、门禁 `v2.2.0` 与全库精炼**：`verify_release_gate.py v2.2.0` 纳入全库 `references/*.md` 相对死链扫描；无损精炼 12 项技能 `description` 回收 `~450 B` 常驻预算；全库扩至 24 项，同步更新 `DOMAINS`、`prompt_matrix.md`、`README.md`（补齐 `v4.6~v4.8` 里程碑）、`ARCHITECTURE.md` 与 `docs/tutorials/`，并统一 `LF` 换行。
+
+</details>
+
+---
+
 ## [v4.7.0] - 2026-12-20 (RoboMaster 开源架构 & FreeRTOS + STM32 生产硬规约蒸馏 · 静态审查器扩展)
 
 **Tag**: `v4.7.0` | **升级技能 (2 项)**: `embedded-stm32-rules` (`1.11.0 -> 1.12.0`)、`embedded-engineering-master` (`2.8.0 -> 2.9.0`)

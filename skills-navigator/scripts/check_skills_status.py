@@ -21,7 +21,7 @@ DOMAINS = {
     "02_System_Academic": [
         "everything-search", "pc-maintenance-master",
         "zotero-assistant", "invoice-audit-master", "git-worklog-reporter",
-        "divergent-search-guide",
+        "divergent-search-guide", "astro-site-ops",
     ],
     "03_Cloud_Sync_Gateway": [
         "routeros-network-master", "vps-proxy-ops",

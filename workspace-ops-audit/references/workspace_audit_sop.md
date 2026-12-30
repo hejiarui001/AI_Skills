@@ -44,3 +44,13 @@
      3. 将裸仓 `objects/pack/*.{pack,idx}` 补拷回工作区 `.git/objects/pack/`，清理失效 `multi-pack-index`（如有），复跑 `git fsck` 通过后正常提交并删除临时裸仓。
 2. **双击型 GUI 上位机 (`.pyw` / `run_app.bat`) `.venv` 脱水防闪退门禁**：
    - 对 `01_Embedded_Hardware` 或 `05_Network_Development` 下的 GUI 应用执行 `.venv` 体积脱水前，须核查其 `.bat` 启动器（须为 `CRLF` 且无括号内 `::` 中文注释）是否显式依赖该 `.venv`：由于 `pythonw.exe` 无控制台，缺少 `PyQt5`/`python-can` 等第三方包会在首行 `import` 静默退出（用户体感“双击无反应”），脱水后须在 `TASK.md`/`README.md` 标明使用前重建 `.venv` 指引或在 `.bat` 保留缺环境弹窗提示。
+
+---
+
+## 5. Git 缺失 blob 定向修复、`git gc` 瘦身与外部非 Git 目录无损整理 (v1.2 新增)
+1. **缺失历史 `blob` 定向注入与 `git gc` 对象压缩**：
+   - 若 `git fsck` 仅报告少量历史 `blob` 缺失，可在仓外临时裸克隆（显式传 `-c http.proxy=http://127.0.0.1:7897`）后，用 `git cat-file -p <sha>` 定向提取并注入主仓 `git hash-object -w`（或补齐对应 pack），复跑 `git fsck` 清零缺失项；
+   - 对象库长期碎片化时（如松散对象数千 / 多重 pack），在无并发 git 进程后执行 `git gc` 无损重打包并清理过期临时裸仓（实测曾将 `.git` 由 `1.82 GB` 压降至 `0.83 GB`）。
+2. **过期 `0` 字节 `.git/index.lock` 安全清理**：确认无运行中的 `git` 进程且锁文件为 `0 B`、时间戳过期后再删除，严禁暴力删活跃写入锁。
+3. **外部非 Git 目录无损整理范式（如 `E:\Internet`）**：
+   - 保持**零删除业务数据文件**（仅移除迁移后确认为空的遗留目录），将分散顶层目录按职能收敛整合，并补建根目录 `README.md` 索引表记录目录映射与原路径对照，确保所有自动化脚本引用不断链。

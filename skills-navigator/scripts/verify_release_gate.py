@@ -2,13 +2,13 @@
 # -*- coding: utf-8 -*-
 """
 AI Skills Release Gate Verifier (确定性机器交付核验门禁)
-版本: v2.1.0
+版本: v2.2.0
 
 七重强校验：
 1. Frontmatter 语义化版本、metadata.version 一致性与 <80 行 Token 预算门禁；
 2. 全库所有 .py 脚本内存 compile() 静态编译核验（不生成 __pycache__）；
 3. 扫描拦截脏污残留 (__pycache__, *.sync-conflict-*, *.tmp, index.lock)；
-4. 跨平台硬编码与死链拦截（禁 file:///C:/, file:///D:/, C:\\Users\\hejia；校验相对链接存在性）；
+4. 跨平台硬编码与死链拦截（禁 file:///C:/, file:///D:/, C:\\Users\\hejia；校验 SKILL.md 与 references/*.md 相对链接存在性）；
 5. SSOT 四方一致性强校验（磁盘目录 == check_skills_status.DOMAINS == skills-navigator 清单 == prompt_matrix == README.md 版本表）；
 6. 根目录 README.md / ARCHITECTURE.md 顶栏版本声明与 CHANGELOG 最新版强制对齐；
 7. 常驻 description 总字节预算 (<= 5,000 B) 与 CHANGELOG 最新版 Tag 一致性校验（--pre-tag 可跳过 Tag 检查）。
@@ -45,6 +45,7 @@ def check_skill_files():
     warnings = []
     disk_skills = {}
     total_desc_bytes = 0
+    ref_links_checked = 0
 
     for item in sorted(SKILLS_ROOT.iterdir()):
         if not item.is_dir() or item.name.startswith(".") or item.name in ("docs", "Tools"):
@@ -105,10 +106,25 @@ def check_skill_files():
             if not target.exists():
                 issues.append(f"[{item.name}] 相对链接目标不存在: {link}")
 
+        # 扫描 references/ 下所有 Markdown 相对死链
+        refs_dir = item / "references"
+        if refs_dir.is_dir():
+            for ref_md in sorted(refs_dir.rglob("*.md")):
+                ref_text = ref_md.read_text(encoding="utf-8", errors="ignore")
+                ref_prose = strip_code_blocks_and_inline_code(ref_text)
+                for link in re.findall(r"\[[^\]]+\]\(([^)]+)\)", ref_prose):
+                    if link.startswith(("http://", "https://", "mailto:", "#", "customization://", "/")):
+                        continue
+                    ref_links_checked += 1
+                    target = (ref_md.parent / link.split("#", 1)[0]).resolve()
+                    if not target.exists():
+                        rel_ref = ref_md.relative_to(item).as_posix()
+                        issues.append(f"[{item.name}] references 相对链接目标不存在: {rel_ref} -> {link}")
+
     if total_desc_bytes > MAX_DESC_BYTES:
         issues.append(f"全库 description 总字节 ({total_desc_bytes} B) 超出预算上限 {MAX_DESC_BYTES} B")
 
-    return disk_skills, total_desc_bytes, issues, warnings
+    return disk_skills, total_desc_bytes, ref_links_checked, issues, warnings
 
 
 def check_python_scripts():
@@ -245,11 +261,11 @@ def main():
     if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-    parser = argparse.ArgumentParser(description="AI Skills Release Gate Verifier v2.1.0")
+    parser = argparse.ArgumentParser(description="AI Skills Release Gate Verifier v2.2.0")
     parser.add_argument("--pre-tag", action="store_true", help="Skip Git tag existence check before tagging")
     args = parser.parse_args()
 
-    disk_skills, desc_bytes, skill_issues, line_warnings = check_skill_files()
+    disk_skills, desc_bytes, ref_links_checked, skill_issues, line_warnings = check_skill_files()
     py_count, py_failed = check_python_scripts()
     dirty_files = check_stray_artifacts()
     ssot_issues = check_ssot_consistency(disk_skills)
@@ -262,12 +278,13 @@ def main():
 
     passed = not (all_issues or dirty_files)
     report = {
-        "gate_version": "2.1.0",
+        "gate_version": "2.2.0",
         "pre_tag_mode": args.pre_tag,
         "gate_passed": passed,
         "skills_audited": len(disk_skills),
         "description_total_bytes": desc_bytes,
         "description_budget_bytes": MAX_DESC_BYTES,
+        "references_links_checked": ref_links_checked,
         "python_scripts_compiled": py_count,
         "latest_changelog_version": latest_ver,
         "tag_synced": has_tag,

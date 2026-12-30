@@ -42,3 +42,16 @@
   1. 检索 Windows `System` 事件日志中 `ProviderName="Microsoft-Windows-Kernel-PnP"` 的 **`EventID 225`** 记录（匹配目标 USB 实例 ID 或卷 GUID），精准提取拦截弹出的进程路径与 PID；
   2. **高频阻断元凶**：开机自启的后台下载器（如 `rayburst.exe --autostart` 及其子进程 `aria2-next.exe`，占历史阻断 90%）或停留在 `G:\` 目录的资源管理器窗口；
   3. 核验对应进程无活跃远端传输或未保存写入后，按**完整进程树**关闭占用程序，等待 `350ms` 句柄释放后再次调用刷盘弹出，验证 `Test-Path G:\ == False`。
+
+---
+
+## 6. PowerToys UTF-8 BOM 修复、Bitwarden/DPAPI 凭据分工与 Android ADB/工作资料排障 (v2.6 新增)
+- **PowerToys 模块开关重启失效根因（UTF-8 BOM）**：
+  - 当 `%LOCALAPPDATA%\Microsoft\PowerToys\settings.json` 首字节为 `EF BB BF`（`239,187,191`，如被 PowerShell 5.1 `Out-File -Encoding utf8` 误写入）时，JSON 解析器会静默丢弃部分开关配置，导致 `LightSwitch` 等模块每次重启都需手动重开；
+  - 修复流程：备份原文件 → 以 **UTF-8 无 BOM** 重写（确认首字节为 `123` 即 `{`）并写入目标开关 → 重启 `PowerToys` 进程验证生效。
+- **个人凭据分层托管基线**：
+  - **SSH 私钥/免密登录**：统一走 **`Bitwarden` 桌面端** `openssh-ssh-agent` 管道与生物识别审批；
+  - **API Token / 各主机 `sudo` 密码**：按场景选用 **per-host Windows DPAPI** 当前用户加密托管（独立密文文件 + 独立应用熵，隔离于外部私有目录，弹窗一键「确认授权 / 手动输入 / 拒绝」，不触碰 Bitwarden 本体）。
+- **Android ADB `offline` 与工作资料（壶中界 `user 10`）排查**：
+  1. `adb devices` 报 `offline` 时依次排查：① 解锁手机确认「允许 USB 调试」授权弹窗；② 切换 USB 模式为「传输文件」或重插线；③ 开关一次开发者选项 USB 调试，排查厂商 PC 套件（如 Vivo 办公套件）抢占端口；
+  2. 银行类（如农业银行）与含反作弊/人脸签到机制的校园应用（如学习通）内置环境检测，迁入 Android 工作资料（`user 10`）易被误判为多开/分身导致风控拦截或闪退，建议保留在主空间 `user 0`。

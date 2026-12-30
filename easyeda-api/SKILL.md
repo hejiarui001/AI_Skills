@@ -1,12 +1,12 @@
 ---
 name: easyeda-api
-version: 1.3.0
-description: "嘉立创 EDA (EasyEDA) 专业版 API 与 WebSocket 桥接：A4 分区原理图、0-DRC 校验、PCB 与封装自动化。Trigger on: 嘉立创EDA, EasyEDA, PCB, schematic, 原理图, DRC。"
+version: 1.4.0
+description: "嘉立创 EDA (EasyEDA) 专业版 API 与 WebSocket 桥接：A4 分区原理图、0-DRC、多团队隐私边界与网表体检。Trigger on: 嘉立创EDA, EasyEDA, PCB, schematic, 原理图, DRC。"
 license: MIT
 compatibility: Requires Node.js 18+, EasyEDA Pro desktop client with extension support
 metadata:
   author: JLCEDA
-  version: v1.3.0
+  version: v1.4.0
   openclaw:
     requires:
       bins:
@@ -15,7 +15,7 @@ metadata:
         - CLAUDE_SKILL_DIR
 ---
 
-# EasyEDA Pro API Skill (v1.3)
+# EasyEDA Pro API Skill (v1.4)
 
 Control EasyEDA Pro (嘉立创EDA专业版) programmatically via WebSocket bridge or author extensions using full API/document-format specs.
 
@@ -44,7 +44,7 @@ curl -s http://127.0.0.1:$BRIDGE_PORT/eda-windows
 * **Execute JS**: `POST http://127.0.0.1:<port>/execute` with JSON `{"code": "return await eda.dmt_Project.getCurrentProjectInfo();"}` (pass `"windowId"` or `POST /eda-windows/select` if 2+ windows exist).
 * **Session Stop Policy**: Keep Bridge alive during work; only ask to stop after **3 consecutive non-EDA turns**. Stop via `Get-NetTCPConnection -LocalPort <port> | ForEach-Object { Stop-Process -Id $_.OwningProcess }` (Win) or `lsof -ti :<port> | xargs kill` (Linux).
 
-## 2. Six Non-Negotiable Core Rules
+## 2. Seven Non-Negotiable Core Rules
 
 1. **Browser Sandbox Runtime**: Code wraps in `async function(eda) { ... }`. No Node `fs`/`path`; no `console.log` capture (MUST `return await ...`); omit `//` comments when flattening code into single-line `/execute` JSON.
 2. **Signature & Enum Verification**: **NEVER guess signatures or raw enum numbers.** Inspect `_quick-reference.md` & `references/classes/` first; ALWAYS `await` `Promise<T>` returns and use enums (`EPCB_LayerId.TOP`, `EDMT_EditorDocumentType.PCB`).
@@ -58,6 +58,7 @@ curl -s http://127.0.0.1:$BRIDGE_PORT/eda-windows
    * **`5`-Unit (`50 mil`) Integer Grid**: Assert `x % 5 === 0 && y % 5 === 0` for all components, wire vertices, netflags, and netlabels to eliminate 400+ `NETOBJECTONGRID` strict DRC warnings;
    * **Clean A4 Partitioning**: Fit inside A4 frame (clearing bottom-right title block) with bordered zones (`sch_PrimitiveRectangle` + `sch_PrimitiveText`); use pure orthogonal `sch_PrimitiveWire` inside zones (NEVER label every wire segment with overlapping red/blue double text, avoid nested multi-branch buses, stagger dense resistor arrays) and short netlabels across zones;
    * **`No-Connect` & Two-Phase Netlist/DRC Gate**: Mark unused IC outputs/DP pins via `getAllPinsByPrimitiveId` -> `pin.toAsync()` -> `setState_NoConnected(true)` -> `await done()`; wait `~800ms`, flush `sch_ManufactureData.getNetlistFile('JLCEDA')` (assert `0` single-pin nets), then in a separate call verify `sch_Drc.check(true, true, true)` (`0` electrical warnings) + `checkComponentOverlaps()` + rendered zoom PNG inspection.
+7. **Multi-Team Privacy Boundary & Netlist Electrical Audit**: When listing/exporting projects across workspaces or teams, **NEVER read or publish private hardware-team repos (`硬件团队`)**; access only personal or explicitly approved competition-team projects and attach explicit open-source licenses (e.g. `CERN-OHL-S v2`). For full-board electrical reviews, verify `edaConnected: true` first, then dump the complete netlist to cross-check USB `D+/D-` polarity, cross-MCU bus contention, and power-tree divider math.
 
 ## 3. On-Demand References & Source Format Docs
 
