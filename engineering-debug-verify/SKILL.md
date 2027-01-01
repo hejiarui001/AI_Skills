@@ -1,14 +1,14 @@
 ---
 name: engineering-debug-verify
-version: 1.0.0
+version: 1.1.0
 description: "工程调试与实证交付：五步实证门禁、四阶段根因追踪、约束块与双阶段审查。Trigger on: 根因调试, 交付验证, 实证门禁, debug, verify, superpowers。"
 license: Apache-2.0
 metadata:
-  version: v1.0.0
+  version: v1.1.0
   author: Antigravity
 ---
 
-# Engineering Debug & Verification Gate (v1.0.0)
+# Engineering Debug & Verification Gate (v1.1.0)
 
 蒸馏自 `obra/superpowers` 的工程执行防幻觉核心框架：把“先查根因、单变量验证、附实证才声称完成”固化为可执行的微观纪律，与全局“二轮熔断”无缝衔接。
 
@@ -52,3 +52,4 @@ metadata:
 ## 4. 深度参考手册
 
 * 📘 **蒸馏实战手册（反合理化对照表、调试清单、约束与双审模板、重蒸馏指南）**：[`references/superpowers_distilled_playbook.md`](references/superpowers_distilled_playbook.md)
+* 📘 **ECC 精选代码审查与安全核查清单**：[`references/ecc_review_security_checklist.md`](references/ecc_review_security_checklist.md)

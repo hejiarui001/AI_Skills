@@ -1,11 +1,11 @@
 # AI Skills - Antigravity Agent Professional Skills Repository
-# Antigravity 智能体专业技能全量矩阵仓库 (v4.8.0 精炼架构版)
+# Antigravity 智能体专业技能全量矩阵仓库 (v5.0.0 `meta_skill` SSOT 精炼架构版)
 
 > **远端同步仓库**：`https://github.com/hejiarui001/AI_Skills.git`  
 > **多端部署路径**：
 > - **Windows 11**：`C:\Users\hejia\.gemini\config\skills\`
 > - **Linux (Ubuntu)**：`~/.gemini/config/skills/`
-> **架构设计准则**：24 大高内聚全场景专业技能（含跨平台相对链接与门禁 v2.2 七重强校验），涵盖嵌入式硬件全栈、系统运维、学术办公、个人站点、路由代理网关、GCP 大数据与治理元能力。
+> **架构设计准则**：以本仓库为唯一人工维护权威源（SSOT），由 **`meta_skill` (`ms`)** 承担 SQLite+Git 索引与混合检索控制面（零常驻 MCP）；精简为 **4 大领域 20 项活跃技能**（另有 2 项冷库归档于 `E:\Tools\Cold_Skills\`，历史全量封存于 Git Tag `v4.8.0`）。
 
 ---
 
@@ -34,7 +34,7 @@
 
 ---
 
-## 二、 五大领域 24 大精炼技能矩阵清单
+## 二、 四大领域 20 大活跃技能矩阵清单
 
 ### 1. 嵌入式与硬件全栈工程 (Embedded & Hardware Suite - 5 项)
 | 技能标识 | 当前版本 | 核心能力与架构定位 | 入口文档 |
@@ -45,40 +45,34 @@
 | **`cortex-m-pyocd`** | `1.2.0` | ARM Cortex-M 探针调试、pyOCD 固件烧录、Under-Reset 解锁与全片擦除 (Win/Linux) | [SKILL.md](./cortex-m-pyocd/SKILL.md) |
 | **`industrial-serial-agent`** | `1.2.0` | 工业级串口通信、BTHENUM 蓝牙过滤、帧收发与 VOFA+ 日志抓取 (COM/ttyUSB) | [SKILL.md](./industrial-serial-agent/SKILL.md) |
 
-### 2. 系统管理与学术办公 (System, Academic & Utility Suite - 7 项)
+### 2. 系统管理与学术办公 (System, Academic & Utility Suite - 5 项)
 | 技能标识 | 当前版本 | 核心能力与架构定位 | 入口文档 |
 | :--- | :---: | :--- | :--- |
 | **`invoice-audit-master`** | `1.14.2` | 高校发票审计、一凭证一项目合并、全量单源总账同步、数电票无损紧凑合页拼合与 11 列总账 | [SKILL.md](./invoice-audit-master/SKILL.md) |
 | **`pc-maintenance-master`** | `2.6.0` | 系统体检、内存/WebView2/Chrome治理、PowerToys BOM、凭据分工、EventID 225 弹出与 Android ADB 排障 | [SKILL.md](./pc-maintenance-master/SKILL.md) |
 | **`everything-search`** | `1.0.0` | voidtools Everything 本地全盘毫秒级极速检索与文件调阅 | [SKILL.md](./everything-search/SKILL.md) |
 | **`zotero-assistant`** | `1.0.0` | Zotero 本地文献库只读检索、芯片 Datasheet 与学术元数据调阅 | [SKILL.md](./zotero-assistant/SKILL.md) |
-| **`git-worklog-reporter`** | `1.0.0` | 本地 Git 提交提取与高管级研发日报/周报结构化撰写 | [SKILL.md](./git-worklog-reporter/SKILL.md) |
-| **`divergent-search-guide`** | `1.0.0` | 启发式发散搜索、多维信息调研、社区实操穿透与时效交叉校验 | [SKILL.md](./divergent-search-guide/SKILL.md) |
 | **`astro-site-ops`** | `1.0.0` | Astro 5 个人静态站研发与发布：Pagefind/Mermaid、Canvas 休闲区、Pages CMS、单仓库 PAT 与 Actions 验收 | [SKILL.md](./astro-site-ops/SKILL.md) |
 
-### 3. 路由系统、VPS 代理与容灾网关 (Routing, VPS Proxy & Safety Gateway - 4 项)
+### 3. 路由系统、VPS 代理与组网 (Routing, VPS Proxy & P2P Suite - 3 项)
 | 技能标识 | 当前版本 | 核心能力与架构定位 | 入口文档 |
 | :--- | :---: | :--- | :--- |
 | **`routeros-network-master`** | `1.6.0` | MikroTik ROS v7.25+ 运维、大陆安全重评估与纵深收口、假卡卸载、Horizon、Suricata 热重载与 PoLP | [SKILL.md](./routeros-network-master/SKILL.md) |
 | **`vps-proxy-ops`** | `1.4.0` | 云端 VPS 加固、CF mTLS 隐身、DPAPI 一键授权、双栈防送中、多端订阅隔离与 WebRTC/DNS 防泄漏 | [SKILL.md](./vps-proxy-ops/SKILL.md) |
 | **`p2p-streaming-master`** | `1.1.0` | EasyTier 国内 Mesh 专网、Moonlight 4K 串流、Linux `+x`/RPC 守护与 230 发阶梯压测 | [SKILL.md](./p2p-streaming-master/SKILL.md) |
-| **`google-sync-guard`** | `1.0.0` | 实时网络探针、断网熔断、离线写前日志（WAL）与唤醒重放网关 | [SKILL.md](./google-sync-guard/SKILL.md) |
 
-### 4. 云原生大数据工程 (GCP Cloud & BigData Suite - 1 项合集)
-| 技能标识 | 当前版本 | 整合吸收的原套件 | 核心能力与架构定位 | 入口文档 |
+### 4. Agent 运行治理与元能力 (Governance & Meta-Skills Suite - 7 项)
+| 技能标识 | 当前版本 | 整合吸收/上游来源 | 核心能力与架构定位 | 入口文档 |
 | :--- | :---: | :--- | :--- | :--- |
-| **`gcp-bigdata-suite`** | `4.0.0` | `bigquery-master`<br>`gcs-storage-suite`<br>`gcp-airflow-composer-suite`<br>`gcp-data-engineering`<br>`gcp-governance-assets` | **GCP 云原生大数据全栈中枢**：BigQuery/BQML/BigFrames/GQL、GCS/gcsfuse/IAM、Composer/Airflow 2/3、dbt/Dataform/Dataflow/Spark/Bigtable 与 ADC 治理 | [SKILL.md](./gcp-bigdata-suite/SKILL.md) |
+| **`skills-navigator`** | `2.0.0` | `skill-repair` + `meta_skill` | 联动 `ms` 控制面、20 技能健康巡检与机器门禁 `v2.3.0` | [SKILL.md](./skills-navigator/SKILL.md) |
+| **`session-checkpoint-advisor`** | `1.5.1` | `claude-mem` | 0-Token 会话内省、二轮熔断、零常驻 SQLite FTS5 记忆与归档清理 | [SKILL.md](./session-checkpoint-advisor/SKILL.md) |
+| **`workspace-ops-audit`** | `1.2.0` | - | 工作区全区扫描、活跃 Python 静检、Git 修复、`git gc` 与文档合并 | [SKILL.md](./workspace-ops-audit/SKILL.md) |
+| **`engineering-debug-verify`** | `1.1.0` | `superpowers` + `ECC` | 五步实证门禁、四阶段根因追踪、约束块、ECC 审查/安全清单与双审 | [SKILL.md](./engineering-debug-verify/SKILL.md) |
+| **`accidental-data-loss-prevention`** | `1.3.0` | `ARTEX` + `ECC` | 高危防御与 `command_guardrail.py v1.2.0`（含密钥硬拒、`--no-verify` 审批与 AgentShield） | [SKILL.md](./accidental-data-loss-prevention/SKILL.md) |
+| **`managing-python-dependencies`** | `1.2.0` | - | Python 依赖隔离、`uv` LTS `--python 3.12` 钉死与防全局污染守则 | [SKILL.md](./managing-python-dependencies/SKILL.md) |
+| **`graphify`** | `1.0.0` | `Graphify-Labs/graphify` | Tree-sitter 离线 AST 代码知识图谱（`<80L` 精炼入口，全文下沉 `references/`） | [SKILL.md](./graphify/SKILL.md) |
 
-### 5. Agent 运行治理与元能力 (Governance & Meta-Skills Suite - 7 项)
-| 技能标识 | 当前版本 | 整合吸收的原技能 | 核心能力与架构定位 | 入口文档 |
-| :--- | :---: | :--- | :--- | :--- |
-| **`skills-navigator`** | `1.14.0` | `skill-repair` | 技能总控台、24 技能多维扫描、机器门禁 `v2.2`（七重强校验含 `references/*.md` 死链扫描）与修复 | [SKILL.md](./skills-navigator/SKILL.md) |
-| **`session-checkpoint-advisor`** | `1.5.0` | - | 0-Token 会话内省、二轮熔断、零常驻 SQLite FTS5 跨会话记忆检索与脱敏归档清理 | [SKILL.md](./session-checkpoint-advisor/SKILL.md) |
-| **`workspace-ops-audit`** | `1.2.0` | - | 工作区全区扫描、活跃 Python 静检、Git 缺失 `blob`/`.pack` 修复、`git gc`、非 Git 目录无损整理与文档合并 | [SKILL.md](./workspace-ops-audit/SKILL.md) |
-| **`engineering-debug-verify`** | `1.0.0` | - | 蒸馏自 `superpowers`：交付前五步实证门禁、四阶段根因追踪、约束块与双阶段审查 | [SKILL.md](./engineering-debug-verify/SKILL.md) |
-| **`notebook-data-science`** | `2.0.0` | `ml-best-practices`<br>`notebook-guidance` | **数据科学与交互式笔记本规范**：机器学习建模评估范式与 Jupyter Notebook 规约 | [SKILL.md](./notebook-data-science/SKILL.md) |
-| **`accidental-data-loss-prevention`** | `1.2.0` | - | 高危操作防御与 ARTEX 式 `command_guardrail.py` 三级预检（含 `systemctl reload caddy` 与 `profiles.yaml` 直写硬拒） | [SKILL.md](./accidental-data-loss-prevention/SKILL.md) |
-| **`managing-python-dependencies`** | `1.1.0` | - | Python 运行环境与依赖隔离治理、多包管理器探测与防全局污染守则 | [SKILL.md](./managing-python-dependencies/SKILL.md) |
+> **冷库归档（`E:\Tools\Cold_Skills\`）**：`gcp-bigdata-suite`、`google-sync-guard`（平时 0 常驻 Token，按需 `ms index`）。**直接移除（快照封存于 `v4.8.0`）**：`notebook-data-science`、`divergent-search-guide`、`git-worklog-reporter`。
 
 ---
 

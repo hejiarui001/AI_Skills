@@ -2,9 +2,9 @@
 # -*- coding: utf-8 -*-
 """
 AI Skills Release Gate Verifier (确定性机器交付核验门禁)
-版本: v2.2.0
+版本: v2.3.0
 
-七重强校验：
+七重强校验（含 meta_skill 控制面探针）：
 1. Frontmatter 语义化版本、metadata.version 一致性与 <80 行 Token 预算门禁；
 2. 全库所有 .py 脚本内存 compile() 静态编译核验（不生成 __pycache__）；
 3. 扫描拦截脏污残留 (__pycache__, *.sync-conflict-*, *.tmp, index.lock)；
@@ -18,6 +18,7 @@ import argparse
 import importlib.util
 import json
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -261,7 +262,7 @@ def main():
     if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-    parser = argparse.ArgumentParser(description="AI Skills Release Gate Verifier v2.2.0")
+    parser = argparse.ArgumentParser(description="AI Skills Release Gate Verifier v2.3.0")
     parser.add_argument("--pre-tag", action="store_true", help="Skip Git tag existence check before tagging")
     args = parser.parse_args()
 
@@ -276,11 +277,13 @@ def main():
     if not args.pre_tag and tag_msg:
         all_issues.append(tag_msg)
 
+    ms_available = shutil.which("ms") is not None
     passed = not (all_issues or dirty_files)
     report = {
-        "gate_version": "2.2.0",
+        "gate_version": "2.3.0",
         "pre_tag_mode": args.pre_tag,
         "gate_passed": passed,
+        "ms_cli_available": ms_available,
         "skills_audited": len(disk_skills),
         "description_total_bytes": desc_bytes,
         "description_budget_bytes": MAX_DESC_BYTES,

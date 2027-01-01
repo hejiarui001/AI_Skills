@@ -1,16 +1,18 @@
 ---
 name: session-checkpoint-advisor
-version: 1.5.0
+version: 1.5.1
 description: "会话回退与跨会话记忆：0-Token内省、二轮熔断、FTS5检索与脱敏归档清理。Trigger on: 回退, 会话太长, 重开会话, 清理对话, 归档会话, 历史记忆, rewind, checkpoint。"
 license: Apache-2.0
 metadata:
-  version: v1.5.0
+  version: v1.5.1
   author: Antigravity
 ---
 
-# Session Checkpoint & Rewind Advisor (v1.5.0)
+# Session Checkpoint & Rewind Advisor (v1.5.1)
 
 实现 **“0 Token 本地会话内省 + 二轮空转主动熔断 + 零常驻跨会话 FTS5 记忆 + 免探核准接力”** 闭环。
+
+> **职责边界**：`meta_skill` (`ms`) 负责技能资产索引与跨端分发；本技能专注 Antigravity 会话回退与跨会话 FTS5 记忆检索。
 
 ---
 

@@ -6,6 +6,26 @@
 
 ---
 
+## [v5.0.0] - 2027-01-01 (接入 `meta_skill` SSOT 控制面 + `ECC` 安全/审查拆借 + 技能库瘦身至 20 项)
+
+**Tag**: `v5.0.0` (待人工复核后打标推送) | **迁入压缩 (1 项)**: `graphify` (`1.0.0`, 897L→`<80L`) | **移入冷库 (2 项)**: `gcp-bigdata-suite`, `google-sync-guard` (`E:\Tools\Cold_Skills\`) | **删除 (3 项 + 1 重复)**: `notebook-data-science`, `divergent-search-guide`, `git-worklog-reporter`（及 `~/.claude/skills/easyeda-api`） | **升级 (5 项)**: `skills-navigator` (`1.14.0 -> 2.0.0`)、`accidental-data-loss-prevention` (`1.2.0 -> 1.3.0`)、`engineering-debug-verify` (`1.0.0 -> 1.1.0`)、`managing-python-dependencies` (`1.1.0 -> 1.2.0`)、`session-checkpoint-advisor` (`1.5.0 -> 1.5.1`)
+
+<details open>
+<summary>🧭 确立 `Dicklesworthstone/meta_skill` (`ms` v0.4.1) 统一控制面、合入 `affaan-m/ECC` 精选规则、清零 `~/.claude/skills/` 冗余副本</summary>
+
+* **`meta_skill` (`ms` v0.4.1) 控制面落地**：SHA256 校验预编译 Windows x64 包后部署至 `~/.local/bin/ms.exe`（Windows 锁定 `v0.4.1`，规避上游 `v0.4.2` `publication.rs` 对只读句柄调用 `sync_all()` 触发 `os error 5` 回归），全局初始化关闭外网遥测/自动同步（`auto_check=false`, `cm=false`, `ru=false`, `agent_mail=false`），`skill_paths.global` 唯一指向 `~/.gemini/config/skills/`，保持 `mcp_config.json` 零常驻 MCP。
+* **清理重复与冷归档**：移除 `~/.claude/skills/easyeda-api`（746L 重复）与 3 项通用低价值技能；将 `gcp-bigdata-suite` 与 `google-sync-guard` 无损移入冷库 `E:\Tools\Cold_Skills\`（零常驻 Token）；全量快照留存于 Git Tag `v4.8.0` 及 `G:\Data\Backups\skills_pre_metaskill_20270101\`。
+* **`graphify` (`v1.0.0`) 精炼迁入**：原 897L `SKILL.md` 下沉为 `references/full_workflow_guide.md` 并修复相对链接，新增 `<80L` 主入口，移除 `~/.claude/skills/graphify` 臃肿副本并更新 `~/.claude/CLAUDE.md`。
+* **`ECC` (`affaan-m/ECC`) 精选拆借（未跑全量安装脚本、未改全局 Hook）**：
+  - `accidental-data-loss-prevention` (`v1.3.0`) / `command_guardrail.py` (`v1.2.0`) 新增 `DENY_SECRET_LEAK_IN_CMD`（硬拒明文 API Token 字面量）与 `APPROVE_GIT_NO_VERIFY`（拦截 `--no-verify` 绕过 Hook）；矩阵文档补入 AgentShield 只读审计命令；
+  - `engineering-debug-verify` (`v1.1.0`) 新增 `references/ecc_review_security_checklist.md`；
+  - 完成 `~/.claude/` AgentShield 只读基线扫描（`B / 78/100`，Secrets `100`、Hooks `100`、MCP `100`）。
+* **门禁与职责对齐**：`skills-navigator` (`v2.0.0`) 与 `verify_release_gate.py` (`v2.3.0`) 对齐 4 领域 20 项技能并新增 `ms_cli_available` 探针；`managing-python-dependencies` (`v1.2.0`) 增补 Windows `uv` LTS `--python 3.12` 钉死规则；`session-checkpoint-advisor` (`v1.5.1`) 明确与 `ms` 的分工边界。`invoice-audit-master` (`v1.14.2`) 保持 100% 独立零改动。
+
+</details>
+
+---
+
 ## [v4.8.0] - 2026-12-30 (12-20 ~ 12-30 22 场会话复盘 · 新增 `astro-site-ops` + 八大技能升级 + 门禁 `v2.2` & 描述瘦身)
 
 **Tag**: `v4.8.0` | **新增技能 (1 项)**: `astro-site-ops` (`1.0.0`) | **升级技能 (8 项)**: `vps-proxy-ops` (`1.3.0 -> 1.4.0`)、`routeros-network-master` (`1.5.0 -> 1.6.0`)、`embedded-engineering-master` (`2.9.0 -> 2.10.0`)、`easyeda-api` (`1.3.0 -> 1.4.0`)、`pc-maintenance-master` (`2.5.0 -> 2.6.0`)、`workspace-ops-audit` (`1.1.0 -> 1.2.0`)、`accidental-data-loss-prevention` (`1.1.0 -> 1.2.0`)、`skills-navigator` (`1.13.0 -> 1.14.0`)

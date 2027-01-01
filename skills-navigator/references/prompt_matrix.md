@@ -1,6 +1,6 @@
 # 全量技能自然语言指令矩阵手册 (Prompt Matrix Reference)
 
-本文档承载 `skills-navigator` 的完整 **24 项**专业技能中英文常用指令、典型触发话术与实战 Prompt 矩阵。
+本文档承载 `skills-navigator` 的完整 **20 项**活跃技能中英文常用指令、典型触发话术与实战 Prompt 矩阵（冷库技能 `gcp-bigdata-suite` / `google-sync-guard` 归档于 `E:\Tools\Cold_Skills\`，零常驻加载）。
 
 ---
 
@@ -25,7 +25,7 @@
 
 ---
 
-### 02. 系统管理与学术办公 (System & Academic Suite · 7 项)
+### 02. 系统管理与学术办公 (System & Academic Suite · 5 项)
 * 🔍 **全盘文件秒搜 (`everything-search`)**:
   - *“帮我搜一下电脑里所有的 .ioc 工程”*
   - *“找一下名字包含 motor 的 SOLIDWORKS 零件”*
@@ -38,18 +38,13 @@
 * 💻 **电脑体检与双系统工具箱管家 (`pc-maintenance-master`)**:
   - *“清理高内存进程，治理 WebView2 / Chrome 扩展占用并检查同步冲突”*
   - *“根据 EventID 225 排查阻碍并安全弹出外置 G 盘，完成双系统交接”*
-* 📝 **Git 智能日报与周报 (`git-worklog-reporter`)**:
-  - *“根据我今天的 git 提交写一份今日研发日报”*
-  - *“整理我过去 7 天的代码修改生成一份结构化周报”*
-* 🌐 **发散搜索与多维信息调研导航 (`divergent-search-guide`)**:
-  - *“帮我查一下怎么申请国外域名/免实名 VPS，重点看社区真实踩坑帖”*
 * 🌍 **Astro 5 个人静态站研发与发布 (`astro-site-ops`)**:
   - *“给个人网站新增博客/教程或 Canvas 小游戏，构建验证 Pagefind 搜索并推送 GitHub Actions”*
   - *“配置 Pages CMS 或站内单仓库 Fine-Grained PAT 原地发帖”*
 
 ---
 
-### 03. 路由、VPS 代理与云端网关 (Network, VPS & Sync Gateway · 4 项)
+### 03. 路由、VPS 代理与组网 (Network, VPS & P2P Suite · 3 项)
 * 🌐 **路由系统运维与边缘 NOC 大师 (`routeros-network-master`)**:
   - *“巡检主路由运行状态、扩容假卡卸载 Flash 灾备与 192.168.8.x 命脉”*
   - *“核查 M710q 边缘节点 `/opt/00~04`、AdGuard 校园网双栈分流与 Suricata IPS 联动”*
@@ -59,22 +54,11 @@
 * 🚀 **P2P 穿透与低延迟串流大师 (`p2p-streaming-master`)**:
   - *“测试平板 Moonlight 串流延迟并运行 EasyTier 230 发阶梯压力测试”*
   - *“临时切换到 Tailscale 备用通道或启动局域网 APK 分发”*
-* 🔄 **云协同与防断网熔断网关 (`google-sync-guard`)**:
-  - *“探测当前 Google 云端网络连通性并检查离线 WAL 队列”*
 
 ---
 
-### 04. 云原生大数据工程 (GCP Cloud & BigData Suite · 1 项)
-* 📊 **GCP 云原生大数据全栈套件 (`gcp-bigdata-suite`)**:
-  - *“优化这条 BigQuery SQL 扫描性能，或编写 BQML / BigFrames 流水线”*
-  - *“设计生产合规的 GCS 生命周期策略并调优 gcsfuse 挂载”*
-  - *“编写 Airflow 3 TaskFlow DAG，或用 dbt / Dataform / Dataflow 处理数据”*
-  - *“校验 GCP ADC 认证并构建 BigQuery 数据大屏”*
-
----
-
-### 05. Agent 运行治理与元能力 (Governance & Meta Suite · 7 项)
-* 🧭 **技能全景总控、更新与修复管家 (`skills-navigator`)**:
+### 04. Agent 运行治理与元能力 (Governance & Meta Suite · 7 项)
+* 🧭 **技能发布门禁与总控中枢 (`skills-navigator`)**:
   - *“技能清单” / “检查技能更新” / “运行发布门禁校验” / “修复技能 manifest 报错”*
 * 🛰️ **会话断点与跨会话记忆顾问 (`session-checkpoint-advisor`)**:
   - *“当前聊得太长了，帮我分析精确回退锚点并生成免探接力 Prompt”*
@@ -83,9 +67,9 @@
   - *“对这个文件夹做全区扫描、Python 编译静检、.venv 脱水、docs 合并与 Git 对象健检”*
 * 🧪 **通用工程调试与实证交付门禁 (`engineering-debug-verify`)**:
   - *“按四阶段根因追踪定位这个 Bug，并用五步实证门禁附证据确认修复完成”*
-* 🔬 **数据科学与交互式笔记本规范 (`notebook-data-science`)**:
-  - *“按照专业数据科学规范重构并审计这个 Jupyter Notebook”*
 * 🛡️ **误删防御与三级命令护栏 (`accidental-data-loss-prevention`)**:
-  - *“用 command_guardrail 预检高危命令，拦截越权/强删/保护进程误杀并要求人工确认”*
+  - *“用 command_guardrail 预检高危命令，拦截越权/强删/密钥泄露/hook 绕过/保护进程误杀”*
 * 🐍 **Python 环境依赖隔离防污染 (`managing-python-dependencies`)**:
   - *“审计当前项目的虚拟环境（uv/poetry/venv）与依赖健康度”*
+* 🕸️ **本地静态代码知识图谱 (`graphify`)**:
+  - *“用 graphify 对当前源码仓做离线 AST 建图并查某个核心函数的调用链与影响面”*

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Deterministic Command Guardrail Preflight Checker (v1.1.0)
+Deterministic Command Guardrail Preflight Checker (v1.2.0)
 Distilled from BaaRai/ARTEX's argument-prefix rules, scope/deny guardrails,
-and human-in-the-loop approval gates.
+human-in-the-loop approval gates, and affaan-m/ECC secret/hook-bypass checks.
 
 Exit codes:
   0 -> ALLOW
@@ -114,6 +114,16 @@ HARD_DENY_RULES = [
         reason="Directly overwriting running Clash Verge `profiles.yaml` risks corruption or memory-state clobbering.",
         recommended_action="Abort. Apply runtime tweaks via global `Script.js`, named-pipe `PATCH /configs`, or stop Clash Verge first.",
     ),
+    GuardrailRule(
+        rule_id="DENY_SECRET_LEAK_IN_CMD",
+        verdict="DENY_HARD",
+        domain="security",
+        pattern=re.compile(
+            r"(?:\bgh[po]_[A-Za-z0-9]{20,}\b|\bgithub_pat_[A-Za-z0-9_]{22,}\b|\bAKIA[0-9A-Z]{16}\b|\bAIza[0-9A-Za-z_-]{35}\b|\bsk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,}\b)"
+        ),
+        reason="Command contains a literal credential/API token matching known secret patterns (ECC security rule).",
+        recommended_action="Abort. Store secrets in environment variables, Bitwarden, or per-host DPAPI vault — never inline in commands.",
+    ),
 ]
 
 APPROVAL_RULES = [
@@ -160,6 +170,17 @@ APPROVAL_RULES = [
         ),
         reason="Destructive Git operation that may discard uncommitted work or rewrite remote history.",
         recommended_action="Check git status/stash first and obtain explicit user approval.",
+    ),
+    GuardrailRule(
+        rule_id="APPROVE_GIT_NO_VERIFY",
+        verdict="REQUIRE_APPROVAL",
+        domain="git",
+        pattern=re.compile(
+            r"\bgit\s+(?:commit|push|merge)\b[^\n]*\s--no-verify\b",
+            re.IGNORECASE,
+        ),
+        reason="Attempts to bypass Git hooks/verification gates via `--no-verify` (ECC hook protection).",
+        recommended_action="Fix the failing hook/gate check instead, or ask explicit user approval.",
     ),
     GuardrailRule(
         rule_id="APPROVE_HARDWARE_ROUTER_CONVERSATION",
@@ -251,6 +272,8 @@ def run_self_test() -> int:
         ("New-Item -Path $env:USERPROFILE\\Desktop\\shortcut.lnk", "DENY_HARD"),
         ("systemctl reload caddy", "DENY_HARD"),
         ("Set-Content C:\\Users\\test\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev\\profiles\\profiles.yaml 'x'", "DENY_HARD"),
+        ("curl -H 'Authorization: Bearer " + "sk-proj-" + ("A" * 24) + "' https://api.example.com", "DENY_HARD"),
+        ("echo " + "ghp_" + ("x" * 24) + " > .env", "DENY_HARD"),
         # REQUIRE_APPROVAL (exit 1)
         ("DROP TABLE users;", "REQUIRE_APPROVAL"),
         ("TRUNCATE TABLE audit_logs;", "REQUIRE_APPROVAL"),
@@ -261,6 +284,9 @@ def run_self_test() -> int:
         ("Remove-Item ./tmp_dir -Recurse -Force", "REQUIRE_APPROVAL"),
         ("git push --force origin main", "REQUIRE_APPROVAL"),
         ("git reset --hard HEAD~3", "REQUIRE_APPROVAL"),
+        ("git clean -fd", "REQUIRE_APPROVAL"),
+        ("git commit -m 'wip' --no-verify", "REQUIRE_APPROVAL"),
+        ("git push origin main --no-verify", "REQUIRE_APPROVAL"),
         ("pyocd erase --chip -t stm32f103c8", "REQUIRE_APPROVAL"),
         ("/system reset-configuration no-defaults=yes", "REQUIRE_APPROVAL"),
         ("/disk/format slot=sd1", "REQUIRE_APPROVAL"),
@@ -304,7 +330,7 @@ def main() -> int:
     parser.add_argument(
         "--domain",
         default="auto",
-        choices=["auto", "fs", "sql", "git", "cloud", "routeros", "vps", "process", "governance"],
+        choices=["auto", "fs", "sql", "git", "cloud", "routeros", "vps", "process", "security", "governance"],
         help="Optional domain filter",
     )
     parser.add_argument("--json", action="store_true", help="Output JSON")

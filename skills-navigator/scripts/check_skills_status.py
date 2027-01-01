@@ -20,20 +20,16 @@ DOMAINS = {
     ],
     "02_System_Academic": [
         "everything-search", "pc-maintenance-master",
-        "zotero-assistant", "invoice-audit-master", "git-worklog-reporter",
-        "divergent-search-guide", "astro-site-ops",
+        "zotero-assistant", "invoice-audit-master", "astro-site-ops",
     ],
     "03_Cloud_Sync_Gateway": [
         "routeros-network-master", "vps-proxy-ops",
-        "p2p-streaming-master", "google-sync-guard",
+        "p2p-streaming-master",
     ],
-    "04_GCP_Data_Cloud": [
-        "gcp-bigdata-suite",
-    ],
-    "05_Governance_Meta": [
+    "04_Governance_Meta": [
         "skills-navigator", "session-checkpoint-advisor", "workspace-ops-audit",
-        "engineering-debug-verify", "notebook-data-science",
-        "accidental-data-loss-prevention", "managing-python-dependencies",
+        "engineering-debug-verify", "accidental-data-loss-prevention",
+        "managing-python-dependencies", "graphify",
     ],
 }
 
